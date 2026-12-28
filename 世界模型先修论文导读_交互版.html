@@ -1,0 +1,1358 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="color-scheme" content="light"><title>世界模型先修论文导读 · 在断线之后</title><style>:root{--ink:#193737;--muted:#59716e;--green:#00695c;--acid:#daf39d;--rose:#b44920;--paper:#fffefb;--canvas:#f4f3eb;--line:#d9e3dc;--soft:#eaf4ed;--mono:ui-monospace,SFMono-Regular,"Menlo",monospace;--serif:"Songti SC","STSong","Noto Serif SC",serif;color:var(--ink);background:var(--canvas);font:17px/1.87 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+*{box-sizing:border-box}body{margin:0 auto;max-width:1320px;padding:0 3vw}a{color:var(--green);text-decoration-color:#9dbbb0;text-underline-offset:4px}a:hover{color:var(--rose)}button,input,textarea,select{font:inherit;color:inherit;accent-color:#007369}button,.cta,.pick{display:inline-block;border-radius:6px;background:var(--paper);border:1px solid #bdcfc6;padding:.38rem .78rem;line-height:1.45;font-weight:600;text-decoration:none;cursor:pointer;font-size:.88rem}button:hover,.pick:hover{background:#dcefe0}a,button,label,summary{touch-action:manipulation}:focus-visible{outline:3px solid #da7d39;outline-offset:2px}input[type=checkbox]{width:17px;height:17px;vertical-align:-3px}select,input[type=search],textarea{display:block;padding:.44rem .58rem;border:1px solid #b7c8be;border-radius:6px;background:white;width:100%;min-width:0}input[type=range]{width:100%;display:block;margin:12px 0}label{cursor:pointer}textarea{resize:vertical;line-height:1.7}.pick input{display:block;max-width:100%;font-size:.72rem}.pick{margin:.4rem 0;max-width:100%}details{margin:1.1em 0}summary{color:var(--green);cursor:pointer;font-weight:650}.skip{position:absolute;top:-100px}.skip:focus{top:0;background:white;z-index:50}header{position:relative;margin:1.5rem auto;display:grid;grid-template-columns:58% 42%;background:#133e3b;border-radius:17px;color:#fffcf4;align-items:center;padding:clamp(1.5rem,4vw,3.25rem);overflow:hidden}header h1{font:700 clamp(2.6rem,5.05vw,4.95rem)/1.13 var(--serif);letter-spacing:-.04em;margin:.36em 0}header h1 span{color:var(--acid)}header p{margin:.45rem 0;font-size:1.06rem}.meta{color:#bcdbce;font-size:.86rem;margin-bottom:1.15rem}.kicker,.labtag{font:650 .78rem/1.55 var(--mono);letter-spacing:.045em;color:var(--green)}header .kicker{color:#c5e994}.cta,.cta:hover{background:var(--acid);color:#184343;border-color:var(--acid)}#resume{background:transparent;border-color:#689287;color:white}#resume:hover{background:#315d53}.coverart{width:100%}.shell{display:grid;grid-template-columns:minmax(228px,25%) minmax(0,1fr);gap:clamp(1rem,2.8vw,2.3rem)}aside{position:sticky;top:.5rem;align-self:start;max-height:calc(100vh - 1rem);overflow:auto;padding:1rem 1.05rem 2rem .3rem;font-size:.84rem;scrollbar-width:thin}nav span{display:block;color:#687470;font-size:.76rem;margin:1.05rem 0 .24rem;font-weight:700}nav a,#hits a,#review a{display:block;padding:.38rem .56rem;line-height:1.5;text-decoration:none;border-radius:6px;color:#254740}nav a[aria-current=true],nav a:hover,#hits a:hover,#review a:hover{background:#dce8d4;color:#004d46}#progress{font-size:1rem;font-weight:bold}#legacy,#storage,#feedback{font-size:.76rem;color:var(--rose)}#hits{max-height:40vh;overflow:auto;background:var(--paper);border-radius:6px}#hits:not(:empty){padding:8px}.search{color:var(--muted)}#account{border-bottom:1px solid #cbd8ce;padding-bottom:.8rem}#toolbar{position:sticky;z-index:10;top:0;background:#183f3c;color:white;display:flex;gap:.48rem;align-items:center;padding:.55rem .82rem;border-radius:9px;font-size:.84rem}#toolbar a{color:var(--acid);white-space:nowrap}#toolbar span{flex:1;line-height:1.45}#toolbar button{background:#27514d;color:white;border-color:#548077;white-space:nowrap;font-size:.77rem}#toolbar button:hover{background:#477065}#routes{padding:1.25rem 0 1.3rem}#routes h2{font-size:1.27rem;margin:0}#routes p{font-size:.91rem;color:var(--muted);margin:.25rem 0 .8rem}.routes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}.routes button{padding:1rem;text-align:left;border-color:#d6dfd7}.routes small{display:block;font-size:.76rem;color:var(--muted);font-weight:400;margin-top:.45rem}.routes span{font-size:.98rem}.chapter{margin:1.1rem 0;background:var(--paper);padding:clamp(1.45rem,3.2vw,3.1rem);border:1px solid #e5e7de;border-radius:14px;min-width:0}.chapter>:first-child,.lab>:first-child,.asidebox>:first-child{margin-top:0}.chapter :target,:target{scroll-margin-top:5.4rem}.chapter h2,#routes h2{font-family:var(--serif);line-height:1.36}h2{font-size:clamp(1.52rem,2.6vw,2.1rem);letter-spacing:-.02em;margin:.74rem 0 1rem}h3{font-size:1.2rem;line-height:1.54;margin:2rem 0 .54rem}p{margin:.86rem 0}li+li{margin-top:.45em}ul,ol{padding-left:1.35rem}strong{color:#184e41}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:1rem 1.12rem;background:#153c39;border-radius:8px;color:#e8f4da;line-height:1.72;font-size:.86rem}code,pre{font-family:var(--mono)}:not(pre)>code{color:#155949;background:#f0f2e8}pre a{color:inherit}pre.sourceCode{white-space:pre;overflow:auto}pre span.co{color:#afccc3}.tablebox{overflow-x:auto;border:1px solid var(--line);border-radius:7px;max-width:100%;margin:1rem 0}table{border-collapse:collapse;width:100%;font-size:.88rem;line-height:1.7}td,th{padding:.65rem .72rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}th{background:#eef3e9;color:#315649}tr:last-child td{border:0}tbody tr:nth-child(even){background:#fafaf4}.paper-meta{display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap}.subtle{font-size:.85rem}.asidebox,figure,.lead,.quiz,.lab,.notes{margin:1.25rem 0;padding:1.25rem;border-radius:10px;background:#f2f5ec}.lead{border-left:3px solid #bf673b;border-radius:0;background:#fbf0e6}.lead b{color:#833d19}.lead p,.asidebox>:last-child,details p:last-child{margin-bottom:0}figure{padding:.85rem}.story svg{width:100%;display:block}.story figcaption,figcaption,.legend{font-size:.85rem;color:#4e6963;line-height:1.65}.flow,.fork{display:grid;gap:.56rem;text-align:center}.flow>b,.fork>div{background:white;border:1px solid #c3d6ca;padding:.64rem;border-radius:7px}.flow span{font-size:.85rem}.fork{grid-template-columns:1fr 1fr}.fork>div:last-child{background:#fae6d7}.flow+figcaption{margin-top:1rem}.quiz{background:#faf8f0}.quiz h3{margin:.44rem 0}.answers p{padding:1rem;background:var(--paper)}.notes{background:#fff;border:1px dashed #b7c8be;padding:.8rem 1rem}.notes label{display:block;margin:.72rem 0;font-size:.91rem}.lab{background:#edf5ee;border:1px solid #ceddd2}.lab h3{margin-top:.48rem}.lab .controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,178px),1fr));gap:.75rem}.controls label{padding:.65rem .9rem;border:1px solid #c6ded1;background:var(--paper);border-radius:8px;font-size:.88rem}.controls b{float:right;color:var(--green);font-variant-numeric:tabular-nums}.lab svg{display:block;width:100%;margin:.8rem 0 .27rem;background:#fffef9;border-radius:8px;font-family:var(--mono)}.lab .read{color:#14372d;font-weight:600;line-height:1.63}.lab .tablebox{background:white}.lab table{min-width:560px}.axis{position:relative;height:72px;margin-top:8px}.axis:before{content:"";position:absolute;top:31px;left:15%;right:15%;border-bottom:2px solid #65997a}.axis span{position:absolute;transform:translateX(-50%);top:0;font-size:.85rem;white-space:nowrap}.axis .post{top:30px;color:var(--rose)}.axis .post:before{content:"";width:11px;height:11px;display:block;margin:-4px auto 3px;background:#be5d29;border-radius:50%}.forward{display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding-top:.95rem;border-top:1px solid var(--line);font-size:.91rem}.forward a:first-child{white-space:nowrap}.forward a:last-child{text-align:right;font-weight:650}.forward a{text-decoration:none}.legend{margin:.44rem 0 .72rem}.legend span{display:inline-block;margin:0 .7rem 0 0}.legend i{display:inline-block;width:.9rem;height:.2rem;vertical-align:middle;margin-right:.3rem}footer{text-align:center;font-size:.78rem;color:var(--muted);padding:2rem 0}.printonly,[hidden]{display:none!important}
+@media(max-width:850px){.shell{display:block}aside{position:static;max-height:unset;padding:0 .5rem}nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.25rem}nav span{grid-column:1/-1;margin:.45rem 0}nav a{padding:.3rem 0}header{margin:.75rem 0 1.25rem}#routes{padding:1.35rem 0 1rem}.chapter{padding:1.4rem}.chapter p{line-height:1.8}}
+@media(max-width:610px){:root{font-size:16px}body{padding:0 2.7vw}header{display:block;padding:1.4rem}.coverart{width:80%;display:block;margin:1rem auto 0}.chapter{padding:1.2rem .95rem}.lab,figure,.quiz,.lead,.asidebox{padding:.85rem;margin:.98rem 0}.routes button{padding:.72rem}.routes small{font-size:.72rem}.chapter table{min-width:415px}.chapter .lab table{min-width:540px}.chapter th,.chapter td{padding:.54rem}pre{font-size:.79rem;padding:.82rem}#toolbar{padding:.45rem .55rem;font-size:.8rem}#toolbar button{padding:.35rem .44rem}.fork{grid-template-columns:1fr}.paper-meta{gap:.28rem}.subtle{font-size:.81rem}h3{margin-top:1.45rem}#where{max-height:3.5em;overflow:auto}}
+@media print{body{max-width:none;padding:0}header{display:block;padding:0}header>*{color:#153330!important}header h1{font-size:24pt}aside,.coverart,.screenonly,.cta,.skip,.forward,footer{display:none!important}.shell{display:block}.chapter{padding:0;border:none;break-before:page}.chapter h2{font-size:17pt}.chapter h3,summary{break-after:avoid}.chapter table{min-width:0}.tablebox{overflow:visible}.tablebox tr,figure,pre{break-inside:avoid}pre{color:#153330!important;white-space:pre-wrap!important}html:root{background:white;font-size:10.5pt;line-height:1.58}.lab,.quiz,.asidebox{border:1px solid #ccd9d2}a{color:#153330}}
+#snip{position:fixed;bottom:1rem;right:3vw;padding:.8rem 1rem;z-index:20;background:var(--paper);color:var(--ink);border:1px solid var(--line);box-shadow:0 6px 36px #10232226;border-radius:10px;width:min(92vw,440px);max-height:70vh;overflow:auto;font-size:.86rem}#picked{display:block;max-height:4.6em;overflow:auto;margin:.3rem 0}#draft{margin-top:.8rem}#draft button{margin-top:.66rem}#directory a{display:block;padding:.24rem 0}#reader label{display:block;margin-top:.5rem}
+.chapter{font-size:calc(1rem * var(--scale,1))}.chapter p,.chapter li,.chapter .read{font-size:1em}.chapter table{font-size:.88em}.chapter pre{font-size:.86em}html[data-font=serif] .chapter{font-family:var(--serif)}
+@media screen{html[data-theme=ink]{--paper:#192e2f;--canvas:#112326;--line:#3b5556;--ink:#e9f1eb;--green:#97d9c9;--muted:#b6d1ca;--rose:#ffb088}
+html[data-theme=ink] :is(.chapter,button:not(.routes button),input,textarea,select,.routes button){border-color:#49665e}
+html[data-theme=ink] :is(.lead,.lab,.asidebox,.quiz,.notes,.flow>b,.fork>div,figure,th,tr:nth-child(even),nav a[aria-current=true],.pick,button:hover,input[type=search],textarea,select,.lab .tablebox,.answers p){background:#223f3f;color:var(--ink)}
+html[data-theme=ink] :is(.lead b,strong,nav a,#hits a,#review a,nav span,figcaption,.read,.flow span,.legend,summary,:not(pre)>code){color:#bdedda}
+html[data-theme=ink] :is(#review a:hover,#hits a:hover,nav a:hover,#toolbar button){background:#2f5553}
+html[data-theme=ink] :is(.story,code:not(pre code)){background:#ecf3e9;color:#1b3834}
+html[data-theme=ink] figure.story figcaption{color:#294f42}}
+</style><noscript><style>.screenonly{display:none!important}</style></noscript><style id="yc-case-css">.yc-case{max-width:100%;margin:1.6em 0;padding:clamp(14px,3vw,30px);border:1px solid #94b4b2;border-top:4px solid #147b70;border-radius:11px;background:#f3faf7;color:#173c3a}.yc-case p{line-height:1.86}.yc-case h3{margin-top:0;color:#154941}.yc-case summary{cursor:pointer;color:#135345;font-weight:650}.yc-case pre{max-width:100%;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:#133536;color:#f1fbf2;padding:14px;border-radius:7px;font:14px/1.65 ui-monospace,monospace}.yc-case .yc-trace{font-family:ui-monospace,monospace;border-left:3px solid #bb764a;padding:.6em .9em;white-space:pre-wrap;overflow-wrap:anywhere}.yc-tag{font-size:.76rem;letter-spacing:.08em;color:#35635b}.yc-widget{padding:12px 16px;margin:1.1em 0;background:#fff;border:1px solid #a1c1ba;border-radius:7px}.yc-widget h4{margin:0}.yc-widget input{max-width:100%;width:13rem;vertical-align:middle}.yc-widget output{display:block;margin:.7em 0;padding:.5em .7em;border-left:3px solid #187160;background:#edf7f3;font-variant-numeric:tabular-nums}.yc-widget small{color:#49645b}</style></head><body id="top">
+<a href="#main" class="skip">跳到正文</a>
+<header><div class="cover"><div class="kicker">AI LEARN　/　WORLD MODELS　·　PREREQUISITES</div><h1>世界模型<br>先修论文导读<span>。</span></h1><p>看不见下一帧时，怎样猜出最值得做的动作？</p><p class="meta">十篇原论文　·　十个可调实验　·　两项实作</p><a href="#intro" class="cta">从一台相机开始 ↓</a> <button id="resume" class="screenonly">继续整课</button></div>
+<svg aria-hidden="true" viewBox="0 0 405 295" class="coverart"><defs><pattern id="grid" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M0 20V0H20" stroke="#87beb0" stroke-opacity=".25" fill="none"/></pattern></defs><rect x="4" y="8" width="394" height="278" rx="10" fill="url(#grid)"/><path d="M20 244 Q93 221 143 156T224 152L384 255Q299 42 224 152" fill="#29645e"/><path d="M17 248C90 254 105 91 224 152" stroke="#d4ee9e" stroke-width="3" fill="none"/><path d="M224 152Q290 190 384 254M224 152Q266 53 384 77M224 152Q258 120 384 177" fill="none" stroke="#e9b387" stroke-dasharray="6 5" stroke-width="2"/><g fill="#d4ee9e"><circle cx="17" cy="248" r="5"/><circle cx="128" cy="166" r="5"/><circle cx="224" cy="152" r="9"/></g><g stroke="#e9b387" fill="#153b38" stroke-width="2"><circle cx="384" cy="254" r="6"/><circle cx="384" cy="77" r="6"/><circle cx="384" cy="177" r="6"/></g><path d="M224 42V267" stroke="#e5ffe2" stroke-dasharray="2 4"/><g font-size="13" fill="#e7ffed"><text x="16" y="65">已知轨迹</text><text x="208" y="32">现在</text><text x="311" y="32">候选未来</text></g></svg></header>
+<div class="shell"><aside id="sidebar"><div class="screenonly"><div id="progress" aria-live="polite">阅读记录</div><p id="legacy"></p><label class="search">查找正文或笔记<input type="search" id="search" placeholder="例如 后验、UCT、泄漏"></label><div id="hits"></div><details id="reader"><summary>阅读设置与实验目录</summary>
+<label>纸面<select id="palette"><option value="paper">暖白</option><option value="ink">深色</option></select></label><label>正文字体<select id="face"><option value="sans">黑体</option><option value="serif">宋体</option></select></label><label>正文字号<select id="scale"><option value="1">标准</option><option value="1.12">放大</option><option value="1.25">特大</option></select></label>
+<p>点选实验直接跳到相应论文的演示。选中正文中的一句话，还可以摘到笔记里，或整理成问题。</p><div id="directory"></div></details>
+<details id="account"><summary>回看与本地备份</summary><div id="review"></div><p>标记只表示读过。笔记与断点存在当前浏览器、当前入口，移动文件或换浏览器前请导出。备份不含旧版标记。</p><button id="export">导出 JSON</button> <button id="md">导出笔记</button><label class="pick">恢复 JSON<input type="file" accept=".json" id="import"></label><p id="feedback" role="status"></p><button id="apply" hidden>用所选备份替换本页记录</button></details><p id="storage" role="status"></p></div><nav aria-label="目录"><span>进入问题</span><a href="#intro" data-to="intro">从一台断线的相机开始</a><span>一 · 状态与概率</span><a href="#latent-1" data-to="latent-1">Kalman · 先猜，再看</a><a href="#latent-2" data-to="latent-2">LSTM · 记住，不一定说出</a><a href="#latent-3" data-to="latent-3">VAE · 学一个看得见的后验</a><a href="#bridge" data-to="bridge">合流 · 把两条箭头画对</a><span>二 · 行动与价值</span><a href="#decision-1" data-to="decision-1">Dyna · 把奖励往回传</a><a href="#decision-2" data-to="decision-2">PPO · 策略该往哪边动</a><a href="#decision-3" data-to="decision-3">UCT · 给稀有分支一次机会</a><span>三 · 视觉与生成</span><a href="#vision-1" data-to="vision-1">Transformer · 封住未来的入口</a><a href="#vision-2" data-to="vision-2">VQ-VAE · 把一帧变成编号</a><a href="#vision-3" data-to="vision-3">DDPM · 分清两种时间</a><a href="#vision-4" data-to="vision-4">I-JEPA · 猜特征，不画图</a><span>四 · 返回研究</span><a href="#frontier" data-to="frontier">前沿 · 表征能做决策吗</a><a href="#project" data-to="project">实作 · 两种误差追踪</a><a href="#sources" data-to="sources">原文与讲义对照</a></nav></aside>
+<main id="main">
+<div id="routes" class="screenonly"><h2>也可以只读一个问题</h2><p>专题独立续读，随时回到刚才的位置。只想看讲解，不必答题。</p><div class="routes"><button data-path="filter"><span>估计一条看不见的轨迹 ↗</span><small>Kalman → LSTM → VAE → 合流 → 实作</small></button><button data-path="plan"><span>为什么想象也会学错 ↗</span><small>Dyna → UCT → PPO → 实作</small></button><button data-path="video"><span>看懂视频模型的接口 ↗</span><small>VQ-VAE → Transformer → DDPM → I-JEPA → 前沿</small></button><button data-path="short"><span>短线 · 看懂 PlaNet ↗</span><small>Kalman → VAE → 合流</small></button></div></div>
+<noscript><p>全书讲解、手算和选做答案可直接阅读。调参、笔记和续读需本地启用 JavaScript。</p></noscript>
+<div id="toolbar" class="screenonly"><a href="#sidebar">目录</a><span id="where">整课</span><button id="save">记在这里</button><button id="back" hidden>返回发起处</button></div>
+<section class="chapter" id="intro" aria-label="从一台断线的相机开始"><div class="kicker">序章　/　信息边界</div><h2>相机断线以后，你还敢报出小球的位置吗？</h2>
+<p>屏幕停在一颗小球上。上一秒球在第 2 格，这一秒在第 3 格。下一秒还没拍到，你猜第 4 格。如果你只看最后一帧，同一张图也可能来自一个<strong>从第 4 格向左滚</strong>的球。这次你会猜第 2 格。一张图相同，两个未来却相反。缺的不是分辨率，而是运动方向。</p>
+<figure class="story"><svg viewBox="0 0 520 181" role="img" aria-label="两段轨迹在位置三相交：右移从二到三再到四，左移从四到三再到二。虚线为预测，未来帧未提供。">
+<rect x="306" width="214" height="181" fill="#f7e6d9"/><g font-size="13" text-anchor="middle" fill="#40555c"><text x="92" y="22">上一秒</text><text x="238" y="22">现在</text><text x="405" y="22">相机断线 · 预测</text></g>
+<g stroke="#afc3c2" stroke-dasharray="2 5"><path d="M60 50H490M60 99H490M60 148H490"/></g><g fill="#425a5c"><text x="14" y="55">4 格</text><text x="14" y="104">3 格</text><text x="14" y="153">2 格</text></g>
+<g fill="none" stroke-width="3"><path d="M92 148L238 99" stroke="#007564"/><path d="M238 99L405 50" stroke="#007564" stroke-dasharray="8 6"/><path d="M92 50L238 99" stroke="#c55931"/><path d="M238 99L405 148" stroke="#c55931" stroke-dasharray="8 6"/></g>
+<circle cx="92" cy="148" r="6" fill="#007564"/><rect x="86" y="44" width="12" height="12" fill="#c55931"/><circle cx="238" cy="99" r="8" fill="#152f34"/><g stroke-width="3" fill="#fff"><circle cx="405" cy="50" r="6" stroke="#007564"/><rect x="399" y="142" width="12" height="12" stroke="#c55931"/></g>
+<g font-size="14"><text x="420" y="43" fill="#006556">右移</text><text x="420" y="140" fill="#9f421e">左移</text></g></svg>
+<figcaption>横轴是时间，纵轴是位置。圆点和方块代表不同的运动历史，实线已经看到，虚线只是推测。图中假定速度保持不变；允许转弯后，历史也不能唯一决定未来。</figcaption></figure>
+<p>再前进一步。如果你能用遥控器制动，预测必须加一个条件：<strong>接下来怎么操作</strong>。同一段录像接上“刹车”和“继续前进”，模型应该允许不同未来。要是模型只学会了背景在向后移动，画面可能很漂亮，却没法帮你停车。</p>
+<div class="asidebox"><b>读每篇论文时，沿着三句问下去</b><ol><li>输入里，哪些在行动之前真的拿得到？</li><li>中间的数字记住了什么，又舍掉了什么？</li><li>拿什么证据判断这次预测真能改变选择？</li></ol></div>
+<h3 id="warm">读公式前，先补两块积木</h3>
+<p><strong>条件概率，先缩小分母。</strong>100 次同样的起步中，有 60 次球在向右。相机报告“右”的次数，实际向右时有 48 次，实际向左时有 8 次。已知这次它报右，先把没报右的都划掉。分母是 48+8，分子是 48，所以更新后的概率是 48/56≈0.857。它不是 48/60=0.8：后者问的是方向已知，相机会怎么报。用符号把两个计数写出来：</p>
+<pre>P(右 | 报右) = P(报右 | 右)P(右) ÷ P(报右)
+             = 0.8×0.6 ÷ (0.8×0.6 + 0.2×0.4)</pre>
+<p><strong>期望，不一定是可达的结果。</strong>如果下一秒等概率在 2 或 4，固定猜 b 的均方误差是 [(2−b)²+(4−b)²]/2=(b−3)²+1。猜 3 平均最划算，可是球一次也不会在 3。若你要放一个只覆盖单格的接球器，放在 3 反而必输。估计量是否好，取决于你拿它做什么。回头看生成模型时，遇到“平均出来很模糊”，先想这道题。</p><h3 id="unit-1-开课前这是上一套世界模型课的前置阅读">开课前｜这是上一套世界模型课的前置阅读</h3>
+<p>这里的「先验技术」是先修技术；在 Kalman 与 VAE 里，「先验」也特指还没看当前观测时的分布。本课把两种意思分开：你不需要先通读一整本概率或强化学习教材，只补到能读懂上一篇对应的模型图、目标函数和实验为止。</p>
+<div class="tablebox"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>上一套卡在哪里</th>
+<th>先补哪些论文</th>
+<th>读完立刻回去找什么</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>World Models 为什么不是直接对视频跑 RNN？</td>
+<td>LSTM、VAE</td>
+<td>比较 VAE 表示、MDN-RNN 动力学和控制器</td>
+</tr>
+<tr class="even">
+<td>PlaNet / Dreamer 为什么有 prior 和 posterior 两条箭头？</td>
+<td>Kalman、VAE</td>
+<td>后验能看当前帧，预测未来时只能靠模型先验和给定动作</td>
+</tr>
+<tr class="odd">
+<td>Dreamer 为什么在想象里训练，MuZero 却在树上搜？</td>
+<td>Dyna、PPO、UCT</td>
+<td>哪一步用模型、哪一步读真实数据、哪个对象被更新</td>
+</tr>
+<tr class="even">
+<td>Genie / GAIA-1 为什么先把画面变成 token？</td>
+<td>Transformer、VQ-VAE</td>
+<td>帧变成什么、动作 token 又是什么、看未来是否泄漏</td>
+</tr>
+<tr class="odd">
+<td>V-JEPA 2 和视频扩散各在预测什么？</td>
+<td>I-JEPA、DDPM</td>
+<td>前者预测表示，后者在训练和采样中处理噪声；不是换个损失就一样</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="unit-1-order-1三类信号别混">三类信号别混</h3>
+<pre class="text"><code>观测 xₜ  ──编码──&gt;  潜状态 zₜ  ──带动作 aₜ 预测──&gt;  zₜ₊₁
+  ↑                     │                                │
+  └──── 训练时可重建 ──┘                         奖励、价值、可选画面</code></pre>
+<ol type="1">
+<li><strong>概率推断</strong>：当观测有噪声，先验和证据各信多少？会用 Bayes 更新和 KL，才能读 RSSM（循环状态空间模型）。</li>
+<li><strong>决策学习</strong>：预测模型能模拟后果；critic 估分；policy 选动作；搜索在当前状态里临时比较候选。它们是不同部件。PPO 是通用策略优化先修，并非在说 DreamerV3 原样用了 PPO；UCT 也不是 MuZero 中 PUCT 的原样实现。</li>
+<li><strong>视觉表示</strong>：像素、离散视频 token、连续特征的接口与损失各不同。DDPM 的去噪步 t 不是视频帧 t；去噪过程中的时间也不是强化学习里的动作时间。</li>
+</ol>
+<h3 id="unit-1-order-2按你的基础省时间">按你的基础省时间</h3>
+<p>你已经学过 Transformer，不用从矩阵乘法重来。先读 <strong>Kalman 与 VAE</strong> 两篇，看清「先验没有当前帧」和「后验能用当前帧」；再接 Dyna 与 UCT，最后按兴趣走视觉路线。每篇有中文题名与摘要意译、手算、自测和原文链接；这里不是逐句全文翻译。</p>
+
+ <details class="notes screenonly"><summary>留一条笔记 · 标记回看</summary><label>记录我想再看的论证、改过的参数或自己的反例<textarea data-note="intro" maxlength="12000" rows="4"></textarea></label><label><input type="checkbox" data-review="intro"> 加入回看</label></details>
+ <div class="forward"><a href="#top">回到目录</a><a data-next="intro" href="#latent-1">接着读 · Kalman · 先猜，再看 →</a></div></section><section class="chapter" id="latent-1" aria-label="Kalman · 先猜，再看"><div class="paper-meta"><span class="labtag">状态与概率 · 论文精读 01</span><label class="subtle"><input type="checkbox" data-mark="latent-1"> 标记已读</label></div><h2>Kalman｜先猜再看：预测和观测打架时，信谁？</h2><div class="lead"><b>同一个答案，凭什么更有把握？</b><p>把相机想成第二把尺子。两把尺子碰巧都读 3 米，并不表示第二次测量白做了。它排除了不少“第一把尺子偶然偏了很多”的可能性。前提是两把尺子的误差相互独立。把同一张照片复制两遍不满足这个前提。</p></div><p><strong>题名中译</strong>：《线性滤波与预测问题的一种新方法》。R. E. Kalman，1960 年。<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1115/1.3662552">期刊原文</a> · <a target="_blank" rel="noopener noreferrer" href="https://cs-www.cs.yale.edu/homes/yry/readings/general/Kalman1960.pdf#page=1">全文：先读定理 3 的式 (21)、(26)–(30)，再看应用例 1</a>。</p>
+<h3 id="unit-3-摘要导译为什么把历史压成一个状态">摘要导译｜为什么把历史压成一个状态？</h3>
+<p>你想从不完整、有噪声的读数推测真实状态。历史越积越多，每次都从第一帧重新计算，代价很高。Kalman 的论文把动态系统的状态转移和估计误差联系起来：递推误差的协方差，就能确定下一轮最佳线性估计如何利用新数据。这项工作主要给出数学解法，判断它的证据是推导成立的条件，而不是一张跑分表。</p>
+<h3 id="unit-3-第一步别把真实状态和传感器读数混为一谈">第一步：别把真实状态和传感器读数混为一谈</h3>
+<p>想象动画里有一个沿水平线移动的小球。相机每秒给一个带误差的位置。假设上一秒你估计它在 2 米处，估计误差的方差是 3 平方米；已知这一秒它大致右移 1 米，但这个移动本身带有方差为 1 的独立扰动。</p>
+<ul>
+<li><strong>状态</strong> x：小球真正的位置，想知道但未必能直接看见。</li>
+<li><strong>观测</strong> y：相机报告的位置。假设 y = x + v，其中 v 是独立、零均值、方差为 R 的读数噪声。</li>
+<li><strong>先验</strong>：计入过去观测和这一步运动，尚未看当前帧。均值 m⁻ = 2 + 1 = 3；方差 P⁻ = 3 + 1 = 4。独立误差相加时加方差，不加标准差。</li>
+<li><strong>后验</strong>：看完当前帧，更新了对 x 的判断。它又是下一轮预测的起点。</li>
+</ul>
+<p>这里采用现代的一维线性高斯教学形式，N(均值, 方差) 的第二个数是方差。论文定理 3 写的是一步预测递推，符号和噪声组织方式与下面的拆写不同。线性最小均方估计用的是二阶矩；额外作线性高斯假设，才能把这里的均值与方差直接读成完整的高斯后验。</p>
+<h3 id="unit-3-第二步从最小误差推导该听相机几成">第二步：从最小误差推导「该听相机几成」</h3>
+<p>相机突然报 5 米。预测和观测差 2 米，这个差叫<strong>新息</strong>。用系数 K 取一部分新息修正估计：m⁺ = m⁻ + K(y − m⁻)。K = 0 就不管相机，K = 1 就全信相机。怎么选才合理？</p>
+<p>把估计式改写成 (1−K)m⁻ + Ky。由于旧估计误差和观测噪声独立且均值为零，更新后误差的方差为：</p>
+<pre class="text"><code>P⁺(K) = (1−K)² P⁻ + K² R
+对 K 求导：−2(1−K)P⁻ + 2KR = 0
+因此 K = P⁻ / (P⁻ + R)，代回得 P⁺ = (1−K)P⁻</code></pre>
+<p>二阶导数 2(P⁻+R) 为正，所以这是最小值。一个直觉检查：R 增大，K 应该变小；P⁻ 增大，K 应该变大。</p>
+<div class="tablebox"><table>
+<thead>
+<tr class="header">
+<th>相机噪声方差 R</th>
+<th style="text-align: right;">K</th>
+<th style="text-align: right;">后验均值 m⁺</th>
+<th style="text-align: right;">后验方差 P⁺</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1，较可靠</td>
+<td style="text-align: right;">4/5</td>
+<td style="text-align: right;">3 + 0.8×2 = 4.6</td>
+<td style="text-align: right;">0.8</td>
+</tr>
+<tr class="even">
+<td>4，和预测一样不准</td>
+<td style="text-align: right;">1/2</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td>16，较模糊</td>
+<td style="text-align: right;">1/5</td>
+<td style="text-align: right;">3 + 0.2×2 = 3.4</td>
+<td style="text-align: right;">3.2</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>为什么均值变化和方差变化要分开看？</strong> 相机说 5 或 50，假定同一个 R，在这个模型里 K 都一样。极端错误若来自相机故障，固定方差高斯噪声可能就是错的；并不能指望滤波自动识别故障。</p>
+<h3 id="unit-3-第三步翻回世界模型读懂哪条箭头在用新观察">第三步：翻回世界模型，读懂哪条箭头在用新观察</h3>
+<pre class="text"><code>旧估计 + 动作 → 先验预测 → 结合新观察 → 后验估计
+                    │
+                    └─ 如果在想象未来，没有真实新帧，只能走预测路径</code></pre>
+<p>把先验写成 p(xₜ | 历史)，观测模型写成 p(yₜ | xₜ)，贝叶斯更新就是两者相乘再归一化。视频中的潜状态可能是非线性、多峰的，Kalman 的标量 K 不能照搬。但你现在应该能指出，模型「看完这帧后猜得很准」与「没看这帧就猜得很准」是两个任务。</p>
+<details class="asidebox"><summary>换一条路推导：用精度 1/方差</summary><p>两个独立高斯因子相乘，取负对数并去掉常数得到 (x−3)²/8+(x−5)²/(2R)。最小处满足 (x−3)/4+(x−5)/R=0。于是 x=(3/4+5/R)/(1/4+1/R)，正是按精度加权的平均。R 越小，观测项越重。二次项的系数告诉你后验精度是 1/4+1/R。这条路线依赖高斯形状；误差相关时，连独立因子的乘法也要改。</p></details><div class="lab" id="kalman"><div class="labtag">实验 01 · 先验与观测</div><h3>传感器变吵，你还信它多少？</h3><p>当前状态先验 N(3,4)，观测为 5。这里第二个参数均为<strong>方差</strong>；改变观测噪声方差 R，观察 K=4/(4+R) 以及估计值。</p>
+<div class="screenonly"><div class="controls"><label>观测噪声方差 <b id="rlabel"></b><input type="range" id="noise" min="1" max="16" value="1"></label></div><div class="axis" aria-hidden="true"><span style="left:15%">先验 3</span><span style="left:85%">观测 5</span><span class="post" id="postDot">后验</span></div><p id="kResult" class="read" aria-live="polite"></p></div>
+<div id="kalman-viz" class="screenonly"></div><p><b>默认：</b>R=1 时，K=0.8，后验均值 4.6、方差 0.8。R=16 时，K=0.2，后验均值 3.4、方差 3.2。记录下后验和观测不同的原因，再去看 PlaNet 的输入箭头。</p><button data-reset="kalman" class="screenonly">还原算例</button></div><div class="quiz"><div class="kicker">选做　/　不影响继续阅读</div><h3 id="unit-3-自测与答案">自测与答案</h3>
+<ol type="1">
+<li>先验 N(3,4)，读数等于 3，R=1。既然位置没变，是否没学到信息？</li>
+<li>若相机断了一帧，还可不可以把预测当成真实读数，套用上面的 K？</li>
+</ol>
+<details class="answers"><summary>展开答案与原因</summary><p><strong>答案</strong>：① 均值仍是 3，方差从 4 降到 0.8，证据让判断更确定。② 不能。把同一个预测重复当成独立证据，会虚假缩小不确定性。缺测时跳过观测更新，继续按运动模型预测。</p></details>
+</div>
+ <details class="notes screenonly"><summary>留一条笔记 · 标记回看</summary><label>记录我想再看的论证、改过的参数或自己的反例<textarea data-note="latent-1" maxlength="12000" rows="4"></textarea></label><label><input type="checkbox" data-review="latent-1"> 加入回看</label></details>
+ <div class="forward"><a href="#top">回到目录</a><a data-next="latent-1" href="#latent-2">接着读 · LSTM · 记住，不一定说出 →</a></div><aside class="yc-case" id="yc-depth-latent-1"><span class="yc-tag">推演室 · 可复算的教学例，不是论文实测</span><h3>跟踪一辆车：误差条比位置读数更重要</h3><p>预测位置10米，相机却报14米。用 z 表示相机值、m 表示预测均值，做线性无偏融合 m'=m+k(z−m)。若预测误差与相机误差不相关、方差分别为 P 和 R，则新误差=(1−k)e先+k e相，方差 J(k)=(1−k)²P+k²R。令 J'(k)=−2(1−k)P+2kR=0 得 k=P/(P+R)，二阶导2(P+R)&gt;0，故确是最小方差。</p><p>P=9 平方米、R=1 平方米给 k=0.9，结果13.6米、新方差0.9。交换方差但保留完全相同的两次位置读数，会得到10.4米。这才是「听谁」的依据，不是机械取平均。若相机与先验来自同一 GPS，两误差相关，方差里还要加2k(1−k)Cov；当两个读数只是同一信号的拷贝时，融合不会凭空把噪声减半。</p><details><summary>看可运行的 Python 3 与结果</summary><pre><code>for P,R in [(9,1),(1,9),(4,4)]:
+    k=P/(P+R)
+    print('增益',k,'位置',10+k*(14-10),'方差',round((1-k)**2*P+k*k*R,2))</code></pre><p>代码从头运行的逐项输出：</p><div class="yc-trace">增益 0.9 位置 13.6 方差 0.9
+增益 0.1 位置 10.4 方差 0.9
+增益 0.5 位置 12.0 方差 2.0</div></details><div class="yc-widget" data-yc-kind="pre"><h4>动手检验刚才的反事实</h4><p>固定先验均值10米、方差9平方米；相机报14米。先看增益，再看位置与方差。</p><label>相机噪声方差 R（平方米）：<input aria-label="相机噪声方差 R（平方米）" type="range" min="1" max="25" value="1"></label><output aria-live="polite"></output><small>拖动只影响本例，不写入学习记录。</small></div></aside><aside id="wm-cell-latent-1" aria-label="从一个位置读数反推没有测过的速度" style="border-left:4px solid #187361;padding:.7rem 1rem;margin:1rem 0;overflow-wrap:anywhere"><p><small>完整讲堂 · 原创推演</small></p><h3>从一个位置读数反推没有测过的速度</h3><p>一台相机只报位置，能修正速度估计吗？上一节学会的一维公式只有一个数，所以看不出来。把同一辆匀速小车的状态改写成列向量 (x,v)：x 是米，v 是米/秒。设 t=0 先验均值 (0,1)，位置、速度误差不相关，方差各为 1（单位分别为 m²、m²/s²）。在这一小段教学轨迹中没有随机加速度，一秒一帧，相机读数独立且方差 R=1 m²。</p>
+<h4>为什么位置误差和速度误差会变得相关？</h4><p>一秒后，位置误差等于原先的位置误差加上一秒的速度误差，速度误差仍是原速度误差。若车一开始就比想象中快，它此刻也更容易跑得比预期远。用矩阵写运动是 F=[[1,1],[0,1]]，P⁻=FPFᵀ=[[2,1],[1,1]]；两个非对角 1 就是刚刚出现的协方差。若这一步有独立过程噪声，再加 Q，而不是为了让式子简洁把它假装成相机噪声。均值此时是 (1,1)。</p>
+<h4>把每一步的输入接到下一步</h4><p>t=1 相机读到 y=3。它只观察位置，H=[1,0]，所以新息 y−Hm⁻=2，测量残差的方差 S=HP⁻Hᵀ+R=3。要把这个标量分给两个分量，需要两条增益：K=P⁻Hᵀ/S=(2/3,1/3)ᵀ。速度由 1 变成 1+2/3，不是因为相机量到速度，而是速度误差和这次新息相关。后验均值 (7/3,5/3)，协方差 P⁺=P⁻−KHP⁻=[[2/3,1/3],[1/3,2/3]]。</p>
+<p>t=2 掉帧，只能跑时间更新。位置均值 7/3+5/3=4，速度还是 5/3；位置方差为 2/3+2×1/3+2/3=2，位置速度协方差 1。若错误地把自己的预测 4 当成新读数再更新，均值丝毫不变，位置方差却会从 2 假降到 2/3。画得更窄的误差带并不代表信息更多。</p>
+<p>t=3 又跑一秒，位置预测 17/3，预测方差 2+2×1+2/3=14/3，位置速度协方差 5/3。真实读数若是 6，新息只有 1/3，K=(14/17,5/17)。于是位置 101/17≈5.94，速度 30/17≈1.76。先预测再加入新证据才构成闭环。</p>
+<h4>什么时候连完美相机也不能替你估速度？</h4><p>相同瞬间把同一张照片复印十次，最多知道位置：堆叠十行 H 的秩仍是 1。换成相隔一秒的两张，理想无噪观测依次是 Hs₀ 和 HFs₀，观察矩阵 [[1,0],[1,1]] 行列式为 1，可由两点差恢复速度。这是结构上可辨识，不是两张吵闹的照片就能精确测速。把间隔缩成 δ，差分噪声方差是 2R/δ²；数学上仍可辨，数值上却会很难。实际记录帧时间，而非假定固定一秒。</p>
+<h4>迁移：拦住“预测自己再相信自己”的定位器</h4><p>盲掉第 2 帧并换两种随机种子。如果日志在两次实验中都有“新息恰好为零、方差骤降”，先检查缺测掩码是否把预测当观测，而非先调小 R。再拿同一帧同一时间戳重复输入：独立数据模型不适用，应去重。这个诊断能发现重复融合，却不能区分真加速、错时钟和一次异常观测；再比较有加速度读数的轨迹与正常时钟对照。公式对应 Welch、Bishop <a href="https://www.st.ewi.tudelft.nl/koen/cs4140/Resources/kalman_theory.pdf">《An Introduction to the Kalman Filter》§1 的时间/观测更新</a>；数值和小车均为本课原创，不是论文实验。</p><details><summary>用 Python 3 重走计算（仅标准库）</summary><pre style="white-space:pre-wrap">from fractions import Fraction as Q
+x,v,a,b,c=map(Q,[0,1,1,0,1])  # P 的三个独立元素 xx,xv,vv
+for y in [3,None,6]:
+    x=x+v
+    a,b=a+2*b+c,b+c
+    if y is not None:
+        S=a+1; k,l=a/S,b/S; e=y-x
+        x,v=x+k*e,v+l*e
+        a,b,c=a*(1-k),b*(1-k),c-l*b
+    print(f&#x27;x={x}, v={v}; Pxx={a}, Pxv={b}, Pvv={c}&#x27;)</pre><p>这段教学程序实际输出：</p><pre>x=7/3, v=5/3; Pxx=2/3, Pxv=1/3, Pvv=2/3
+x=4, v=5/3; Pxx=2, Pxv=1, Pvv=2/3
+x=101/17, v=30/17; Pxx=14/17, Pxv=5/17, Pvv=3/17</pre></details></aside></section><section class="chapter" id="latent-2" aria-label="LSTM · 记住，不一定说出"><div class="paper-meta"><span class="labtag">状态与概率 · 论文精读 02</span><label class="subtle"><input type="checkbox" data-mark="latent-2"> 标记已读</label></div><h2>LSTM｜把一次看到的东西，留到很久以后再用</h2><div class="lead"><b>相机被挡住十帧，轨迹还在吗？</b><p>上一章假设已经知道每一步如何运动。这次把方向藏在第一帧，让网络自己决定该保留什么。黑屏时要做到两件事：不要把无用输入写进去，也不要因为暂时不输出就擦掉旧状态。</p></div><p><strong>题名中译</strong>：《长短期记忆》。Sepp Hochreiter、Jürgen Schmidhuber，1997 年。<a target="_blank" rel="noopener noreferrer" href="https://sferics.idsia.ch/pub/juergen/lstm.pdf#page=8">作者全文，重点看 §3 与 §4.1、图 1</a> · <a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1162/neco.1997.9.8.1735">期刊记录</a>。</p>
+<h3 id="unit-4-摘要导译训练时远处的错能不能追到最初那一帧">摘要导译｜训练时，远处的错能不能追到最初那一帧？</h3>
+<p>开头看到钥匙放进左边抽屉，之后出现几十帧无关画面，结尾才问钥匙在哪。预测错发生在结尾，学习信号却得传到开头。原文分析普通循环网络为什么很难学到跨度很长的依赖，并设计能保持误差信号、控制写入与读出的记忆单元。论文展示了人工序列上跨越上千时间步的例子；这不等于保证任意模型能记住上千帧真实视频。</p>
+<h3 id="unit-4-第一步把反向传播当作一串乘法">第一步：把反向传播当作一串乘法</h3>
+<p>先看单个标量隐藏单元。输入 xₜ 是这一时刻的特征，hₜ 是它读完当前特征后的记忆。一个普通 RNN 可以写成 hₜ = tanh(w hₜ₋₁ + u xₜ)。这里 w、u 是可学习权重。若结尾有损失 L，想知道早期状态 h₀ 要为错误负责多少，就用链式法则：</p>
+<pre class="text"><code>单步导数 ∂hₜ/∂hₜ₋₁ = w(1−hₜ²)
+∂L/∂h₀ = (∂L/∂h_T) × 各步导数的连乘积</code></pre>
+<p>假设每步导数恰为 0.8，过 20 步只剩 0.8²⁰ ≈ 0.01153，过 50 步约 0.0000143。若一直为 1.2，50 步则放大约 9100 倍。现实网络的导数会变且通常为矩阵；这个例子只是说明反复乘法为什么可能让信号消失或爆炸。</p>
+<h3 id="unit-4-第二步记住写入露出来是三件事">第二步：记住、写入、露出来是三件事</h3>
+<p>1997 年原始记忆单元有一条系数为 1 的状态自连接，另有输入门与输出门。下面用简写表示一个单元，gₜ 表示待写入的候选内容，iₜ、oₜ 表示介于 0 与 1 之间的门值，φ 是输出非线性。</p>
+<pre class="text"><code>cₜ₋₁ ────── 加上 iₜ × gₜ ────── cₜ   （内部记忆）
+                                  │
+                              φ(cₜ) × oₜ
+                                  ↓
+                                  hₜ   （可见输出）</code></pre>
+<p>从 cₜ₋₁ 到 cₜ 的<strong>直接加法边</strong>导数是 1。这里说的是这条路径，不是断言整张计算图的总梯度恒为 1，也不是说网络永远不会忘记。另一路径上，输入门可以阻挡无关内容，输出门能让记忆暂不参与当前输出。</p>
+<p>常见现代形式写作 cₜ = fₜ cₜ₋₁ + iₜ gₜ。<strong>遗忘门 fₜ 是后续改进</strong>，可查 Gers 等的<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1162/089976600300015015">《学会遗忘：用 LSTM 做连续预测》</a>。不要把现在库里的三门公式全算在 1997 年原文头上。</p>
+<h3 id="unit-4-第三步手动操作一次记忆">第三步：手动操作一次记忆</h3>
+<p>用 1 表示「左抽屉」，0 表示初始空白，取 φ = tanh。表中门开关取理想化 0/1；真实 sigmoid 通常只能逼近。采用现代公式，以便演示重置。</p>
+<div class="tablebox"><table>
+<thead>
+<tr class="header">
+<th>帧</th>
+<th>事件</th>
+<th>f、i、g、o</th>
+<th style="text-align: right;">内部 c</th>
+<th style="text-align: right;">输出 h</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>看见钥匙</td>
+<td>1、1、1、0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>无关画面</td>
+<td>1、0、−1、0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>询问位置</td>
+<td>1、0、0、1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">约 0.762</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>新回合清空</td>
+<td>0、0、0、0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>第二帧候选内容是 −1，但输入门关着，没有写入。第三帧不是从当前图像重新发现钥匙，只是把先前的记忆读出来。若只看前两帧的输出，都等于 0，你并不知道内部有没有记忆。</p>
+<h3 id="unit-4-接回世界模型记忆与不确定性分工">接回世界模型：记忆与不确定性分工</h3>
+<p>在 <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/1803.10122">World Models 的模型说明</a>里，视觉模块先压缩画面，时序模块再根据当前编码、动作和历史预测下一编码的分布。记忆单元负责携带历史；下一步可能有几种结果，则由输出分布表达。普通确定性 RNN 也可以配一个概率输出头，不能说 RNN 天生只能预测一种未来。反过来，有循环单元也不能证明模型真的保留了钥匙位置，得设计遮挡后再询问的对照。</p>
+<details class="asidebox"><summary>把“记不住”拆成两种故障</summary><p>若 c 保持不变但 h 接近零，先看输出门；若 c 也一路缩小，先看遗忘门和新写入项。仅凭观测到的 h 无法唯一反推故障。真实网络中门值也依赖前一步隐藏态；看一条直接路径的乘积不等于计算了完整雅可比。</p></details><div class="lab" id="gates"><div class="labtag">实验 02 · LSTM</div><h3>把输出关掉，记忆还在吗？</h3><p>取 c₀=1，不写入新内容，每一步遗忘门固定为 f，输出门固定为 o。图中只走直接路径；0 和 1 按理想开关处理。</p><div class="screenonly"><div class="controls"><label>遗忘门 f <b id="forget-l"></b><input id="forget" type="range" min="0" max="1" step="0.01" value="0.95"></label><label>输出门 o <b id="outgate-l"></b><input id="outgate" type="range" min="0" max="1" step="0.1" value="1"></label><label>经历步数 <b id="steps-l"></b><input id="steps" type="range" min="1" max="50" step="1" value="20"></label></div><div id="gates-viz"></div><p class="read" id="gates-result" aria-live="polite"></p></div><p><b>读图：</b>固定 f=0.95、20 步，c≈0.3585。把 o 从 1 拉到 0，输出 h 归零，内部 c 不动。只把 f 改为 0.99 时，20 步后 c≈0.818。</p><button data-reset="gates" class="screenonly">还原算例</button></div><div class="quiz"><div class="kicker">选做　/　不影响继续阅读</div><h3 id="unit-4-自测与答案">自测与答案</h3>
+<ol type="1">
+<li>连续 20 步没有新写入，初始 c=1，每次 f=0.95。最后剩多少？若每一步 o=0 又如何？</li>
+<li>两段视频当前画面完全一致，只是十帧前钥匙分别存进左右抽屉。如何发现模型是否真正利用历史？</li>
+</ol>
+<details class="answers"><summary>展开答案与原因</summary><p><strong>答案</strong>：① 0.95²⁰ ≈ 0.3585。输出门全关，直接输出都为 0；这不等于内部被清空。例题把其他门值固定。② 保持当前帧和问题相同，只换前面的关键事件。分别测试完整历史、打乱历史和只给当前帧。先排除背景标签泄漏，再比较答案是否跟着关键事件翻转。</p></details>
+</div>
+ <details class="notes screenonly"><summary>留一条笔记 · 标记回看</summary><label>记录我想再看的论证、改过的参数或自己的反例<textarea data-note="latent-2" maxlength="12000" rows="4"></textarea></label><label><input type="checkbox" data-review="latent-2"> 加入回看</label></details>
+ <div class="forward"><a href="#top">回到目录</a><a data-next="latent-2" href="#latent-3">接着读 · VAE · 学一个看得见的后验 →</a></div><aside class="yc-case" id="yc-depth-latent-2"><span class="yc-tag">推演室 · 可复算的教学例，不是论文实测</span><h3>一道门调小一点，十步之后差多少？</h3><p>用 c 表示记忆槽；写入一次 c0=1 后，让输入门关闭，忽略偏置，得到 c_t=f·c_(t−1)，连乘 t 次为 f^t。终端 c10 对初始 c0 的这条直达导数也是 f^10。f=.9 与 .99 看似只差 .09，十步后分别却只剩约35%和90%。忘记门不是开关，而是决定这条直达路径的有效时间尺度。</p><p>若每拍又写入同样的干扰 b=.1，终值成 f^t c0+b(1−f^t)/(1−f)；稳定保存已写信息与屏蔽新干扰是不同工作。这解释为什么要同时有遗忘门和输入门。真实 LSTM 把门做成向量且随状态变化，上述导数只隔离直接细胞路径，不等于网络总导数。</p><details><summary>看可运行的 Python 3 与结果</summary><pre><code>for f in (.9,.99):
+    for b in (0,.1):
+        c=1
+        for _ in range(10): c=f*c+b
+        print(f,b,round(c,4))</code></pre><p>代码从头运行的逐项输出：</p><div class="yc-trace">0.9 0 0.3487
+0.9 0.1 1.0
+0.99 0 0.9044
+0.99 0.1 1.8606</div></details></aside><aside id="wm-cell-latent-2" aria-label="看不到钥匙：究竟是没写、忘掉了，还是读出饱和了？" style="border-left:4px solid #187361;padding:.7rem 1rem;margin:1rem 0;overflow-wrap:anywhere"><p><small>完整讲堂 · 原创推演</small></p><h3>看不到钥匙：究竟是没写、忘掉了，还是读出饱和了？</h3><p>游戏给出三帧：钥匙一闪而过、屏幕被布遮住、提示“现在选左还是右”。玩家只看最后一帧会猜错一半。一个有记忆的控制器也猜错一半时，不妨先停止扩大模型：这条记录能区分写入、保存、读出三个地方吗？</p>
+<h4>两台“黑盒”为什么会交出相同的日志？</h4><p>建一个只装一个符号的实验。钥匙在左把候选写成 +1，在右写成 −1。理想化门值允许取0或1。约定初始 c₀=0，cₜ=fₜcₜ₋₁+iₜgₜ；能交给控制器的是 hₜ=oₜtanh(cₜ)，不是 cₜ。用同一个左钥匙，机器甲在第1拍开写门得到 c₁=1；第2、3拍 f=1、i=0，记忆仍是1，只是读门一直闭着。机器乙从来没开过写门，始终 c=0，读门开关无所谓。二者输出的三次 h 都可以是0，单看误差或“没答出钥匙”无法识别原因。</p>
+<p>若能在离线模型里干预，固定同一次历史，在第3拍<strong>只把 o₃ 打开</strong>。甲立刻输出 tanh(1)≈.762，乙仍是0。若乙也测到0，开放读门并不足以证明当初没看见钥匙：它也可能曾写入、但在第2拍忘了。再干预第2拍 f₂=1 并取同一写入轨迹，或直接查看 c₁、c₂；按因果顺序找到首次分歧。这是模型内部干预，不是对真人记忆的诊断。</p>
+<h4>“数值还在”不等于读出时足够敏感</h4><p>固定 o=1 时，局部斜率为 1−tanh²(c)。在 c=0 处为1，在 c=3 处约.0099。记忆值从3到3.1确实改变了，输出却变化不足.001；线性的下游分类器还可能把它们判成同一类。若模型允许检查门、槽和动作头，把干预前后 <em>c、h、动作分数</em> 三栏并排；若它只输出动作，诚实写“多个机制相容”，不要说已定位。若背景与钥匙总在同一边，同样的行为还可来自背景捷径，要互换背景与钥匙朝向再试。</p>
+<p>回到论文的时间维度：上述门冻结，有助于算一条路径；训练时门会读前一隐藏态，端到端导数还含间接项。这正是“把参数钉住重放以定位故障”与“预测真实训练梯度”的区别。练习：把钥匙改为右侧，读门干预应只翻转符号、不改变幅度；若两侧都变正，应先检查表征还是奖励映射？逐级检查，在哪一级符号首次同号就从哪里查起。</p><details><summary>用 Python 3 重走计算（仅标准库）</summary><pre style="white-space:pre-wrap">from math import tanh
+for mark in (-1,1):
+    for c in (mark,0):
+        print(&#x27;线索、已存、关读、打开读门:&#x27;,mark,c,0,round(tanh(c),3))
+for c in (0,3):
+    print(&#x27;读出局部斜率&#x27;,c,round(1-tanh(c)**2,5))
+print(&#x27;强激活的微小变化&#x27;,round(tanh(3.1)-tanh(3),6))</pre><p>这段教学程序实际输出：</p><pre>线索、已存、关读、打开读门: -1 -1 0 -0.762
+线索、已存、关读、打开读门: -1 0 0 0.0
+线索、已存、关读、打开读门: 1 1 0 0.762
+线索、已存、关读、打开读门: 1 0 0 0.0
+读出局部斜率 0 1.0
+读出局部斜率 3 0.00987
+强激活的微小变化 0.000895</pre></details></aside></section><section class="chapter" id="latent-3" aria-label="VAE · 学一个看得见的后验"><div class="paper-meta"><span class="labtag">状态与概率 · 论文精读 03</span><label class="subtle"><input type="checkbox" data-mark="latent-3"> 标记已读</label></div><h2>VAE｜为什么编码一张图，要输出均值和方差？</h2><div class="lead"><b>写进记忆的，究竟该是一个点还是一群可能？</b><p>岔路口被挡住后，左右各有一半可能。单个均值落在墙上。你可以学习分布，再从中采样多个未来。单峰高斯也未必能准确表达两条路；这里先解决更基本的问题：怎么让一个能采样的编码器被训练出来？</p></div><p><strong>题名中译</strong>：《自编码变分贝叶斯》。Diederik P. Kingma、Max Welling，2013 年预印本。<a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/1312.6114">论文页</a> · <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/1312.6114">全文：§2.2–2.4、§3 和附录 B</a>。</p>
+<h3 id="unit-5-摘要导译生成容易倒着推难">摘要导译｜生成容易，倒着推难</h3>
+<p>假设有一条生成过程：先抽一个看不见的 z，再由 z 生成图像 x。现在给你一张图，哪些 z 可能生成了它？精确后验往往难算。作者提出用网络近似每个样本的后验，再把采样改写为可以传梯度的形式，让大批数据都能通过小批量优化来学习。原文在 MNIST 和 Frey Face 等数据上研究生成与推断，不是直接测试物理预测能力。</p>
+<h3 id="unit-5-第一步分清四个概率尤其两个后验">第一步：分清四个概率，尤其两个后验</h3>
+<div class="tablebox"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>记号</th>
+<th>读法</th>
+<th>在小球视频里怎么想</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>p(z)</td>
+<td>先验</td>
+<td>还没看画面，先规定潜编码常出现在哪</td>
+</tr>
+<tr class="even">
+<td>pθ(x 给定 z)</td>
+<td>观测似然 / 解码器</td>
+<td>假设有这组编码，出现这张图有多合理</td>
+</tr>
+<tr class="odd">
+<td>pθ(z 给定 x)</td>
+<td>模型的真实后验</td>
+<td>按生成模型倒推，哪些编码可能对应此图</td>
+</tr>
+<tr class="even">
+<td>qφ(z 给定 x)</td>
+<td>编码器的近似后验</td>
+<td>用一个容易算的分布去逼近上一行</td>
+</tr>
+</tbody>
+</table></div>
+<p>θ 是生成网络参数，φ 是推断网络参数。这里「真实后验」只表示<strong>给定这个生成模型的精确答案</strong>，不表示 z 就是真实世界里有明确物理单位的位置。普通自编码器可以把 x 直接压成一个向量；这篇论文常见的对角高斯实现则输出每维的均值和方差参数，再从中采样。</p>
+<h3 id="unit-5-第二步elbo-从哪里来">第二步：ELBO 从哪里来？</h3>
+<p>模型想让观测数据出现的概率密度高，也就是最大化 log pθ(x)。直接算要对所有可能的 z 做积分。下面以连续 z 为例，q 表示 qφ(z | x)，假设支持条件满足，所有对数均为自然对数。</p>
+<pre class="text"><code>log pθ(x) = log ∫ pθ(x,z) dz
+          = log E_q[pθ(x,z) / q(z|x)]
+          ≥ E_q[log pθ(x,z) − log q(z|x)]   ← Jensen 不等式
+          = E_q[log pθ(x|z)] − KL(q(z|x) || p(z))
+          = ELBO</code></pre>
+<p>因为 log 是凹函数，「先平均再取 log」不小于「先取 log 再平均」。把联合分布拆成先验与似然的乘积，就得到最后两个项。<strong>训练最大化 ELBO，写损失则最小化负 ELBO。</strong></p>
+<ul>
+<li>第一项鼓励编码对还原输入有用。如果像素观测假设为固定方差高斯，负对数似然才可以化成适当加权的平方误差加常数。不要不加条件地把重构项写成 MSE。</li>
+<li>第二项是编码分布偏离先验的代价。KL(q‖p) = E_q[log q − log p]，有方向，一般不能交换顺序。潜变量不带任何样本信息时 KL 也可能很小，因此不是越小越好。</li>
+<li><strong>另一个常混的 KL</strong>：log pθ(x) − ELBO = KL(q(z|x) ‖ pθ(z|x))。这个是下界与真实对数证据的差距，右边是后验，不是先验。即使下界恰好取等，损失里那项对先验的 KL 也不一定为零。</li>
+</ul>
+<h3 id="unit-5-第三步重参数化手算并写成代码">第三步：重参数化，手算并写成代码</h3>
+<p>取先验 p=N(0,1)，某图的近似后验 q=N(1,0.25)。第二个数是方差，所以 σ=0.5。先抽与参数无关的 ε∼N(0,1)，再算 z=μ+σε。若这次 ε=−1，z=0.5。固定这份噪声时，∂z/∂μ=1、∂z/∂σ=−1，梯度就能从解码器传回编码器。这种做法改变了抽样的实现方式，没有把抽样变成无噪声操作。</p>
+<div class="sourceCode" id="unit-5-cb2"><pre class="sourceCode python"><code class="sourceCode python"><span id="unit-5-cb2-1"><a href="#unit-5-cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># PyTorch 片段：mu、logvar 的形状均为 [batch, latent_dim]</span></span>
+<span id="unit-5-cb2-2"><a href="#unit-5-cb2-2" aria-hidden="true" tabindex="-1"></a>std <span class="op">=</span> (<span class="fl">0.5</span> <span class="op">*</span> logvar).exp()        <span class="co"># logvar 是 log(σ²)</span></span>
+<span id="unit-5-cb2-3"><a href="#unit-5-cb2-3" aria-hidden="true" tabindex="-1"></a>eps <span class="op">=</span> torch.randn_like(std)</span>
+<span id="unit-5-cb2-4"><a href="#unit-5-cb2-4" aria-hidden="true" tabindex="-1"></a>z <span class="op">=</span> mu <span class="op">+</span> std <span class="op">*</span> eps</span>
+<span id="unit-5-cb2-5"><a href="#unit-5-cb2-5" aria-hidden="true" tabindex="-1"></a>kl_each <span class="op">=</span> <span class="fl">0.5</span> <span class="op">*</span> (mu.square() <span class="op">+</span> logvar.exp() <span class="op">-</span> <span class="dv">1</span> <span class="op">-</span> logvar).<span class="bu">sum</span>(<span class="op">-</span><span class="dv">1</span>)</span>
+<span id="unit-5-cb2-6"><a href="#unit-5-cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co"># nll_each 是每个样本的重构负对数似然，形状 [batch]</span></span>
+<span id="unit-5-cb2-7"><a href="#unit-5-cb2-7" aria-hidden="true" tabindex="-1"></a>loss <span class="op">=</span> (nll_each <span class="op">+</span> kl_each).mean()</span></code></pre></div>
+<p>对角高斯对标准正态的 KL 按维相加。一维算例得 0.5 × (1² + 0.25 − 1 − ln 0.25) ≈ 0.8181 nat。若重构负对数似然的这次采样估计为 2.0，同一个样本的负 ELBO 估计约 2.8181。重构项只抽了一次样，KL 在本例却可以解析求出。</p>
+<h3 id="unit-5-终于能读懂-rssm-那两条看似重复的分支">终于能读懂 RSSM 那两条看似重复的分支</h3>
+<p>对照 <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/1811.04551#page=4">PlaNet 图 2 与 §3</a>。以下统一把随机潜状态记作 z，便于衔接上面的 VAE；论文图里用 s。h 是携带历史的确定性部分。</p>
+<pre class="text"><code>上一时刻 h、z 和动作 → hₜ
+只给 hₜ             → p(zₜ | hₜ)       当前帧之前的预测
+给 hₜ 和当前观察 oₜ → q(zₜ | hₜ, oₜ)   加入当前证据的近似后验</code></pre>
+<p>看到真实帧时，可从后验更新，再用重构和奖励预测检查状态有没有保留任务信息；从已观测历史开始想象时，未来的真实帧不存在，只能从条件先验继续滚动。这里的先验一般<strong>不再是固定 N(0,1)</strong>，而是随历史和动作变化的分布。不要把上面代码的标准正态 KL 原封不动套在时序模型里，也不要把所有 RSSM 都说成用了 LSTM 或连续高斯潜变量。</p>
+<details class="asidebox"><summary>为什么不用 q 直接代替真实后验？</summary><p>推断网络 q 只是学习出来的近似。对同一张图，若对数证据为 −4，某个 q 给的下界是 −6，则距离真后验的 KL 是 2；另一候选下界 −4.5，差距缩为 0.5。比较时生成模型要固定，否则对数证据也会动。这个差距用的是 q 与真后验；损失里常见的正则项却是 q 与先验，不能把两者画成同一条线。</p></details><div class="lab" id="vae"><div class="labtag">实验 03 · 重参数化与 KL</div><h3>采样点会变，分布之间的 KL 会跟着变吗？</h3><p>把先验 p 固定为 N(0,1)，用 q=N(μ,σ²) 编码当前观察：z=μ+σε，其中 ε 来自标准正态。改变 ε，看 z 与解析 KL(q∥p) 是否都改变。</p>
+<div class="screenonly"><div class="controls"><label>均值 μ <b id="mul"></b><input type="range" id="mu" min="-2" max="2" step="0.1" value="1"></label><label>标准差 σ <b id="sigl"></b><input type="range" id="sigma" min="0.25" max="2" step="0.25" value="0.5"></label><label>本次噪声 ε <b id="epsl"></b><input type="range" id="eps" min="-2" max="2" step="0.1" value="-1"></label></div><p id="vResult" class="read" aria-live="polite"></p></div>
+<div id="vae-viz" class="screenonly"></div><p><b>默认：</b>z=0.5，KL≈0.8181 nat。μ=1、σ=0.5 固定时，只改 ε 会换采样结果，不会改变两个固定分布的解析 KL。RSSM 中 p 通常由历史和动作产生，而非始终固定为 N(0,1)。</p><button data-reset="vae" class="screenonly">还原算例</button></div><div class="quiz"><div class="kicker">选做　/　不影响继续阅读</div><h3 id="unit-5-自测与答案">自测与答案</h3>
+<ol type="1">
+<li>若 μ=0、logvar=0，则 σ 和 KL 各是多少？若 ε=2，z 是否为零？</li>
+<li>若训练时预测下一帧前先把该帧送入后验网络，再与只看过去的模型比较，有什么问题？</li>
+</ol>
+<details class="answers"><summary>展开答案与原因</summary><p><strong>答案</strong>：① σ=1，KL=0，z=2。分布相同不等于所有样本都取均值。② 前者已用目标帧提供的信息，比较的是重构与预测，不能直接排名。让两者看到相同的历史前缀，未来只给动作，分开报告一步与多步误差才公平。</p></details>
+</div>
+ <details class="notes screenonly"><summary>留一条笔记 · 标记回看</summary><label>记录我想再看的论证、改过的参数或自己的反例<textarea data-note="latent-3" maxlength="12000" rows="4"></textarea></label><label><input type="checkbox" data-review="latent-3"> 加入回看</label></details>
+ <div class="forward"><a href="#top">回到目录</a><a data-next="latent-3" href="#bridge">接着读 · 合流 · 把两条箭头画对 →</a></div><aside class="yc-case" id="yc-depth-latent-3"><span class="yc-tag">推演室 · 可复算的教学例，不是论文实测</span><h3>编码器误差条太宽和太窄，各要付什么代价？</h3><p>做一个可解析的 VAE：先验 z~N(0,1)，编码器 q=N(μ,s²)，解码器 x|z~N(z,1)。一条数据 x=2。去掉与参数无关常数，负 ELBO 是 E[(x−z)²]/2 + KL(q||p)。前一项= [(x−μ)²+s²]/2；后者=[μ²+s²−1−ln(s²)]/2。方差大时两项都可能增加；方差趋零时负对数项发散，阻止把每张图压成完全确定的点。</p><p>对 μ 求导得 μ−x+μ=0，即 μ=1；令 v=s²，对 v 求导为 1−1/(2v)=0，最优 v=0.5。这与该线性高斯模型的解析后验吻合。若解码噪声方差不是1，重构项权重就变了，不能硬套 μ=x/2。下面分别只改均值和方差，观察代价从哪里增加。</p><details><summary>看可运行的 Python 3 与结果</summary><pre><code>from math import log
+for mu,v in [(1,.5),(2,.5),(1,.02)]:
+    rec=((2-mu)**2+v)/2; kl=(mu**2+v-1-log(v))/2
+    print(mu,v,'重建/KL/和',*(round(x,4) for x in (rec,kl,rec+kl)))</code></pre><p>代码从头运行的逐项输出：</p><div class="yc-trace">1 0.5 重建/KL/和 0.75 0.5966 1.3466
+2 0.5 重建/KL/和 0.25 2.0966 2.3466
+1 0.02 重建/KL/和 0.51 1.966 2.476</div></details></aside><aside id="wm-cell-latent-3" aria-label="把 ELBO 的缺口真的算出来：离散隐状态的一枚坏传感器" style="border-left:4px solid #187361;padding:.7rem 1rem;margin:1rem 0;overflow-wrap:anywhere"><p><small>完整讲堂 · 原创推演</small></p><h3>把 ELBO 的缺口真的算出来：离散隐状态的一枚坏传感器</h3><p>连续高斯公式里常把均值、标准差和随机数一起传递，第一次读很难看出变分推断为什么需要一个“近似”分布。暂时把隐变量压到两个状态：门 z 是锁住(1)或开着(0)，各以1/2出现。听见咔哒声 x=1 的概率，在锁住时是.8、开着时是.2。这个玩具例能枚举，所以可用精确答案检查训练目标；真实图像的隐变量大得无法这样求和。</p>
+<h4>一步边缘化、一步反推，再切换到只会粗略猜测的编码器</h4><p>观察咔哒的总概率=.5×.8+.5×.2=.5。真实后验 p(z=1|x=1)=.4/.5=.8。假设编码器 q 只会报.6，不能再把它当作真后验。先算平均重建对数分数 .6 ln .8+.4 ln .2≈−.7777；“平均”在 q 下取，不能拿更大的.8一项代替。再算 q 与先验的 KL=.6 ln(.6/.5)+.4 ln(.4/.5)≈.0201。下界 ELBO≈−.7979，低于 log p(x)=ln .5≈−.6931；<strong>分数越高越好，负数越小反而越差</strong>。</p>
+<p>缺口约.1046从何而来？把 log p(z,x)=log p(z|x)+log p(x) 代入 ELBO=Σq(z)[log p(z,x)−log q(z)]，整理得到 log p(x)−ELBO=KL(q(z)||p(z|x))。用 .6 ln(.6/.8)+.4 ln(.4/.2) 复算会相同。改 q=.8 后缺口消失，但相对先验的KL并没有消失！损失里的KL在问“编码器偏离先验多少”，缺口里的KL在问“近似后验离真实后验多远”。只有后者变成零意味着推断已对齐。</p>
+<h4>一盏完全没用的灯是什么样？</h4><p>把 .8、.2 同时改成 .5：咔哒对两种门一样常见，后验也应是.5，合适的 q 退回先验不是失败。在数据本来很有信息的前一设定，若强制 q 一律=.5，才是丢了信息。把任务换为预测门锁：用模型的 q=.6 按 0.7 阈值会报开，而用真实 .8 会报锁；二者对单个样本都没有保证。这比仅看平均重建漂亮更能反映下游风险。正式VAE中编码器一般用连续 q 并用重参数化估计梯度；本例不把对离散门的求和冒充可微采样训练。</p><details><summary>用 Python 3 重走计算（仅标准库）</summary><pre style="white-space:pre-wrap">from math import log
+def kl(q,p):return q*log(q/p)+(1-q)*log((1-q)/(1-p))
+for q in (.5,.6,.8):
+    elbo=q*log(.8)+(1-q)*log(.2)-kl(q,.5)
+    print(&#x27;q, 先验KL, ELBO, 缺口, 后验KL&#x27;,*(round(v,5) for v in (q,kl(q,.5),elbo,log(.5)-elbo,kl(q,.8))))
+    assert abs(log(.5)-elbo-kl(q,.8))&lt;1e-12</pre><p>这段教学程序实际输出：</p><pre>q, 先验KL, ELBO, 缺口, 后验KL 0.5 0.0 -0.91629 0.22314 0.22314
+q, 先验KL, ELBO, 缺口, 后验KL 0.6 0.02014 -0.7978 0.10465 0.10465
+q, 先验KL, ELBO, 缺口, 后验KL 0.8 0.19274 -0.69315 0.0 0.0</pre></details></aside></section><section class="chapter" id="bridge" aria-label="合流 · 把两条箭头画对"><div class="kicker">合流　/　状态空间</div><h2>在纸上走一遍：模型在哪一步闭上了眼？</h2>
+<p>把刚才三篇拼起来，但不要机械地把 Kalman、LSTM、VAE 三种代码叠起来。这里借它们各自解决的问题，读 PlaNet 的循环状态空间模型（RSSM）。把历史压进确定性记忆 h，把没把握的细节留给随机变量 z。动作 aₜ₋₁ 发生在上一帧和当前帧之间。</p>
+<figure><div class="flow"><b>hₜ₋₁ · zₜ₋₁ · aₜ₋₁</b><span>↓ 递推，尚未看到当前帧</span><b>hₜ = f(hₜ₋₁, zₜ₋₁, aₜ₋₁)</b><div class="fork"><div>只用 hₜ<br><strong>先验 p(zₜ | hₜ)</strong><br>断线时从这里采样</div><div>加当前观测 yₜ<br><strong>后验 q(zₜ | hₜ, yₜ)</strong><br>在线跟踪时用它修正</div></div><span>↓ 两条路选择其一，再把 hₜ 与选出的 zₜ 带到下一步</span></div>
+<figcaption>箭头表示计算依赖，两个盒子描述同一时刻，不是先抽一个先验样本再把它当观测。这里把作者的符号换成前文的 h、z、y。</figcaption></figure>
+<h3 id="bridge-kl">KL 到底在向谁收费？</h3>
+<p>回到“相机报右”。用二元变量来替换高维潜状态，先验 p=(0.6,0.4)，后验 q=(6/7,1/7)。把每种方向的惊讶变化按后验加权，KL(q∥p)=(6/7)ln[(6/7)/0.6]+(1/7)ln[(1/7)/0.4]≈0.159 nat。第二项是负数，不矛盾：非负的是总和。看过照片后调整很多，说明模型不能仅靠历史预知这次证据。它可能是动态模型太弱，也可能是环境本来就随机。</p>
+<p>训练时，观测重建希望 z 留下照片的细节，奖励预测希望留下有用的事件，KL 项使不看照片的先验与看了照片的后验接近。只把 KL 压到零并不能证明学会预测：让两个分布始终相同、根本不看照片也做得到。反过来，只盯重建让后验抄走一切，未来展开时先验又提供不了那些细节。</p>
+<h3 id="rollout">为什么只执行第一步？</h3>
+<p>假设在第 3 格，暂以位置表示状态。候选甲连走两次右，模型估计位置 4、5；乙先等再右，估计 3、4。目标是靠近 5，按末端距离甲胜。真的走了一步，地面打滑，相机却报 3。现在继续照旧走，等于拒绝利用新的证据；先修正状态再重算后两步，才是滚动规划。这个例子只用了两个候选。<a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/1811.04551#page=3">PlaNet §3 与算法 1</a>从一个动作序列分布采样，按预测累积奖励选出优胜者，再用它们更新分布，重复几轮后只执行当前动作。这叫交叉熵方法（CEM），并不要求先训练一个直接输出动作的策略网络。</p>
+<details><summary>换一种理解：能否把真实未来帧用于训练？</summary><p>可以作标签，也可以训练后验分支。区别在于<strong>测试时的输入</strong>。例如只给前 5 帧、预测第 6 至 10 帧，第 6 帧真值可以在评分端出现，不能在第 7 帧开环预测端出现。若每一步都给上一张真值，那是另一项一步预测实验，应另列结果。模型有多个可能未来时，也别仅凭一条像素均方误差给整个分布判死刑。</p></details>
+ <details class="notes screenonly"><summary>留一条笔记 · 标记回看</summary><label>记录我想再看的论证、改过的参数或自己的反例<textarea data-note="bridge" maxlength="12000" rows="4"></textarea></label><label><input type="checkbox" data-review="bridge"> 加入回看</label></details>
+ <div class="forward"><a href="#top">回到目录</a><a data-next="bridge" href="#decision-1">接着读 · Dyna · 把奖励往回传 →</a></div><aside class="yc-case" id="yc-depth-bridge"><span class="yc-tag">推演室 · 可复算的教学例，不是论文实测</span><h3>连续五拍断线，为什么误差条要越张越开？</h3><p>摄影机突然断线，模型还能凭小球速度外推，但没有凭空获得新证据。用一维随机游走，P 表示位置方差，过程噪声方差 Q=.25 且各步独立。断线时 P'=P+Q。初值 P=.5；五步后是1.75，不是 .5×5，也不是一直 .5。标准差是方差开方：区间宽度随 √P 而不是 P 线性增加。</p><p>第六拍接回相机，若当前预测均值5米、预测方差1.75、测得6米、观测方差.25（此处就在第五拍后立刻读数，不再推一步），增益为.875，更新到5.875米，方差.21875。若离线模拟过程边走边拿真实未来位置校正，报告误差会好看，但那已不是断线期间的预测能力。打开下方代码，沿表区分「没有观测」和「有读数但与预测相同」：后者仍会收窄方差。</p><details><summary>看可运行的 Python 3 与结果</summary><pre><code>P=.5
+for t in range(1,6):
+    P+=.25;print('断线',t,'P',P)
+K=P/(P+.25)
+for z in (5,6):print('恢复读数',z,'位置',5+K*(z-5),'更新方差',(1-K)*P)</code></pre><p>代码从头运行的逐项输出：</p><div class="yc-trace">断线 1 P 0.75
+断线 2 P 1.0
+断线 3 P 1.25
+断线 4 P 1.5
+断线 5 P 1.75
+恢复读数 5 位置 5.0 更新方差 0.21875
+恢复读数 6 位置 5.875 更新方差 0.21875</div></details></aside></section><section class="chapter" id="decision-1" aria-label="Dyna · 把奖励往回传"><div class="paper-meta"><span class="labtag">策略与规划 · 论文精读 04</span><label class="subtle"><input type="checkbox" data-mark="decision-1"> 标记已读</label></div><h2>Dyna｜走过一次终点，起点怎么也学到东西？</h2><div class="lead"><b>会预测下一格，为何仍然不知道该往哪走？</b><p>只知道 A 向右到 B，不能说明 B 值得去。把终点奖励接上，再把将来的收益折回今天，才得到动作的评分。现实花时间到达过一次，模型是否允许重算之前那些选择？</p></div><p><strong>题名中译</strong>　《基于近似动态规划，整合学习、规划与反应的架构》。Richard S. Sutton，ICML 1990。<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1016/B978-1-55860-141-3.50030-4">出版记录与论文</a> · <a target="_blank" rel="noopener noreferrer" href="https://www.derongliu.org/adp/adp-cdrom/refs/sutton19900216.pdf">原文 PDF，先看图 1、3、4</a></p>
+<h3 id="unit-6-从一笔迟到的奖励开始">从一笔“迟到的奖励”开始</h3>
+<p>玩一个教学用小迷宫。每次都从 A 出发，向右到 B 没分，再向右到 G 得 1 分且结束。走到 B 时还没看到奖品，为什么第一步也值得走？先把问题翻译成马尔可夫决策过程（MDP）。</p>
+<div class="tablebox"><table>
+<thead>
+<tr class="header">
+<th>记号</th>
+<th>意思</th>
+<th>本例</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>s，a</td>
+<td>环境状态，选的动作</td>
+<td>在 A，向右</td>
+</tr>
+<tr class="even">
+<td>p(s′, r ∣ s, a)</td>
+<td>下一状态和奖励的条件分布</td>
+<td>必到 B，奖励 0</td>
+</tr>
+<tr class="odd">
+<td>π(a ∣ s)</td>
+<td>策略，给定状态如何选动作</td>
+<td>在 A 向右的概率</td>
+</tr>
+<tr class="even">
+<td>γ</td>
+<td>折扣，未来每迟一步乘一次</td>
+<td>0.9</td>
+</tr>
+</tbody>
+</table></div>
+<p>马尔可夫假设说：给定当前状态和动作，过去的细节不再改变下一步结果的分布。若闸门要靠先前捡到的钥匙打开，位置不足以当状态，得补“有没有钥匙”。部分可观测时，可用历史推断状态。这里才和前面的时序表示连起来。</p>
+<h3 id="unit-6-摘要导译">摘要导译</h3>
+<p>Sutton 想让系统在真实试错之外还能排练：一边从经验学环境，一边用环境模型制造假想经验，借同一套价值更新把信息传出去。Dyna-PI 分开维护策略和评价；Dyna-Q 则用状态和动作的评分指导动作选择。文章还考察了旧路被堵、新路开放时如何重新探索。</p>
+<h3 id="unit-6-把-bellman-更新从定义推出来">把 Bellman 更新从定义推出来</h3>
+<p>折扣回报 Gₜ = rₜ₊₁ + γrₜ₊₂ + γ²rₜ₊₃ + …。把第一项以外的 γ 提出来，就有 Gₜ = rₜ₊₁ + γGₜ₊₁。V 是从某状态出发能得到的期望回报；Q 是先固定第一步动作再往下走的期望回报。若遵循给定策略，V 是各动作 Q 按该策略概率加权的平均。</p>
+<p>如果目标是最优行为，下一步就要考虑哪个动作价值最大。对所有可能的环境结果取期望，就是 Bellman 最优关系。手里只有一次转移时，可以用这个结果做一次<strong>采样更新</strong>。下式用现代记号写出教学版单步 Q-learning；不是整篇论文的唯一定义。</p>
+<pre class="text"><code>若终止：target = r
+否则：  target = r + γ × max_b Q(s′, b)
+误差 δ = target − Q(s, a)
+新 Q(s, a) = 旧 Q(s, a) + η × δ</code></pre>
+<p>η 是学习步长。用下一步已有的估计帮助更新当前估计，叫自举（bootstrapping）。上式的 max 是对<strong>下一状态的可选动作</strong>求最大，不是从几个随机环境结果里挑最幸运的一个。</p>
+<h3 id="unit-6-手算把奖励沿链条往回传">手算：把奖励沿链条往回传</h3>
+<p>所有 Q 初始为 0，教学用 η=1，γ=0.9，环境确定，没写出的其他动作价值不超过 0。把模型先实现成一张表，按状态和动作查出下个状态、奖励和是否终止。</p>
+<div class="tablebox"><table>
+<thead>
+<tr class="header">
+<th>时刻</th>
+<th>转移来源</th>
+<th style="text-align: right;">目标值</th>
+<th style="text-align: right;">Q(A,右)</th>
+<th style="text-align: right;">Q(B,右)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>真实 A→B</td>
+<td style="text-align: right;">0 + 0.9×0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>真实 B→G</td>
+<td style="text-align: right;">1，终止</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>模型 A→B</td>
+<td style="text-align: right;">0 + 0.9×1</td>
+<td style="text-align: right;">0.9</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table></div>
+<p>第三次没真的再走一步。模型记住了 A 通 B；B 的价值已经更新，重算旧转移就能带回新信息。这里特意选 A 演示，随机采样不保证恰好抽到它。若环境随机，只存最后一个结果会把概率分布压成单点；可以先做频数表，按估计分布采样。</p>
+<p><strong>已知模型、学得模型、经验回放。</strong> 若提供棋规，可直接用规则模拟；若规则未知，从真实转移估计，模型就可能错。普通回放只重抽存过的样本，模型学习则能提供条件转移预测。确定性查表这个特例里，两者喂给 Q 更新的样本可以相同。不要把“做了更多次更新”自动解释成“学会了没见过的动作”。</p>
+<h3 id="unit-6-读原图再回到-dreamer">读原图，再回到 Dreamer</h3>
+<p>原文图 3 比的是 <strong>Dyna-PI</strong>，不是刚才的 Dyna-Q 手算。6×9 迷宫中每次真实交互后做 0、10 或 100 次假想更新，每条曲线来自 100 次运行的平均。纵轴是每趟走了多少步；k=100 的系统通常在第 4 趟已找到并走最优路径。不同组有参数调节，横轴也不是墙钟时间，所以不能说“训练速度提高 100 倍”。</p>
+<p>回读 Dreamer 时，先标明真实序列怎样教会模型、想象轨迹又训练了谁。现代方法可以在潜状态做多步想象，和这里的单步查表不同；<strong>模型能否提供可信的练习材料</strong>是共同问题。</p>
+<details class="asidebox"><summary>再看一个顺序陷阱</summary><p>A→B→G 的两条经验都已存好，Q 初值为 0，学习率 1。先回放 A→B 再回放 B→G，第一步仍看见旧的 0。先回放 B→G 再回放 A→B，A 立即变为 0.9。数据完全一样，更新次序改变信息传播速度；不能从一次演示推断所有采样次序的平均收益。</p></details><div class="lab" id="replay"><div class="labtag">实验 04 · Dyna</div><h3>真实体验只走两步，额外排练能改变决定吗？</h3><p>在 A 可立即拿 0.4，或右移无奖到 B，再右移到 G 得 1。右移的真实样本按 A、B 顺序各更新一次，初值 0、学习率 1、γ=0.9。再用冻结的模型反复按 B、A 顺序各更新一遍，称一轮。</p><div class="screenonly"><div class="controls"><label>回放轮数 <b id="rounds-l"></b><input id="rounds" type="range" min="0" max="6" step="1" value="1"></label><label>模型的终点奖励 <b id="wrong-l"></b><input id="wrong" type="range" min="-1" max="2" step="0.1" value="1"></label></div><div id="replay-viz"></div><p class="read" id="replay-result" aria-live="polite"></p></div><p><b>读图：</b>0 轮时 Q(A,右)=0；一轮正确回放后为 0.9。若模型误记终点奖励为 −1，同样的一轮却把它改成 −0.9。模型数据不是新的独立证据。</p><button data-reset="replay" class="screenonly">还原算例</button></div><div class="quiz"><div class="kicker">选做　/　不影响继续阅读</div><p><strong>自测。</strong> ① 表中第 3 步若单独改用 η=0.5，Q(A,右) 是多少？② 真环境刚把 A→B 路堵了，多用旧模型练 100 次能否发现？</p>
+<details class="answers"><summary>展开答案与原因</summary><p><strong>解析。</strong> ① 0 + 0.5×(0.9−0)=0.45。② 不能只靠一份没变化的错误模型发现新事实。还得再观测环境，更新转移或保留不确定性；重复想象甚至可能强化旧错。</p></details>
+</div>
+ <details class="notes screenonly"><summary>留一条笔记 · 标记回看</summary><label>记录我想再看的论证、改过的参数或自己的反例<textarea data-note="decision-1" maxlength="12000" rows="4"></textarea></label><label><input type="checkbox" data-review="decision-1"> 加入回看</label></details>
+ <div class="forward"><a href="#top">回到目录</a><a data-next="decision-1" href="#decision-2">接着读 · PPO · 策略该往哪边动 →</a></div><aside class="yc-case" id="yc-depth-decision-1"><span class="yc-tag">推演室 · 可复算的教学例，不是论文实测</span><h3>为什么学会了终点奖励，起点却还不知道？</h3><p>走廊 A→B→终点，只有最后一跳奖励1，γ=.9，学习率先用1。真实采样按 A、B 的顺序：更新 A 时 Q(B)=0，于是 Q(A) 仍是0；更新 B 后 Q(B)=1。Dyna 保存了观察过的 (起点,动作)→(奖励,终点)，可在没有再走整条走廊时重放 A，于是 Q(A)=0+.9×1=.9。</p><p>这里模型是确定表，不是访问了未来。如果门后来被锁，老表还会凭空传播过时价值。真正要比较的是「同样两次环境交互，额外模型更新能否节省下一次试错」，而非「同样计算成本是否一定更快」。多一条虚拟更新有开销，分布变化时还需刷新表。</p><details><summary>看可运行的 Python 3 与结果</summary><pre><code>q={'A':0,'B':0,'终':0}
+for s,r,t in [('A',0,'B'),('B',1,'终'),('A',0,'B')]:
+    q[s]=r+.9*q[t]; print('更新',s,'A/B=',q['A'],q['B'])</code></pre><p>代码从头运行的逐项输出：</p><div class="yc-trace">更新 A A/B= 0.0 0
+更新 B A/B= 0.0 1.0
+更新 A A/B= 0.9 1.0</div></details></aside><aside id="wm-cell-decision-1" aria-label="只记“最常见下一步”的模型，为什么能把安全选择练错？" style="border-left:4px solid #187361;padding:.7rem 1rem;margin:1rem 0;overflow-wrap:anywhere"><p><small>完整讲堂 · 原创推演</small></p><h3>只记“最常见下一步”的模型，为什么能把安全选择练错？</h3><p>课件中的链条是确定性的，因此“存最后一次 / 存最常见一次 / 存全部频率”看起来没有区别。现在从同一个路口选一条配送路线：保守路线每次净收益 .2；快捷路线在20次真实试走中16次按时（收益+1），4次误点（收益−4），到站即终止。当前先只把观测频率当模型，不把20次说成整个城市的真相。</p>
+<h4>同一份日志，可给规划器三种不同的世界</h4><p>模型A保存带计数的结果。对快捷路作期望备份，目标=.8×1+.2×(−4)=0；安全路=.2，选择安全。若用 A 来采样虚拟体验，按.8/.2随机抽，每个想象目标是1或−4，而不是0；许多独立抽样的平均值才逼近模型期望。模型B只保存最常见结果，于是所有想象目标都是+1，选快捷。模型C只记最后一次，若那次刚好误点，就都预测−4；交换真实日志的先后，经验频率完全不变而C翻转。这一行的差别来自模型对随机性的表示，不来自 Bellman 公式。</p>
+<p>设快捷原有 Q=−1，每次用 A 的<strong>期望</strong>目标，步长 α=.5。连续三次想象更新得−.5、−.25、−.125，极限为0；若把模型B的1当目标则是0、.5、.75，最终甚至超过安全路线。注意16次成功不是“行动有80%概率优于另一条”：你必须把失败代价也乘进去。若真正成功概率 p 未知，期望=5p−4，要赢过.2须 p&gt;.84；观察16/20没有证明总体p永远低于阈值。</p>
+<h4>从这个反例安排一次能辨错的实测</h4><p>保持真实交互数和真实样本顺序一致，只换记录规则，画两条线：对<strong>模型</strong>的值估计误差、独立真实批次上的回报。把规划次数加倍，第二项不会自动改善。再把末次结果对调重放C、把B换回分支模型以区分“样本少”与“已看过坏结果却抹掉它”；真实时段若降雨，则分布又可能改变，冻结旧频率也会过时。若现实任务还需多步，目标再加各分支的折扣未来值，不能把各支价值先取最大再按需要挑分支。这段是Dyna机制的反例，不是原论文交通实测。</p><details><summary>用 Python 3 重走计算（仅标准库）</summary><pre style="white-space:pre-wrap">def trace(q,target):
+    seq=[]
+    for _ in range(3):
+        q += .5*(target-q); seq.append(q)
+    return seq
+logs=[1]*16+[-4]*4
+for name,target in [(&#x27;频率期望&#x27;,sum(logs)/len(logs)),(&#x27;众数&#x27;,1),(&#x27;最近一次&#x27;,logs[-1])]:
+    print(name,target,trace(-1,target))
+print(&#x27;占优所需临界概率&#x27;,(4+.2)/5)</pre><p>这段教学程序实际输出：</p><pre>频率期望 0.0 [-0.5, -0.25, -0.125]
+众数 1 [0.0, 0.5, 0.75]
+最近一次 -4 [-2.5, -3.25, -3.625]
+占优所需临界概率 0.8400000000000001</pre></details></aside></section><section class="chapter" id="decision-2" aria-label="PPO · 策略该往哪边动"><div class="paper-meta"><span class="labtag">策略与规划 · 论文精读 05</span><label class="subtle"><input type="checkbox" data-mark="decision-2"> 标记已读</label></div><h2>PPO｜知道一个动作比预期好，怎样更新策略？</h2><div class="lead"><b>模型给了一条好轨迹，策略能一次就全改吗？</b><p>Dyna 表格里，改一个格子通常不动其他格子。神经网络的参数却是共享的。只凭一批旧动作猛推参数，正在评分的策略可能很快离采样时的策略太远。PPO 的做法是在目标函数上收住部分额外好处。</p></div><p><strong>题名中译</strong>　《近端策略优化算法》。John Schulman 等，2017，预印本。<a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/1707.06347">论文主页</a> · <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/1707.06347#page=3">式 7、图 1 与算法 1</a></p>
+<h3 id="unit-7-摘要导译">摘要导译</h3>
+<p>策略梯度用交互样本调整动作概率。作者希望用同一批新采样的数据多学几轮，又不鼓励新策略离采样策略太远。论文研究一组替代目标，其中常用版本是 PPO-Clip：比较新旧动作概率的比值，在已有改善太大时停止为该样本继续加分。</p>
+<h3 id="unit-7-actor-和-critic-各答一个问题">Actor 和 Critic 各答一个问题</h3>
+<ul>
+<li><strong>Actor（策略）</strong>输出动作分布 πθ。比如向右 0.4，等待 0.6。</li>
+<li><strong>Critic（评价器）</strong>估计在某状态按策略继续行动的回报 V。它可以在还没看到全部未来时提供参考，不负责产生下一帧。</li>
+<li><strong>优势 A(s,a)=Q(s,a)−V(s)</strong> 衡量动作相对平常水平好多少。绝对回报为正也可能比预期差。</li>
+</ul>
+<p>在简化的单步估计中，若 V(s)=3、r=1、γ=0.9、V(s′)=4 且没有终止，则优势估计 δ=1+0.9×4−3=1.6。如果这一步真实终止，不能再加 0.9×4，此时 δ=−2。正式训练可把多步时序差分误差加权组合，减少只看一步的局限。</p>
+<h3 id="unit-7-为什么策略梯度里有-log">为什么策略梯度里有 log？</h3>
+<p>先只看一个固定状态的一次选择，暂时把每个动作的评价 q(a) 看作常数。期望为 J=Σ πθ(a)q(a)。利用 ∇π=π∇log π，可以把梯度写成“按 π 抽一个动作，再算 q(a)∇log πθ(a) 的平均”。不依赖动作的基线 b 不改变该期望，因为 Σ∇πθ(a)=∇1=0。于是可用 q(a)−b 强调比预期好的动作。多步问题还要考虑访问到的状态和未来回报，这一步只解释公式的局部结构。</p>
+<p>用二元策略算一次：设向右概率 p=sigmoid(u)，则采到向右时，log p 对 u 的导数为 1−p。p=0.4、优势估计 +2，梯度上升信号为 2×0.6=1.2；优势改成 −2，方向翻转。这里是在采样策略处看的局部梯度，不是把概率直接加 1.2。</p>
+<h3 id="unit-7-读式-7正负优势不能套同一个截断方向">读式 7：正负优势不能套同一个截断方向</h3>
+<p>记 ρ=新策略给已采动作的概率 / 采样时的旧概率。取 ε=0.2，先算两项，再取其中较小的一项做最大化。优势估计在这一步固定。</p>
+<pre class="text"><code>原始项 = ρ × A
+截断项 = clip(ρ, 0.8, 1.2) × A
+单样本目标 = min(原始项, 截断项)</code></pre>
+<div class="tablebox"><table>
+<thead>
+<tr class="header">
+<th>旧概率→新概率</th>
+<th style="text-align: right;">ρ</th>
+<th style="text-align: right;">A</th>
+<th style="text-align: right;">原始项</th>
+<th style="text-align: right;">截断项</th>
+<th style="text-align: right;">取小</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0.4→0.6</td>
+<td style="text-align: right;">1.5</td>
+<td style="text-align: right;">+2</td>
+<td style="text-align: right;">3.0</td>
+<td style="text-align: right;">2.4</td>
+<td style="text-align: right;">2.4</td>
+</tr>
+<tr class="even">
+<td>0.4→0.6</td>
+<td style="text-align: right;">1.5</td>
+<td style="text-align: right;">−2</td>
+<td style="text-align: right;">−3.0</td>
+<td style="text-align: right;">−2.4</td>
+<td style="text-align: right;">−3.0</td>
+</tr>
+<tr class="odd">
+<td>0.4→0.2</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">−2</td>
+<td style="text-align: right;">−1.0</td>
+<td style="text-align: right;">−1.6</td>
+<td style="text-align: right;">−1.6</td>
+</tr>
+</tbody>
+</table></div>
+<p>第一行是好动作已被大幅提高概率，不再继续加分。第二行是坏动作反而变得更常见，要保留那笔惩罚。第三行是坏动作概率已经降低很多，继续降低不再使该样本得分变好。<strong>截断作用于替代目标，不能保证每个更新后的概率比都在区间内。</strong> 多样本共享参数时，别的样本仍可推动它变化。</p>
+<h3 id="unit-7-哪一处能迁移到世界模型">哪一处能迁移到世界模型？</h3>
+<p>论文表 1 在 7 个连续控制环境各跑 3 个种子，按各次最后 100 局的平均回报做环境内归一化，再汇总 21 次。ε=0.2 的截断版为 0.82；这不是 82% 成功率，也不等于在任何环境都该取 0.2。作为对照，ε=0.1 和 0.3 分别为 0.76、0.70。</p>
+<p>标准 PPO 可以直接与环境训练，不要求预测模型。把它当作理解 Actor、Critic、优势的练习；<strong>DreamerV3 并非 PPO 加一个视频预测器</strong>。读 Dreamer 时问清：策略在真实环境还是想象轨迹上更新？价值目标依赖谁预测的奖励与终止？即使策略更新很稳，目标来自错误模型仍会学偏。</p>
+<details class="asidebox"><summary>用分段式看清负优势</summary><p>当 A>0，min(rA,clip(r)A)=A×min(r,1.2)。当 A<0，乘负数会颠倒大小，结果是 A×max(r,0.8)。前者不再奖励过猛的上涨，后者不再奖励过猛的下跌。两式都保留了变坏方向的惩罚；另有其他样本、熵或价值损失时，共享参数依然可能继续变化。</p></details><div class="lab" id="ppo"><div class="labtag">实验 05 · 策略学习</div><h3>为什么 PPO 不在所有方向都截断？</h3><p>旧策略给样本动作的概率为 0.4。令 r=p_new/0.4、截断范围 [0.8,1.2]。目标是 max 方向的 min(rA, clip(r)A)。A 表示该动作比预期好或坏。</p>
+<div class="screenonly"><div class="controls"><label>新策略概率 <b id="pl"></b><input id="prob" type="range" min="0.05" max="0.95" value="0.6" step="0.05"></label><label>样本优势<select id="adv"><option value="2">A=+2</option><option value="-2">A=−2</option></select></label></div><p id="pResult" class="read" aria-live="polite"></p></div>
+<div id="ppo-viz" class="screenonly"></div><p><b>手算：</b>比率 1.5 且 A=+2，选 min(3,2.4)=2.4；若 A=−2，选 min(−3,−2.4)=−3。它限制某些方向上的额外收益，不是把概率或 KL 硬锁在区间内。</p><button data-reset="ppo" class="screenonly">还原算例</button></div><div class="quiz"><div class="kicker">选做　/　不影响继续阅读</div><p><strong>自测。</strong> ① 回报 5，基线 7，优势估计多少？② 旧概率 0.4、新概率 0.2、A=+2，式 7 的单样本目标是多少？</p>
+<details class="answers"><summary>展开答案与原因</summary><p><strong>解析。</strong> ① −2。② ρ=0.5，取 min(1.0,1.6)=1.0。好的动作概率下降，算法不能假装它只下降了 20%。</p></details>
+</div>
+ <details class="notes screenonly"><summary>留一条笔记 · 标记回看</summary><label>记录我想再看的论证、改过的参数或自己的反例<textarea data-note="decision-2" maxlength="12000" rows="4"></textarea></label><label><input type="checkbox" data-review="decision-2"> 加入回看</label></details>
+ <div class="forward"><a href="#top">回到目录</a><a data-next="decision-2" href="#decision-3">接着读 · UCT · 给稀有分支一次机会 →</a></div><aside class="yc-case" id="yc-depth-decision-2"><span class="yc-tag">推演室 · 可复算的教学例，不是论文实测</span><h3>被剪掉的是哪边：正优势和负优势不能共用一句口诀</h3><p>旧策略选某动作概率0.2，新策略若改到0.32，概率比 r=1.6。PPO 的单样本目标取 min(rA, clip(r,0.8,1.2)A)，其中 A 表示比当时预期好多少。A=2 时，想把动作概率越推越高，第二支最多2.4；A=−2 时，继续提高差动作概率应受罚，较小值反而是−3.2，不能把惩罚也截平。</p><p>把新概率降成0.1，再算负优势会得到 −1.6 而非 −1：降得足够多后，额外改善不再被鼓励。剪裁的是代理目标的某些方向，不是保证所有参数或所有动作概率都不会移动；别把 clip 当成硬的 KL 约束。</p><details><summary>看可运行的 Python 3 与结果</summary><pre><code>for p in (.32,.10):
+    for a in (2,-2):
+        r=p/.2; raw=r*a; bounded=min(1.2,max(.8,r))*a
+        print(p,a,round(raw,2),round(bounded,2),round(min(raw,bounded),2))</code></pre><p>代码从头运行的逐项输出：</p><div class="yc-trace">0.32 2 3.2 2.4 2.4
+0.32 -2 -3.2 -2.4 -3.2
+0.1 2 1.0 1.6 1.0
+0.1 -2 -1.0 -1.6 -1.6</div></details></aside><aside id="wm-cell-decision-2" aria-label="一个样本已被 PPO 剪平，下一轮它的动作概率为什么还升？" style="border-left:4px solid #187361;padding:.7rem 1rem;margin:1rem 0;overflow-wrap:anywhere"><p><small>完整讲堂 · 原创推演</small></p><h3>一个样本已被 PPO 剪平，下一轮它的动作概率为什么还升？</h3><p>有两个状态 A、B，共用一个轻量策略：动作按下的概率分别为 σ(2w) 与 σ(0.5w)，另一个动作为不按，概率取补数。σ(x)=1/(1+exp(−x))。冻结旧 w=0，两处“按下”都为.5。本批刚好各有一个按下样本，优势各+1，不计熵和价值项。把 w 暂取 ln(1.5)≈.4055。问题是：A 的样本已经剪平，是否意味着 A 的动作概率最多 .6？</p>
+<h4>先区分“这条样本给什么梯度”和“共享参数接到什么梯度”</h4><p>在A，exp(2w)=2.25，故 p=2.25/3.25=.6923，r=p/.5=1.3846。正优势、ε=.2，A 的目标 min(r,1.2)=1.2，对 w 的局部斜率为0。在B，exp(.5w)=√1.5，p≈.5505，r≈1.101；仍在可改善区，导数 dr/dw=2×.5×p(1−p)≈.2474。样本平均时总导数约.1237，大于零，梯度上升仍会推高 w！两状态共享同一个参数，A 本身不给奖励，也不代表别人的梯度不能改变它。</p>
+<p>演示一个假定的步子 w→w+.5（为了看清，不是推荐学习率）。重新算得 A 的 p 约 .859，B 约 .611。此时 B 自己也跨过.6。跳步前梯度只告诉你局部方向，不承诺跳步后仍在同一分段。从千百条训练日志只看“一半样本目标被截断”不能推出整套策略的更新距离被硬限制：还得检查每种状态旧新两策略、未采到的动作、比例分布和新回合回报。若A、B完全用不同参数，并移除其他损失，B的梯度就不再推动A，这个对照把共享性和剪裁本身区分开。</p>
+<p>最后反过来：若A的优势改为−1，在 r_A&gt;1.2 区间，目标取较差的 −r 而不是 −1.2，因此会主动惩罚A上升。这是按数据重新给信用，不是给策略一条确定的上下边界。本实验只讲原PPO剪裁代理目标；不把它当作Dreamer具体训练法。</p><details><summary>用 Python 3 重走计算（仅标准库）</summary><pre style="white-space:pre-wrap">from math import exp,log
+p=lambda x:1/(1+exp(-x))
+for w in (log(1.5),log(1.5)+.5):
+    probs=[p(k*w) for k in (2,.5)]
+    print(&#x27;w&#x27;,round(w,4),&#x27;p(A,B)&#x27;,[round(x,4) for x in probs],
+          &#x27;两样本目标&#x27;,[round(min(2*x,1.2),4) for x in probs])
+b=p(.5*log(1.5))
+print(&#x27;平均目标的局部导数&#x27;,round(.5*b*(1-b),5))</pre><p>这段教学程序实际输出：</p><pre>w 0.4055 p(A,B) [0.6923, 0.5505] 两样本目标 [1.2, 1.101]
+w 0.9055 p(A,B) [0.8595, 0.6113] 两样本目标 [1.2, 1.2]
+平均目标的局部导数 0.12372</pre></details></aside></section><section class="chapter" id="decision-3" aria-label="UCT · 给稀有分支一次机会"><div class="paper-meta"><span class="labtag">策略与规划 · 论文精读 06</span><label class="subtle"><input type="checkbox" data-mark="decision-3"> 标记已读</label></div><h2>UCT｜只剩一次模拟机会，应该试哪条路？</h2><div class="lead"><b>“再试一次”与“真的去做”，是同一个选择吗？</b><p>等车试了 1 次，向右试了 9 次，等待的平均收益更低。若下一次只在模拟器里尝试，先补最没把握的一边有价值。若是真要执行，仍应另定根节点规则，不必把探索奖励也当成真实回报。</p></div><p><strong>题名中译</strong>　《基于多臂老虎机方法的蒙特卡洛规划》。Levente Kocsis、Csaba Szepesvári，ECML 2006。<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1007/11871842_29">出版记录</a> · <a target="_blank" rel="noopener noreferrer" href="https://aima.cs.berkeley.edu/~russell/classes/cs294/s11/readings/Kocsis%2BSzepesvari%3A2006.pdf">论文 PDF，第 2 节与图 1</a></p>
+<h3 id="unit-8-摘要导译">摘要导译</h3>
+<p>有一个能模拟后果的环境模型时，每次都平均尝试所有分支很费计算。UCT 把“优先试目前看好的动作”和“给样本少的动作留机会”组合起来，把这种选择递归地用于树内节点。论文在特定条件下分析采样误差和一致性，也在合成博弈与帆船导航问题中比较采样效率。</p>
+<h3 id="unit-8-搜索树是决策时临时搭的一套账本">搜索树是决策时临时搭的一套账本</h3>
+<pre class="text"><code>                 当前状态 s
+              /              \
+        向右：9 次           等待：1 次
+        平均 0.70           平均 0.40
+           |                     |
+      先看模型预测          先看模型预测
+      再选下一步            再选下一步</code></pre>
+<p><strong>蒙特卡洛</strong>在这里指通过反复模拟来估计长期回报。<strong>多臂老虎机</strong>是一个抽象比喻：每个可选动作都是一个选项，回报水平未知，选过才有样本。UCT 把这种单处选择嵌到树上。模型可来自已知规则，也可以学得；算法首先要求能从当前状态和动作采样后果，并不要求一定有神经网络。</p>
+<p>一次模拟可以按这四步读：按统计量在已有分支之间选择；遇到新位置时记录节点；继续模拟到终止或截断；把后续回报沿来路更新到相应的动作统计里。下次再经过这些节点，新统计就改变搜索方向。原文图 1 用递归实现，不要求把这四步写成四个函数。</p>
+<h3 id="unit-8-手算平均更差的分支为什么反而值得试">手算：平均更差的分支为什么反而值得试？</h3>
+<p>采用便于手算的 UCT 形式。N 是当前父节点访问次数，n 是该动作访问次数，Q̄ 是该动作在树内的平均模拟回报。c 调节探索强度，数值要与回报尺度匹配。未访问的合法动作先单独处理，不能除以零。</p>
+<pre class="text"><code>选择分 = Q̄ + c × √(ln N / n)</code></pre>
+<p>取 c=0.5，N=10，ln 10≈2.303。向右得 0.70+0.5×√(2.303/9)≈0.953；等待得 0.40+0.5×√2.303≈1.159。所以<strong>下一次模拟选等待</strong>。若这次等待的模拟回报为 0.9，就把它的 n 更新成 2，平均回报变成 (0.4+0.9)/2=0.65。父节点访问次数变成 11。</p>
+<p>这时若预算用完，按原文图 1 的根动作推荐规则选平均回报较高的向右（0.70 大于 0.65）。下一次想探索的动作，和最终要执行的动作，不一定相同。有些后续系统按根访问数决策，不能把选分支和最后选动作混作一条公式。</p>
+<h3 id="unit-8-回传和-dyna-更新看起来像究竟哪里不同">回传和 Dyna 更新看起来像，究竟哪里不同？</h3>
+<p>若这条模拟轨迹先拿到 0，再得到 1 并终止，γ=0.9，则第二条边的本次回报为 1，第一条边为 0.9。用它们更新各自的模拟平均值。Dyna-Q 的教学更新则把“即时奖励 + 下一步已有的最高 Q 估计”作为目标。两者都能向前传递价值，但回报来源、统计保存位置和计算时机不同。</p>
+<div class="tablebox"><table>
+<thead>
+<tr class="header">
+<th>方法</th>
+<th>在哪花计算</th>
+<th>主要留下什么</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Dyna-Q</td>
+<td>真实交互间穿插模型更新</td>
+<td>可跨决策复用的 Q 和学得的模型</td>
+</tr>
+<tr class="even">
+<td>PPO</td>
+<td>轨迹采样后优化策略与评价器</td>
+<td>可直接输出动作分布的策略</td>
+</tr>
+<tr class="odd">
+<td>UCT</td>
+<td>围绕当前局面模拟多条轨迹</td>
+<td>局部搜索统计和本次动作建议</td>
+</tr>
+</tbody>
+</table></div>
+<p>回读 MuZero 时，在树的每条边标出预测奖励，在叶节点标出价值估计，再找策略先验在哪里影响探索。MuZero 使用带策略先验的树搜索，不能直接拿这节只有均值和次数的教学算式当作它的完整选边规则。</p>
+<h3 id="unit-8-为什么模拟次数再多也可能错">为什么模拟次数再多也可能错？</h3>
+<p>原文讨论有限时域或折扣任务的一致性，定理 6 的有限时域分析对奖励范围、搜索深度和探索项均有条件。它解决的是模拟样本有限引起的估计误差，不会自动消除模拟器与真实环境的差异。若模型把关着的门预测成开着，多搜会越来越相信模型里的捷径。<strong>减少采样误差和修正模型偏差是两件事。</strong></p>
+<details class="asidebox"><summary>探索项不是误差的万能刻度</summary><p>把所有回报乘 100，经验均值及其差异也扩大 100 倍。如果 c 不改，探索项会相对缩小。想保持同一选择，应同比例缩放 c。这个常数不是无单位的普适真理；模型在没见过的区域自信地预测错时，访问很多次也不能证明它可靠。</p></details><div class="lab" id="uct"><div class="labtag">实验 06 · UCT</div><h3>下一次模拟应该给哪一边？</h3><p>向右已试 9 次，均值 0.70。等待的历史均值固定 0.40，只改变其访问数 n 和探索系数 c。父节点访问数始终是 9+n。</p><div class="screenonly"><div class="controls"><label>探索系数 c <b id="explore-l"></b><input id="explore" type="range" min="0" max="1" step="0.05" value="0.5"></label><label>等待已试次数 n <b id="visits-l"></b><input id="visits" type="range" min="1" max="30" step="1" value="1"></label></div><div id="uct-viz"></div><p class="read" id="uct-result" aria-live="polite"></p></div><p><b>读图：</b>n=1 且 c=0.5 时等待的总分约 1.159；把 n 拉到 9，双方探索项完全相同，向右更值得试。此处改变的是历史快照，不是在伪造连续模拟结果。</p><button data-reset="uct" class="screenonly">还原算例</button></div><div class="quiz"><div class="kicker">选做　/　不影响继续阅读</div><p><strong>自测。</strong> ① 如果设 c=0，刚才最初的第 11 次模拟会走哪边？② 在固定局面仍有大量合法动作从未被尝试时，直接选已访问分支的最高均值有什么隐患？</p>
+<details class="answers"><summary>展开答案与原因</summary><p><strong>解析。</strong> ① 只看 0.70 对 0.40，向右。② 有可能错过好分支；平均估计还可能因早期幸运样本偏高。先检查未访问动作处理和探索预算；在学习模型上，还要单独检查模拟偏差。</p></details>
+</div>
+ <details class="notes screenonly"><summary>留一条笔记 · 标记回看</summary><label>记录我想再看的论证、改过的参数或自己的反例<textarea data-note="decision-3" maxlength="12000" rows="4"></textarea></label><label><input type="checkbox" data-review="decision-3"> 加入回看</label></details>
+ <div class="forward"><a href="#top">回到目录</a><a data-next="decision-3" href="#vision-1">接着读 · Transformer · 封住未来的入口 →</a></div><aside class="yc-case" id="yc-depth-decision-3"><span class="yc-tag">推演室 · 可复算的教学例，不是论文实测</span><h3>搜索次数少的一支为什么有探索价值？</h3><p>根节点访问次数 N=20，两条枝分别 n=16、4，样本平均回报0.65、0.50。设 UCT 打分为 Q+c√(ln N/n)，c 是探索力度。第一支回报均值高，第二支样本少、估计未定；两者奖金之差是 c√ln20×(1/2−1/4)≈0.433c。因此 c 超过约0.347 时，探索会翻转本轮选择。</p><p>这不是「少数样本说明那支实际更好」。选择去收集样本，与最终推荐实战动作是不同决策。若 n=0，先给未访问分支一次试验，而不是直接做除零。若奖励用百分制却不缩放 c，均值差放大100倍但奖金没变，也会让探索无声消失。</p><details><summary>看可运行的 Python 3 与结果</summary><pre><code>from math import sqrt,log
+for c in (.1,1):
+    print('c',c,[round(q+c*sqrt(log(20)/n),3) for q,n in ((.65,16),(.5,4))])</code></pre><p>代码从头运行的逐项输出：</p><div class="yc-trace">c 0.1 [0.693, 0.587]
+c 1 [1.083, 1.365]</div></details></aside><aside id="wm-cell-decision-3" aria-label="亲手跑完一棵两层 UCT 树：探索选项不等于执行选项" style="border-left:4px solid #187361;padding:.7rem 1rem;margin:1rem 0;overflow-wrap:anywhere"><p><small>完整讲堂 · 原创推演</small></p><h3>亲手跑完一棵两层 UCT 树：探索选项不等于执行选项</h3><p>把搜索树想作树节点上挂着的账册，而不是一张静态的动作排名。从起点选 A 或 B 后，各自还有两个选择：A₀=0.7、A₁=0.6，B₀=0.1、B₁=0.95（模拟到终点才得到这个回报）。不折扣，不计中间奖励，初始搜索不知道这些叶子的分数；这里的数相当于模拟器的确定输出。最优路径是 B→1，可第一眼看到 B₀ 却非常差。这正是需要深层探索的原因。</p>
+<h4>先规定规则，账才能对上</h4><p>每个节点的每条边存二元组 (n,W)：已通过多少次、累计带回多少终点收益；均值 Q=W/n。若有未试的边先依序试它，否则最大化 Q+c√(ln N/n)，N 是这个节点两条边访问数之和，c=0.5；相同分数选编号靠前的边。同一条模拟只增加沿途两条边各一次。这里展开叶子即终止，所以不另设默认 rollout 策略；无穷时域应用还需截断深度或折扣。</p>
+<p>第 1 次走 A→0，回报 .7 写入根 A 和 A 子节点的 0；第 2 次走未试过的 B→0，将 .1 写入根 B 和 B 子节点的 0。第 3 次根两边访问都为 1，探索项一样大，选 A；到了 A 节点必须先探索未试的 1，获 .6，根 A 变成 (2,1.3)，Q=.65。注意根均值不是其最好叶 .7，也非把所有子节点的 Q 不加权平均；它记录当前搜索策略实际采到的回报。</p>
+<p>如果根每次只看当前估值，B 将永远得不到第二次机会。到第 8 次之前，根 A 已通过 6 次、B 只通过 1 次。A 当时累计 4.0，Q=2/3，选择分约 .951；B 得 .1+.5√ln7≈.797，仍选 A。<strong>不要靠直觉猜翻盘在哪一轮</strong>：运行下面的程序直到首次发现 B₁，查看那一轮的根 N、两项选择分和更新后的均值。发现 B₁只证明 B 有一个高回报后续，不表示在该有限预算下根均值已经超过 A；模拟更多次才会让更好的后续在平均里占足权重。</p>
+<h4>搜索是用来选下一步，不是执行整棵树</h4><p>执行阶段按根均值（本例约定）推荐动作，不给真实行动添加“我很少试它”的探索奖金；若用访问数最多的根动作，则要另说。落到实际状态后重新选择下一步。若 B₁ 真实回报是 .05，模拟器却总说 .95，更多模拟会让人更确信错误结论；这不是加大 c 能治的。不确定收益应在同一策略下复测更多真实独立回合，并检查模型误差是否随某个动作系统偏移。</p>
+<p>迁移：配送可走隧道或地面，但隧道出口会随机堵车。选隧道后不要把“堵/不堵”也当成供你最大化的动作。那是模型采的随机后继，按其概率累计；只有抵达某个后继后真正可控的下一步才按 UCT 选。误把机会节点当决策节点，搜索会像能命令道路畅通一样过度乐观。<a href="https://aima.cs.berkeley.edu/~russell/classes/cs294/s11/readings/Kocsis%2BSzepesvari%3A2006.pdf">Kocsis 与 Szepesvári，§2、图 1</a>给出基于模拟树内递归选择/更新的原算法；这里是为辨认账册而定的二层玩具，不重报原实验。</p><details><summary>用 Python 3 重走计算（仅标准库）</summary><pre style="white-space:pre-wrap">from math import log,sqrt
+arms={&#x27;root&#x27;:[&#x27;A&#x27;,&#x27;B&#x27;],&#x27;A&#x27;:[&#x27;0&#x27;,&#x27;1&#x27;],&#x27;B&#x27;:[&#x27;0&#x27;,&#x27;1&#x27;]}
+pay={&#x27;A0&#x27;:.7,&#x27;A1&#x27;:.6,&#x27;B0&#x27;:.1,&#x27;B1&#x27;:.95}
+vis={s:{a:[0,0.] for a in aa} for s,aa in arms.items()}
+def choose(s):
+    d=vis[s]; n=sum(x[0] for x in d.values())
+    return max(d,key=lambda a: float(&#x27;inf&#x27;) if not d[a][0] else
+               d[a][1]/d[a][0]+.5*sqrt(log(n)/d[a][0]))
+def record(s,a,y):
+    d=vis[s][a]; d[0]+=1; d[1]+=y
+found=False
+for t in range(1,501):
+    s=choose(&#x27;root&#x27;); a=choose(s); y=pay[s+a]
+    if not found and s+a==&#x27;B1&#x27;:
+        d=vis[&#x27;root&#x27;]; N=t-1
+        print(&#x27;首见B1：第&#x27;,t,&#x27;次，根选择之前&#x27;,[(k,n,round(w/n+.5*sqrt(log(N)/n),4)) for k,(n,w) in d.items()]);found=True
+    record(&#x27;root&#x27;,s,y);record(s,a,y)
+    if t in (3,7,20,100,500):
+        print(t,[(k,n,round(w/n,3)) for k,(n,w) in vis[&#x27;root&#x27;].items()])</pre><p>这段教学程序实际输出：</p><pre>3 [(&#x27;A&#x27;, 2, 0.65), (&#x27;B&#x27;, 1, 0.1)]
+7 [(&#x27;A&#x27;, 6, 0.667), (&#x27;B&#x27;, 1, 0.1)]
+首见B1：第 14 次，根选择之前 [(&#x27;A&#x27;, 12, 0.8978), (&#x27;B&#x27;, 1, 0.9008)]
+20 [(&#x27;A&#x27;, 12, 0.667), (&#x27;B&#x27;, 8, 0.844)]
+100 [(&#x27;A&#x27;, 12, 0.667), (&#x27;B&#x27;, 88, 0.931)]
+500 [(&#x27;A&#x27;, 14, 0.664), (&#x27;B&#x27;, 486, 0.947)]</pre></details></aside></section><section class="chapter" id="vision-1" aria-label="Transformer · 封住未来的入口"><div class="paper-meta"><span class="labtag">视觉表示与生成 · 论文精读 07</span><label class="subtle"><input type="checkbox" data-mark="vision-1"> 标记已读</label></div><h2>Transformer｜模型预测下一帧时，到底能看到哪些信息？</h2><div class="lead"><b>训练时整段录像都在内存里，为什么不算作弊？</b><p>关键不是显存里有没有未来，而是负责给出当前答案的那一行能不能读到它。把每个位置当成有权限表的读者：它提出问题，用相关性给可读对象加权，再把内容混在一起。</p></div><p><strong>题名中译</strong>　《注意力机制就足够了》。Vaswani 等，2017。这一篇从注意力最容易出错的时间顺序讲起。<strong>首读</strong> <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/1706.03762#page=3">图 1、§3.1–3.2：解码器的输入和掩码</a>，再看 <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/1706.03762#page=8">表 2</a>。</p>
+<h3 id="unit-9-摘要导译">摘要导译</h3>
+<p>作者用注意力层来建立序列位置之间的联系，取消了原来序列转换主干里的逐步循环和卷积。训练时能同时处理多个目标位置，在两项翻译任务上取得了当时有竞争力的质量与训练效率。论文表 2 里，大模型在 WMT 2014 英译德上的 BLEU 为 28.4。它验证的是翻译；下面把解码器的可见性规则迁到视频，是我们的教学例子。</p>
+<h3 id="unit-9-先写清楚预测目标再动手做-mask">先写清楚预测目标，再动手做 mask</h3>
+<p>把每帧暂时压成一个符号 F，动作 a₀ 表示从 F₀ 到 F₁ 之间执行的指令。序列排成：</p>
+<pre class="text"><code>输入位置：  F₀     a₀     F₁     a₁
+监督目标：   ·      F₁      ·      F₂
+可见前缀：  F₀   F₀,a₀    …    F₀,a₀,F₁,a₁</code></pre>
+<p>这里我们只给动作位置的「下一帧预测」计分。<strong>在 a₀ 那一行预测 F₁</strong>，可以读到 F₀ 和 a₀，却不能读 F₁。注意力层允许看本位置并没有泄漏，因为本位置放的是已知动作，目标才是下一帧。如果给 F₁ 位置直接标 F₁ 为目标，即使写了下三角掩码，也很容易沿残差支路抄答案。</p>
+<div class="tablebox"><table>
+<thead>
+<tr class="header">
+<th>查询位置 / 键位置</th>
+<th style="text-align: right;">F₀</th>
+<th style="text-align: right;">a₀</th>
+<th style="text-align: right;">F₁</th>
+<th style="text-align: right;">a₁</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>F₀</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td>a₀</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td>F₁</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td>a₁</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table></div>
+<p>表里 1 表示可读，0 表示禁止。实现时把禁止位置的注意力分数改为负无穷，再做 softmax。为什么不能简单乘 0？假设某行缩放后的打分为 [0, ln 2, ln 4]，最后一项是未来。正确屏蔽得到权重 [1/3, 2/3, 0]；把最后一项改为 0，则权重变成 [1/4, 1/2, 1/4]，未来仍占四分之一。注意这说的是 <strong>softmax 前</strong> 的分数。</p>
+<h3 id="unit-9-从一个符号扩展到一帧几百个位置">从一个符号扩展到一帧几百个位置</h3>
+<p>对于已经完整观测的历史帧，可以允许该帧内部双向交流。预测下一帧时，若采用逐 token 自回归，就只能读取该帧已生成的前缀；若用全帧掩码预测，则可以让待预测位置彼此交流，但不能把待预测的干净答案原样输入。<strong>可见性由生成流程决定。</strong> 还要查分词器：假如 F₀ 的编码已经混进下一帧，动力学层再怎么遮也补不回来。</p>
+<p>回看 <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/html/2309.17080v1">GAIA-1 图 2、式 1</a>，模型用历史图像、文字和运动条件预测视觉编号；运动条件排在对应帧之后。带着笔把「此处生成哪一个编号」「它能读到上一个时间点的什么」圈出来，远比从头重读多头注意力更有用。</p>
+<details class="asidebox"><summary>把一行注意力真的算出来</summary><p>查询 q 与各键 k 点积，再除以 √d，得到 logits。若分量相互独立、零均值且单位方差，d 项乘积之和的方差随 d 增长；缩放把尺度拉回来。若缩放后为 [0,0,2]，第三格是未来，全可见时它的权重是 e²/(2+e²)≈0.787。先给第三项加负无穷再归一化，权重才变成 [0.5,0.5,0]；把第三个 logit 改为 0 仍会给它 1/3。</p></details><div class="lab" id="mask"><div class="labtag">实验 07 · Transformer</div><h3>看一眼未来，权重能有多大？</h3><p>每一行代表一个查询位置，列依次是 F₀、a₀、F₁、a₁。已知输入的分数都取 0；只给第 2 行第 3 列一个额外分数 b。第 2 行的任务是预测 F₁。</p><div class="screenonly"><div class="controls"><label>放行未来列（0 关 / 1 开） <b id="leak-l"></b><input id="leak" type="range" min="0" max="1" step="1" value="0"></label><label>未来列的分数 b <b id="logit-l"></b><input id="logit" type="range" min="-2" max="5" step="0.5" value="2"></label></div><div id="mask-viz"></div><p class="read" id="mask-result" aria-live="polite"></p></div><p><b>读图：</b>默认合法时，第 2 行只读 F₀ 和 a₀，各 50%。允许误读 F₁ 且 b=2 时，答案本身获得约 78.7% 的权重。演示只打开这一条错误通路。</p><button data-reset="mask" class="screenonly">还原算例</button></div><div class="quiz"><div class="kicker">选做　/　不影响继续阅读</div><h3 id="unit-9-自测与解析">自测与解析</h3>
+<ol type="1">
+<li>已知计划中包含明天要执行的动作，预测今天的画面时能不能用明天的真实画面？两种信息有什么区别？</li>
+<li>如何做一次无需重新训练的泄漏检查？</li>
+</ol>
+<details class="answers"><summary>展开答案与原因</summary><p><strong>答案。</strong> ① 未来计划若在推理前已给定，可以作为某些条件生成任务的输入；未来真实观测通常拿不到。若任务要求严格按时间在线预测，连未来计划也须按接口约定决定能否使用。② 固定模型与随机性，保持允许的历史和动作不变，只改未来真实帧，从原始输入重新编码；比较相同预测位置的输出分布。理论上不该依赖它的输出变了，就要检查分词器、掩码及标签对齐。一次不变并不能证明所有路径都正确。</p></details>
+</div>
+ <details class="notes screenonly"><summary>留一条笔记 · 标记回看</summary><label>记录我想再看的论证、改过的参数或自己的反例<textarea data-note="vision-1" maxlength="12000" rows="4"></textarea></label><label><input type="checkbox" data-review="vision-1"> 加入回看</label></details>
+ <div class="forward"><a href="#top">回到目录</a><a data-next="vision-1" href="#vision-2">接着读 · VQ-VAE · 把一帧变成编号 →</a></div><aside class="yc-case" id="yc-depth-vision-1"><span class="yc-tag">推演室 · 可复算的教学例，不是论文实测</span><h3>错位一列，因果掩码仍可能泄漏答案</h3><p>输入三个位置是 [起始,左,右]，目标是 [左,右,停]。在时刻1预测「右」时可以看输入0、1，却不能看输入2；归一化也必须只对合格位置做。设这行分数 [0,0,2]，相应值为 [0,2,10]。合格两列均权，输出1；若训练时忘掉掩码，未来项的权重约79%，输出就被拉到角度完全不同的8左右。</p><p>先对全部取 softmax 再把第三项乘零也不等价：剩余权重加起来不到1，幅值随本不该知道的未来分数变动。正确做法是在指数之前把禁列置为负无穷或只枚举允许列。还有一层边界：若输入本身和目标没错开，允许看「自己」已能抄答案，再完美的下三角也救不了。</p><details><summary>看可运行的 Python 3 与结果</summary><pre><code>from math import exp
+s=[0,0,2];v=[0,2,10];d=sum(map(exp,s))
+print('正确',sum(v[:2])/2,'泄漏',round(sum(exp(x)*y for x,y in zip(s,v))/d,3),'事后置零',round(2/d,3))</code></pre><p>代码从头运行的逐项输出：</p><div class="yc-trace">正确 1.0 泄漏 8.083 事后置零 0.213</div></details></aside><!--qdepth-embed:23-vision-1--><details class="qdepth-inline" style="max-width:100%;min-width:0;overflow-wrap:anywhere;margin:1.3rem 0;padding:.7rem;border:1px solid #7ba99c;border-radius:.5rem"><summary><strong>展开完整讲堂：先学完整的注意力网络，再把它用在轨迹上</strong></summary><p>语言翻译的源端和目标端不是同一个时间轴。把这个区别掌握后，再将 token 换成图像潜码/控制信号，才知道哪些“模型预测得很准”其实是在偷看真实未来。</p><p><a download="p23.html" href="data:text/html;base64,PCFkb2N0eXBlIGh0bWw+PGh0bWwgbGFuZz0iemgtQ04iPjxoZWFkPjxtZXRhIGNoYXJzZXQ9InV0Zi04Ij48bWV0YSBuYW1lPSJ2aWV3cG9ydCIgY29udGVudD0id2lkdGg9ZGV2aWNlLXdpZHRoLGluaXRpYWwtc2NhbGU9MSI+PHRpdGxlPlRyYW5zZm9ybWVy77ya5LuO5LiA6KGM5LmY5rOV5om+5Ye64oCc5YG355yL5pyq5p2l4oCd55qE5L2N572u772c5a6M5pW06K6y5aCCPC90aXRsZT48c3R5bGU+Kntib3gtc2l6aW5nOmJvcmRlci1ib3h9aHRtbHtzY3JvbGwtYmVoYXZpb3I6c21vb3RofWJvZHl7Zm9udDoxN3B4LzEuODIgc3lzdGVtLXVpLCdQaW5nRmFuZyBTQycsc2Fucy1zZXJpZjttYXJnaW46MDtiYWNrZ3JvdW5kOiNmMWYyZWQ7Y29sb3I6IzIwM2IzODtvdmVyZmxvdy13cmFwOmFueXdoZXJlfW1haW57bWF4LXdpZHRoOjg3MHB4O21hcmdpbjphdXRvO2JhY2tncm91bmQ6I2ZmZmNmNTtwYWRkaW5nOmNsYW1wKDFyZW0sNHZ3LDMuNHJlbSl9YXtjb2xvcjojMDA1YjUzO3RleHQtdW5kZXJsaW5lLW9mZnNldDouMmVtfWhlYWRlcntib3JkZXItYm90dG9tOjNweCBzb2xpZCAjYzdhOTc4O3BhZGRpbmctYm90dG9tOjFlbX1oMXtmb250LXNpemU6Y2xhbXAoMS42NXJlbSw0dncsMi44cmVtKTtsaW5lLWhlaWdodDoxLjIzfWgye2ZvbnQtc2l6ZToxLjRyZW07bWFyZ2luLXRvcDoyLjI1ZW07Y29sb3I6IzI1NGU1MTtib3JkZXItYm90dG9tOjFweCBzb2xpZCAjY2NjfXB7bWFyZ2luOi43OGVtIDB9bmF2e2Rpc3BsYXk6ZmxleDtnYXA6LjZlbSAxLjNlbTtmbGV4LXdyYXA6d3JhcH1wcmV7d2hpdGUtc3BhY2U6cHJlLXdyYXA7b3ZlcmZsb3ctd3JhcDphbnl3aGVyZTtiYWNrZ3JvdW5kOiMyMjNhMzg7Y29sb3I6I2ZiZjdlNztwYWRkaW5nOjFlbTtib3JkZXItcmFkaXVzOi40ZW07bGluZS1oZWlnaHQ6MS41O2ZvbnQtc2l6ZTouODZlbX10YWJsZXtkaXNwbGF5OmJsb2NrO21heC13aWR0aDoxMDAlO3dpZHRoOmZpdC1jb250ZW50O292ZXJmbG93OmF1dG87Ym9yZGVyLWNvbGxhcHNlOmNvbGxhcHNlfXRkLHRoe2JvcmRlcjoxcHggc29saWQgI2I0YmRiODtwYWRkaW5nOi4zOGVtIC41OGVtO3RleHQtYWxpZ246bGVmdH1hc2lkZSxkZXRhaWxze2JvcmRlci1sZWZ0OjRweCBzb2xpZCAjOWU3ZjQwO3BhZGRpbmc6LjdlbSAxZW07YmFja2dyb3VuZDojZjRlZmRjO21hcmdpbjoxZW0gMH1zZWxlY3QsYnV0dG9ue21heC13aWR0aDoxMDAlO3BhZGRpbmc6LjZlbTtmb250OmluaGVyaXQ7Y29sb3I6aW5oZXJpdH1zdW1tYXJ5e2N1cnNvcjpwb2ludGVyO2ZvbnQtd2VpZ2h0OjY4MH0uc3RyaXB7ZGlzcGxheTpmbGV4O2FsaWduLWl0ZW1zOnN0cmV0Y2g7Z2FwOi40ZW07ZmxleC13cmFwOndyYXB9LnN0cmlwIHNwYW57YmFja2dyb3VuZDojZGZlY2U0O3BhZGRpbmc6LjNlbSAuNmVtfS5yZXN1bHR7Zm9udC1mYW1pbHk6dWktbW9ub3NwYWNlLG1vbm9zcGFjZX1zZWN0aW9ue3Njcm9sbC1tYXJnaW4tdG9wOjFlbX0ubm90ZXtmb250LXNpemU6Ljg4ZW07Y29sb3I6IzQ2NjE1Yn08L3N0eWxlPjwvaGVhZD48Ym9keT48bWFpbj48bmF2PjxhIGhyZWY9Ii4uL2xsbS1sZXNzb24uaHRtbCI+4oaQIOWkp+aooeWei+eul+azleS4u+ivvjwvYT4gPGEgaHJlZj0iLi4v6YCQ56+H5a+554WnLmh0bWwjcGFwZXItMjMiPumAkOevh+WunumqjDwvYT4gPGEgaHJlZj0iLi4vdjIvbGxtLmh0bWwjdHJhbnNmb3JtZXIlRTUlQjklQjYlRTglQTElOEMlRTglQUUlQUQlRTclQkIlODMlRTQlQjglQkElRTQlQkIlODAlRTQlQjklODglRTUlQjklQjYlRTQlQjglOEQlRTYlODQlOEYlRTUlOTElQjMlRTclOUQlODAlRTUlOEYlQUYlRTQlQkIlQTUlRTUlQjklQjYlRTglQTElOEMlRTUlOTAlOTAlRTUlQUQlOTciPuWOn+ivu+iusDwvYT48L25hdj48aGVhZGVyPjxwIGNsYXNzPSJub3RlIj7lpKfmqKHlnovnrpfms5Ugwrcg6K665paHIDIzLzg5IMK3IOWOn+WIm+acuuWItueglOS5oO+8jOS4jemcgOacjeWKoeWZqDwvcD48aDE+VHJhbnNmb3JtZXLvvJrku47kuIDooYzkuZjms5Xmib7lh7rigJzlgbfnnIvmnKrmnaXigJ3nmoTkvY3nva48L2gxPjxwPue/u+ivkeKAnHRoZSBjYXQgc2xlZXBz4oCd5pe277yM6K6t57uD5paH5Lu25ZCM5pe26ZmE5pyJ55yf6K+R5paH44CC5Li65LuA5LmI5bm25o6S6K6h566X56ys5LiJ44CB56ys5LqM5Liq6K+N5LiN566X5L2c5byK77yf5Y+N6L+H5p2l77yM5oqK6K6t57uD56iL5bqP5Y6f5bCB5LiN5Yqo55So5Yiw6IGK5aSp77yM5Y+I5Li65LuA5LmI5LiN6IO95LiA5qyh5ZCQ5a6M5pW05Y+l77yf6K+75a6M5bqU6IO95qOA5p+l5Lu75oSP5LiA5bGC55qE5byg6YeP44CB6Kej6YeK5LiA5p2h5Y+v55aR55qE6auY5YiG44CCPC9wPjwvaGVhZGVyPjxuYXY+PGEgaHJlZj0iI2Rlcml2ZSI+5o6o5a+8PC9hPjxhIGhyZWY9IiN3YWxrIj7miYvnrpc8L2E+PGEgaHJlZj0iI2xhYiI+5a6e6aqMPC9hPjxhIGhyZWY9IiNwYXBlciI+6K+75Y6f6K665paHPC9hPjxhIGhyZWY9IiN0cmFuc2ZlciI+5o2i5Zy65pmvPC9hPjwvbmF2PjxzZWN0aW9uIGlkPSJiYXNlIj48aDI+6KaB6Kej5Yaz55qE6Zeu6aKY77yM5oCO5qC35LuO5py057Sg5Yqe5rOV5Ye6546wPC9oMj48cD7lpoLmnpzmiorlj6XlrZDlvZPor43popHooovvvIzkuKTlj6XigJzmiJHnnIvkvaDigJ3lkozigJzkvaDnnIvmiJHigJ3kvJrlvpfliLDkuIDmoLfnmoTnu5/orqHjgILlvqrnjq/nvZHnu5zku6XliY3kuIDml7bliLvnmoTnirbmgIHkvKDpgJLpobrluo/vvIznrKwz5q2l6aG7562J56ysMuatpeOAguazqOaEj+WKm+aNouS6huS4gOS4qumXrumimO+8muWcqOW3sue7j+acieS6huS4iuS4gOWxguaJgOacieS9jee9rueahOihqOekuuaXtu+8jOavj+S4quS9jee9ruiDveS7juWTquS6m+WIq+eahOS9jee9ruWPluWbnuS/oeaBr++8n+KAnOS4iuS4gOWxgumDveefpemBk+KAneS4jeS7o+ihqOKAnOecn+WunuacquadpeWPr+S7peeci+KAneOAgjwvcD48cD7orr7mupDplb9T77yM55uu5qCH6ZW/VO+8jOe7tETjgILnvJbnoIHlmajmiormlbTmrrXmupDlj6Xlj5jmiJBT6KGM6KGo56S644CC6K6t57uD5pe25bCG55uu5qCH4oCc54yrIOedoSBFT1PigJ3lj7Pnp7vkuLrigJxCT1Mg54yrIOedoeKAne+8m+esrDLooYznmoTmoIfnrb7mmK/igJznnaHigJ3vvIzovpPlhaXlj6rog73mkLrluKZCT1PlkoznjKvjgILnrKwy6KGM5Y+v5p+l5pW05Liq5rqQ5Y+l77yM5Zug5Li655yf5a6e57+76K+R5pe25rqQ5Y+l5bey57uP57uZ5Ye644CCPC9wPjwvc2VjdGlvbj48ZGl2IHJvbGU9Imdyb3VwIiBhcmlhLWxhYmVsPSLorqHnrpfmtYHlkJEiIGNsYXNzPSJzdHJpcCI+PHNwYW4+5Y+z56e755qE6L6T5YWlW1QsRF08L3NwYW4+IOKGkiA8c3Bhbj5R5ZKMS+ebuOS5mFtULFRdPC9zcGFuPiDihpIgPHNwYW4+6YGu5o6J5pyq5p2l5YiG5pWwPC9zcGFuPiDihpIgPHNwYW4+5ZCE6KGM5b2S5LiA5YyWPC9zcGFuPiDihpIgPHNwYW4+5LmYVuOAgeW5tuWktOOAgeaui+W3rjwvc3Bhbj4g4oaSIDxzcGFuPumihOa1i+S4i+S4gOivjTwvc3Bhbj48L2Rpdj48c2VjdGlvbiBpZD0iZGVyaXZlIj48aDI+5Lu/54Wn5LiA5Liq5qOA57Si5Zmo6YCg5Ye6IFHjgIFL44CBVjwvaDI+PHA+WFdx44CBWFdr44CBWFd2IOWQhOWwhltULERd5pig5oiQW1QsZF3vvIjlgLzlrr3lj6/kuI3lkIzvvInjgIJRX2nngrnkuZhLX2rmmK/nm7jlrrnmgKfnmoTliIbmlbDogIzpnZ7mpoLnjofvvIzoi6XmnIlk5Liq6L+R54us56uL44CB6Zu25Z2H5YC844CB5Y2V5L2N5pa55beu55qE5LmY56ev77yM5ZKM55qE5pa55beu57qmZO+8jOS6juaYr+eUqOKImmTnvKnmlL7jgILlho3lnKhq57u05YGa5oyH5pWw5b2S5LiA5YyW77yM5b6X5Yiw6Z2e6LSf5LiU5q+P6KGM5ZKM5Li6MeeahOadg+mHjeOAguWPquWcqOWIhuaVsOWxguaKimomZ3Q7aeiuvuS4uui0n+aXoOept++8m+iLpeWFiOW9kuS4gOWGjea4hembtuOAgeS4jemHjeaWsOW9kuS4gO+8jOWJqeS9meihjOeahOaAu+i0qOmHj+S8muWwj+S6jjHjgII8L3A+PHA+5Y+W5Zue5piv5p2D6YeNw5dW5b6X5Yiw5q+P5Liq5p+l6K+i55qE5LiA6KGM44CC5aSa5aS05ZCE5pyJ5oqV5b2x77yM5ou85Zue5YaN57uPV2/vvIzkuI3mmK/miorlkIzkuIDkuKrlubPlnYfph43lpI1I5qyh44CC5Yqg5YWl5L2N572u57yW56CB44CBRkZO5ZKM5q6L5beu5omN6IO95oiQ5Y6f5paH55qE5LiA5bGC44CC57yW56CB5Zmo6Ieq5rOo5oSP44CB6Kej56CB5Zmo5Zug5p6c6Ieq5rOo5oSP44CB6Kej56CB5Zmo6Leo5rOo5oSP55qEUS9L5p2l5rqQ5LiN5ZCM77yb57y65Lu75L2V5LiA56eN5bCx5LiN6IO95aOw56ew6YeN5bu65LqG5Y6f57yW56CB5ZmoLeino+eggeWZqOaooeWei+OAgjwvcD48L3NlY3Rpb24+PHNlY3Rpb24gaWQ9IndhbGsiPjxoMj7miornrKzkuozooYzmiYvnrpfkuKTmrKHvvIzlj6rmlLnnrKwz5Liq6K+NPC9oMj48cD7nlKjmnIDnqoTnmoTkuIDlpLRkPTHvvIznrKzkuozooYxRPWxuMu+8jEvkuLpbMCwxLDJd77yMVuS4ulsxLDQsMTBd44CC5pyq6YGu5YiG5pWwWzAsbG4yLGxuNF3lr7nlupTmjIfmlbBbMSwyLDRd44CC56ys5LqM6KGM5Y+q6KeB5YmN5Lik5qC877yM5Y+W5ZueKDHDlzErMsOXNCkvMz0z44CC6Iul5oqK56ys5LiJ5qC8VuaUueaIkDEwMO+8jOWug+S7jeW6lOS4ujPjgILoi6XmnKrpga7lm6DmnpzmgKfvvIznrKzkuozooYzlj5jmiJAoMSs4KzQwKS83PTfvvJvljbPkvb/orq3nu4PmjZ/lpLHlvojlpb3nnIvkuZ/kuI3mmK/lj6/nlKjnmoTpooTmtYvjgILmnKvooYzlj6/ku6Xlj5jljJbvvIzmmK/noa7orqTlubLpooTnnJ/nmoTmjqXov5vorqHnrpfnmoTmraPlr7nnhafjgII8L3A+PHA+5YaN5oqK6L+Z5LiA6KGM5pS+5Zue5pW05qyh57+76K+R44CC5bGV5byA5Luj56CB6YeM55qEdGluee+8muS4pOa6kOivjeW1jOWFpSgxLDApLygwLDEp77yM5L2N572u5YiG6YePKDAsLjIpLyguMSwwKe+8jOebuOWKoOW+lygxLC4yKS8oLjEsMSnjgILmlZnlrabkvY3nva7ooajku4XkuLrmlrnkvr/ot5/nrpfvvIzljp/orrrmlofkvb/nlKjmraPlvKYv5L2Z5bym44CC5Lik5aS055qEV3EvV2svV3blkITmjJHkuIDnu7TvvIzlpLTlrr0x44CC56ys5LiA5rqQ6K+N5Zyo5aS0Mee7meWIhigxLC4xKe+8jOadg+mHjee6piguNzExLC4yODkp77yM5Y+W5Zue57qmLjc0MO+8m+WktDLnu5nliIYoLjA0LC4yKe+8jOWPluWbnue6pi42MzLjgILmi7zkuLooLjc0MCwuNjMyKe+8jFdv5Y+W5Y2V5L2N6Zi177yM5Yqg5Zue6L6T5YWl5b6XKDEuNzQwLC44MzIp77yM5bGC5b2S5LiA57qmKDEs4oiSMSnjgILliY3ppojlhYjpgJDnu7RSZUxV5YaN5LmYLjXvvIzmrovlt67jgIHlvZLkuIDvvIznrKzkuIDku73mupDorrDlv4bov5EoMSziiJIxKe+8jOesrOS6jOS7vei/kSjiiJIxLDEp44CC5q6L5beu5Yqg5ZCO5b2S5LiA5piv5Y6f5Z6LUG9zdC1MTu+8m1ByZS1MTuWFiOW9kuS4gOWGjei/h+WtkOWxguOAgjwvcD48cD7ku45CT1Pop6PnoIHvvJroh6rms6jmhI/lj6rop4Hoh6rlt7HvvIzkuKTlpLTmi7zmjqXjgIHmrovlt67lvZLkuIDlvpfov5EoMSziiJIxKeOAgui3qOazqOaEj1HmmK/ov5nkuIDooYzvvIxLL1bmjaLmiJDkuKTooYzmupDorrDlv4bvvIzlhYHorrjnnIvnrKzkuozkuKrmupDor43vvJvkuKTnu7Tlj5blm57nu4/mi7zmjqXjgIHmrovlt67jgIHlvZLkuIDjgIHliY3ppojlho3lvZLkuIDlkI7vvIzlvpfov5EoMSziiJIxKeOAgui+k+WHuuWxgueUqOS4pOS4quivjeeahGxvZ2l0cz1b4oiSaOKCgCwraOKCgF3vvIzmpoLnjofnuqYoLjExOTIsLjg4MDgp44CC6Iul55uu5qCH5piv4oCc5LmZIOeUsuKAne+8jOiuree7g+esrOS6jOihjOWWguecn+WunuS5me+8jOS4pOS4quagh+etvueahE5MTOWIhuWIq+e6pi4xMjflkowyLjEyN++8jOWdh+WAvDEuMTI377yb6Ieq55Sx55Sf5oiQ5pe25Y205YWI5LuO56ys5LiA6KGM6YCJ5oiW5oq95LiA5LiqSUTvvIzmi7/liLDlroPlho3ot5HnrKzkuozooYzjgILmlLnmir3liLDnlLLlj6/og73mlLnlj5jlkI7nu63nirbmgIHjgILnroDljZXnjqnlhbfkuI3mk4Xplb/or5HnrKzkuozlrZfvvJvlrozmlbTnmoTmmK/ku47mupDltYzlhaXliLDmjZ/lpLEv5Zue5ZaC55qE5Y+v5omn6KGM5pWw5o2u5rWB77yM5LiN5piv6K6t57uD6LSo6YeP44CCPC9wPjwvc2VjdGlvbj48c2VjdGlvbiBpZD0iY29udHJhc3QiPjxoMj7miormnIDmjqXov5HnmoTlj6bkuIDkuKrop6Pph4ror7fov5vmnaU8L2gyPjxwPui3n+WQjOWuvVJOTuebuOavlO+8jOW6lOWIhuW8gOW5tuihjOeahOiuree7g+WQnuWQkOOAgeWNleivt+axguWinumHj+ino+eggeaXtuW7tuWSjOe/u+ivkei0qOmHj++8m+S4jeiDveWPquavlOivjS/np5LjgILlm7rlrprmr4/lpLTlrr3lho3miorlpLTmlbDnv7vlgI3kvJrmlLnlj5jlj4LmlbDvvJvlm7rlrprmqKHlnovmgLvlrr3ml7blkITlpLTlj43ogIzlj5jnqoTjgILnlKjlkIzlj6Xplb/liIbnu4TvvIzliIbliKvmr5TovoMxL+WkmuWktOWPiuacieaXoOS9jee9rue8luegge+8jOaJjeefpemBk+aUueeahOaYr+iwgeOAgjwvcD48L3NlY3Rpb24+PHNlY3Rpb24gaWQ9ImxhYiI+PGgyPumBrue9qeWunumqjO+8muWFiOeMnOWTquS4gOihjOW/hemhu+S4jeWPmDwvaDI+PHA+6YCJ5oup4oCc5pS55pyq5p2l4oCd5pe25LiN5pS5UeWSjEvvvIzlj6rmlLnmnKrmnaVW77yb56ys5LqM6KGM5LiN6K645Yqo44CB5pyr6KGM55CG5bqU5Yqo44CC6YCJ5oup4oCc5Y675Zug5p6c6YGu572p4oCd5pe25oGi5aSN5Y6fVu+8m+esrOS6jOihjOadg+mHjeesrOS4gOasoeWHuueOsOS4ieagvOOAgui/memHjOa8lOekuuS4gOWxguazqOaEj+WKm++8jOS4jeS8quijheaIkOe/u+ivkeWZqOOAgjwvcD48bGFiZWwgZm9yPSJwaWNrIj7pgInmi6nkuIDmrKHmlLnlj5jvvJo8L2xhYmVsPjxzZWxlY3QgaWQ9InBpY2siPjxvcHRpb24gdmFsdWU9IjAiPuato+ehruWboOaenOmBrue9qTwvb3B0aW9uPjxvcHRpb24gdmFsdWU9IjEiPuWPquWwhuacquadpeWAvDEw5pS5MTAwPC9vcHRpb24+PG9wdGlvbiB2YWx1ZT0iMiI+5Y675o6J5Zug5p6c6YGu572pPC9vcHRpb24+PC9zZWxlY3Q+PGRpdiBhcmlhLWxpdmU9InBvbGl0ZSIgYXJpYS1hdG9taWM9InRydWUiPjx0YWJsZT48Y2FwdGlvbj7pgJDooYzorrDlvZXnmoTop4LmtYvlgLw8L2NhcHRpb24+PHRib2R5IGlkPSJ2YWxzIj48dHI+PHRoPuesrOS6jOihjOWPr+ingeadg+mHjTwvdGg+PHRkPigwLjMzMzMzLCAwLjY2NjY3KTwvdGQ+PC90cj48dHI+PHRoPuesrOS6jOihjOi+k+WHujwvdGg+PHRkPjMuMDwvdGQ+PC90cj48dHI+PHRoPuacq+ihjOi+k+WHujwvdGg+PHRkPjcuNzIxMzU8L3RkPjwvdHI+PC90Ym9keT48L3RhYmxlPjwvZGl2Pjxub3NjcmlwdD48cD7lj6rlsIbmnKrmnaXlgLwxMOaUuTEwMDwvcD48dGFibGU+PHRyPjx0aD7nrKzkuozooYzlj6/op4HmnYPph408L3RoPjx0ZD4oMC4zMzMzMywgMC42NjY2Nyk8L3RkPjwvdHI+PHRyPjx0aD7nrKzkuozooYzovpPlh7o8L3RoPjx0ZD4zLjA8L3RkPjwvdHI+PHRyPjx0aD7mnKvooYzovpPlh7o8L3RoPjx0ZD42Ny41OTMwNDwvdGQ+PC90cj48L3RhYmxlPjxwPuWOu+aOieWboOaenOmBrue9qTwvcD48dGFibGU+PHRyPjx0aD7nrKzkuozooYzlj6/op4HmnYPph408L3RoPjx0ZD4oMC4xNDI4NiwgMC4yODU3MSwgMC41NzE0Myk8L3RkPjwvdHI+PHRyPjx0aD7nrKzkuozooYzovpPlh7o8L3RoPjx0ZD43LjA8L3RkPjwvdHI+PHRyPjx0aD7mnKvooYzovpPlh7o8L3RoPjx0ZD43LjcyMTM1PC90ZD48L3RyPjwvdGFibGU+PC9ub3NjcmlwdD48ZGV0YWlscz48c3VtbWFyeT7lpI3mvJTmupDnoIHvvJrlpI3liLbliLAgUHl0aG9uIDPvvIzkuI3pnIDogZTnvZHmiJbnrKzkuInmlrnljIU8L3N1bW1hcnk+PHByZT5pbXBvcnQgbWF0aApkZWYgcnVuKGNhc2UpOgogICAgIyBrZXlzIGFuZCB2YWx1ZXMgYXQgdGhyZWUgcG9zaXRpb25zLCBvbmUgaGVhZCwgaGVhZCB3aWR0aCAxCiAgICBxLGssdj1bMC4sbWF0aC5sb2coMiksMS5dLFswLiwxLiwyLl0sWzEuLDQuLDEwLl0KICAgIGlmIGNhc2U9PTE6IHZbLTFdPTEwMC4gICAgICAjIGNoYW5nZSBvbmx5IHRoZSBmdXR1cmUKICAgIHJvd3M9W10KICAgIGZvciBpLHFpIGluIGVudW1lcmF0ZShxKToKICAgICAgICBhbGxvd2VkPXJhbmdlKDMpIGlmIGNhc2U9PTIgZWxzZSByYW5nZShpKzEpCiAgICAgICAgcz1bcWkqa1tqXSBmb3IgaiBpbiBhbGxvd2VkXTsgbT1tYXgocykKICAgICAgICBlPVttYXRoLmV4cCh4LW0pIGZvciB4IGluIHNdOyB6PXN1bShlKQogICAgICAgIHJvd3MuYXBwZW5kKCh0dXBsZShyb3VuZCh4L3osNSkgZm9yIHggaW4gZSkscm91bmQoc3VtKGEqdltqXSBmb3IgYSxqIGluIHppcChlLGFsbG93ZWQpKS96LDUpKSkKICAgIHJldHVybiB7JiN4Mjc756ys5LqM6KGM5Y+v6KeB5p2D6YeNJiN4Mjc7OnN0cihyb3dzWzFdWzBdKSwmI3gyNzvnrKzkuozooYzovpPlh7omI3gyNzs6cm93c1sxXVsxXSwmI3gyNzvmnKvooYzovpPlh7omI3gyNzs6cm93c1syXVsxXX0KCiMgT3B0aW9uYWwgZW5kLXRvLWVuZCB0b3k6IDIgc291cmNlL2RlY29kZXIgZGltZW5zaW9ucywgdHdvIDEtRCBoZWFkcywKIyBubyBkcm9wb3V0L2JpYXM7IGVwc2lsb24gaW4gbm9ybWFsaXphdGlvbi4gTm90IHRoZSBwYXBlciYjeDI3O3MgdHJhaW5lZCBuZXR3b3JrLgpkZWYgdGlueSgpOgogICAgc209bGFtYmRhIHY6W21hdGguZXhwKGEtbWF4KHYpKS9zdW0obWF0aC5leHAoYi1tYXgodikpIGZvciBiIGluIHYpIGZvciBhIGluIHZdCiAgICBkZWYgbG4odik6CiAgICAgICAgbXU9c3VtKHYpL2xlbih2KTsgc2Q9KHN1bSgoeC1tdSkqKjIgZm9yIHggaW4gdikvbGVuKHYpKzFlLTUpKiouNQogICAgICAgIHJldHVybiBbKHgtbXUpL3NkIGZvciB4IGluIHZdCiAgICBkZWYgYmxvY2soWCxLVixjYXVzYWwpOgogICAgICAgIG91dD1bXQogICAgICAgIGZvciBpLHggaW4gZW51bWVyYXRlKFgpOgogICAgICAgICAgICBoZWFkcz1bXQogICAgICAgICAgICBmb3IgaiBpbiByYW5nZSgyKTogIyBlYWNoIHByb2plY3Rpb24gc2VsZWN0cyBvbmUgY29vcmRpbmF0ZQogICAgICAgICAgICAgICAgY29udGV4dD1LVls6aSsxXSBpZiBjYXVzYWwgZWxzZSBLVgogICAgICAgICAgICAgICAgcD1zbShbeFtqXSprW2pdIGZvciBrIGluIGNvbnRleHRdKQogICAgICAgICAgICAgICAgaGVhZHMuYXBwZW5kKHN1bSh3KnZbal0gZm9yIHcsdiBpbiB6aXAocCxjb250ZXh0KSkpCiAgICAgICAgICAgIG91dC5hcHBlbmQobG4oW2ErYiBmb3IgYSxiIGluIHppcCh4LGhlYWRzKV0pKSAjIGNvbmNhdCwgV289aWRlbnRpdHkgKyByZXNpZHVhbAogICAgICAgIHJldHVybiBvdXQKICAgIGRlZiBmZihYKToKICAgICAgICByZXR1cm4gW2xuKFt4WzBdK21heCh4WzBdLDApKi41LCB4WzFdK21heCh4WzFdLDApKi41XSkgZm9yIHggaW4gWF0KICAgIGluaXQ9bGFtYmRhIGVtYixwb3M6W1t2WzBdK3BbMF0sdlsxXStwWzFdXSBmb3IgdixwIGluIHppcChlbWIscG9zKV0KICAgIHNyYz1pbml0KFtbMSwwXSxbMCwxXV0sW1swLC4yXSxbLjEsMF1dKQogICAgbWVtb3J5PWZmKGJsb2NrKHNyYyxzcmMsRmFsc2UpKQogICAgZGVmIGRlYyhpZHMpOgogICAgICAgIGVtYj1bWy41LDBdLFswLDFdLFsxLDBdXQogICAgICAgIHg9aW5pdChbZW1iW2ldIGZvciBpIGluIGlkc10sW1swLC4yXSxbLjEsMF0sWzAsLjNdXSkKICAgICAgICBzZWxmb3V0PWJsb2NrKHgseCxUcnVlKTsgaGlkZGVuPWZmKGJsb2NrKHNlbGZvdXQsbWVtb3J5LEZhbHNlKSkKICAgICAgICAjIHR3byB3b3JkIGxvZ2l0czogLWgwIGFuZCAraDAgYXQgZWFjaCBwb3NpdGlvbgogICAgICAgIHJldHVybiBbc20oWy1oWzBdLGhbMF1dKSBmb3IgaCBpbiBoaWRkZW5dCiAgICBwcz1kZWMoWzAsMl0pOyBmcmVlPWRlYyhbMF0pOyBnZW5lcmF0ZWQ9MStmcmVlWzBdLmluZGV4KG1heChmcmVlWzBdKSkKICAgIHJldHVybiB7JiN4Mjc7bWVtb3J5JiN4Mjc7Om1lbW9yeSwmI3gyNztwX2dpdmVuX2dvbGRfcHJlZml4JiN4Mjc7OnBzLCYjeDI3O3RlYWNoZXJfZm9yY2VkX05MTCYjeDI3OzotKG1hdGgubG9nKHBzWzBdWzFdKSttYXRoLmxvZyhwc1sxXVswXSkpLzIsJiN4Mjc7Zmlyc3RfZ2VuZXJhdGVkX2lucHV0X2lkJiN4Mjc7OmdlbmVyYXRlZCwmI3gyNztuZXh0X2Rpc3RyaWJ1dGlvbiYjeDI3OzpkZWMoWzAsZ2VuZXJhdGVkXSlbMV19CnByaW50KCYjeDI3O+WujOaVtOe/u+ivkeaVmeWtpui9qOi/uTomI3gyNzssdGlueSgpKQoKZm9yIGNhc2UgaW4gcmFuZ2UoMyk6CiAgICBwcmludChjYXNlLCBydW4oY2FzZSkpPC9wcmU+PC9kZXRhaWxzPjxwPuaKiuS7o+eggeaOpeWbnuacieaJuee7tOeahOaooeWei+aXtu+8jOajgOafpW1hc2vlub/mkq3lkI7nmoTmnIDlkI7kuKTnu7TnnJ/nmoTmmK9b5p+l6K+iLOmUrl3jgILlm7rlrppldmFs5qih5byP5YWz5o6JZHJvcG91dOOAgeS/neeVmXBhZGRpbmcgbWFza++8jOe7meebuOWQjOWJjee8gOaLvOS4pOenjeWQjue8gO+8jOmAkOWxguWumuS9jeacgOWFiOWHuueOsOWBj+emu+eahOS4gOWxgu+8m+WGjeaguOWvueebkeedo+agh+etvuWPquWPs+enu+S6huS4gOasoeOAgjwvcD48L3NlY3Rpb24+PHNlY3Rpb24gaWQ9InBhcGVyIj48aDI+5Zue5Yiw6K665paH77ya5ZOq6aG55pWw5o2u6IO95pSv5oyB6L+Z5p2h5Zug5p6c6ZO+77yfPC9oMj48cD5WYXN3YW5p562J5Zu+MeS4reS4pOS4quaooeWdl+S4jeiDveeUu+aIkOWQjOS4gOagueeureWktO+8muWOn+WunumqjOaYr+e/u+ivkeOAguihqDLoi7HihpLlvrdiYXNlIDI3LjPjgIFiaWcgMjguNOaYr+eJueWumua1i+ivlembhkJMRVXvvJvooagz55qE5aSa5aS05raI6J6N5Zyo5byA5Y+R6ZuG77yM5LiN6IO95oqK6Leo6KGo5pWw5a2X5LmL5beu6Kej6YeK5oiQ5aSa5aS05pS255uK44CC6K6t57uD5pe255yf5a6e55uu5qCH5bey55+l5LuF5piv6L6T5YWl5p6E6YCg77yM5LiN5pSv5oyB5o6o5pat5pyq5p2l6IO95bm26KGM6YeH5qC344CCPC9wPjxwPjxhIGhyZWY9Imh0dHBzOi8vYXJ4aXYub3JnL3BkZi8xNzA2LjAzNzYydjciPuS9nOiAheiuuuaWh+WPiuWOn+ihqO+8iOiBlOe9ke+8iTwvYT4gwrcgPGEgaHJlZj0iLi4vdjIvbGxtLmh0bWwjdHJhbnNmb3JtZXIlRTUlQjklQjYlRTglQTElOEMlRTglQUUlQUQlRTclQkIlODMlRTQlQjglQkElRTQlQkIlODAlRTQlQjklODglRTUlQjklQjYlRTQlQjglOEQlRTYlODQlOEYlRTUlOTElQjMlRTclOUQlODAlRTUlOEYlQUYlRTQlQkIlQTUlRTUlQjklQjYlRTglQTElOEMlRTUlOTAlOTAlRTUlQUQlOTciPuacrOWcsOWOn+eJiOivu+iusOS4juWumuS9jTwvYT48L3A+PGRldGFpbHM+PHN1bW1hcnk+5bGV5byA5bey5pyJ6K+76K6w77ya5Y6f6K6+572u44CB57uT5p6c5ZKM6ZmQ5Yi2PC9zdW1tYXJ5Pgo8cD48c3Ryb25nPlZhc3dhbmkg562J77yMQXR0ZW50aW9uIElzIEFsbCBZb3UgTmVlZO+8jE5ldXJJUFMgMjAxN++8mzxhIGhyZWY9Imh0dHBzOi8vYXJ4aXYub3JnL3BkZi8xNzA2LjAzNzYydjciPumYheivu+eJiO+8mmFyWGl2IHY3PC9hPuOAgjwvc3Ryb25nPiDpmIXor7vojIPlm7TvvJrkuLvmlocgwqcx4oCTN++8m+mZhOW9leazqOaEj+WKm+WPr+inhuWMluS4jeiuoeOAguWOn+aWh+WumuS9je+8muWbvjEvMuOAgeW8jzEvMi8z44CB6KGoMi8zLzTjgII8L3A+Cjx1bD4KPGxpPui/h+WOuyBSTk4g55qE56ysIHQg5q2l5b+F6aG7562J56ysIHTiiJIxIOatpeeul+WlveOAguWQjOS4gOazqOaEj+WKm+WxgumHjO+8jOWQhOS9jee9ruWPr+S7peWFseWQjOeUqOS4iuWxguW3sueul+WlveeahOefqemYte+8jOW9vOatpOS4jeetieW+he+8m+ebuOavlOmAkuW9kui3r+W+hO+8jOeooOWvhuiHquazqOaEj+WKm+mHjOS4pOS9jee9ruS4gOatpeWPr+i/nuOAguS9hui/kOeul+maj+mVv+W6puKJiOS6jOasoeWinumVv++8jOi/mOimgeeul+aKleW9seOAgui/meaYr+iuree7g+W5tuihjOaAp++8jOS4jeaYr+WPlua2iOeUn+aIkOeahOWboOaenOS+nei1luOAguiuree7g+aXtuaKiuecn+Wunuebruagh+aVtOS9k+WPs+enu++8jOmAmui/h+mBruaOieacquadpeS9jee9ru+8jOS7jeWPr+WQjOeul+WFqOmDqOiuree7g+S9jee9rueahOaNn+Wkse+8m+aOqOaWreaXtumCo+S6m+ecn+Wunuivjei/mOS4jeWtmOWcqOOAgjwvbGk+CjxsaT7mioogUSDnnIvkvZzpl67popjjgIFLIOeci+S9nOe0ouW8leOAgVYg55yL5L2c5Y+W5Zue55qE5YaF5a6544CC6Iul54us56uL5YiG6YeP5pa55beu5Li6Me+8jGQg5Liq5LmY56ev5Yqg6LW35p2l55qE5pa55beu5pivIGTvvIzpmaTku6Ug4oiaZCDlgZrlsLrluqbmoKHmraPvvIzpgb/lhY3mioogc29mdG1heCDmjqjlvpfmnoHnq6/jgILljp/mlofmnrbmnoTnvJbnoIHlmajjgIHop6PnoIHlmajlkIQ25bGC77yM5Y6f54mIIFBvc3QtTE7vvJvop6PnoIHlmajml6LmnInluKblm6DmnpzmjqnnoIHnmoToh6rms6jmhI/lipvvvIzlj4jmnInor7vnvJbnoIHlmaggSy9WIOeahOS6pOWPieazqOaEj+WKm+OAguWug+W5tuS4jeaYr+S7iuWkqSBkZWNvZGVyLW9ubHkgTExNIOeahOWujOaVtOmFjeaWueOAgjwvbGk+CjxsaT7ooagyIFdNVDE0IEVu4oaSRGUgbmV3c3Rlc3QyMDE077yaQmFzZSAyNy4z77yMQmlnIDI4LjQgQkxFVeOAguihqDPmmK8gbmV3c3Rlc3QyMDEzIOW8gOWPkembhuOAgeS4jeWQjOiuvue9ruS4lOS4jeW5s+Wdh+ajgOafpeeCue+8jDjlpLQyNS4444CBMeWktDI0LjnjgIEzMuWktDI1LjTvvIzkuI3lupTkuI7ooagy5qiq5q+U44CC5q2j5paHIMKnNi4xIEVu4oaSRnIg5YaZIDQxLjDvvIzooagyIOWIlyA0MS4477yb5pys5a+86K+75LiN5oqK5Lik6ICF5ZCI5bm277yM5aSN546w5a6e6aqM5YWI5Zu65a6a5a6e6ZmF6K+E5rWL5Y+j5b6E5YaN6Kej6YeK5beu5byC44CC5L2c6ICF6KGoNOi/mOWunua1iyBXU0og5Y+l5rOV77yM5LiN562J5LqO5bey6K+B5LiA6Iis5Lu75Yqh6LSo6YeP44CCPC9saT4KPGxpPjxzdHJvbmc+5bCP6K+V44CCPC9zdHJvbmc+IOaehOmAoOiuree7g+WPr+ingeeahOafpeihqOe/u+ivkeaIluWkjeWIti/pgIbluo/ku7vliqHvvJrlm7rlrprorq3nu4Pplb/luqY44oCTMzLjgIHmtYvor5Xplb8zMi82NO+8jOWwj+aooeWeiyBkPTEyOO+8jDIrMuWxgu+8m+WFiOWbuuWumuaVtOautea6kOWPpe+8jOWPquaUueino+eggeWZqCB0IOS5i+WQjueahOebruagh+i+k+WFpe+8jOmqjOivgSB0IOWPiuS5i+WJjSBsb2dpdHMg5LiN5Y+Y77yb5Y+N5LmL5pS55rqQ5Y+l5ZCO6YOo5piv5q2j5a+554Wn44CB5Y+v5b2x5ZON5YmN5L2N6L6T5Ye677yM5Zug5p6c5o6p56CB6KaB5LiOIHBhZGRpbmcg5YiG5byA5aSE55CG44CC562J5Y+C5pWw5q+U6L6DMS80LzjlpLTjgIHmraPlvKbkuI7ml6DkvY3nva7nvJbnoIHvvIzmiqXlkYrkuI3lkIzplb/luqbnmoTluo/liJflrozlhajljLnphY3njofjgIHkuqTlj4nnhrXlkozorq3nu4PogJfml7bvvJvlhYjov4fmlbDlgLzmtYvor5Xlho3osIjmlYjmnpzjgII8c3Ryb25nPuWOn+inhOaooeOAgjwvc3Ryb25nPiDnlKggV01UMTQg57qmNDUw5LiH6Iux5b635a+544CB5YWx5Lqr57qmMzdr5a2Q6K+N77yM5LiOIMKnNSBiYXNlL8KnNiBiZWFtPTTjgIHplb/luqbmg6nnvZowLjbjgIHmnKvkupTmo4Dmn6XngrnlubPlnYfkuIDoh7TvvJvlpKfmqKHlnovliIblvIDmiqXlkYrvvIzljp/orrrmlofph4fnlKg45bygIFAxMDAg6K6t57uD6ICM6Z2e5Y2V5Y2h44CCOOWktOacgOS8mOS4jeaYr+mqjOaUtuW/hei+vuadoeS7tu+8jOaKpeWRiuWQhOWktOWuveWSjOWFtuWug+WPmOmHj+OAgjwvbGk+CjwvdWw+CjwvZGV0YWlscz48L3NlY3Rpb24+PHNlY3Rpb24gaWQ9InRyYW5zZmVyIj48aDI+5o2i5LiA5Liq5rKh5pyJ6KeB6L+H55qE5Lu75YqhPC9oMj48cD7njrDlnKjmupDlj6XmnKvlsL7ku47igJznjKvigJ3mlLnmiJDigJzni5figJ3vvIznm67moIfnrKwy6KGM55qE6L6T5Ye65Lmf5Y+Y5LqG44CC5rWL6K+V5piv5ZCm5bqU5Yik5rOE5ryP77yfPC9wPjxkZXRhaWxzPjxzdW1tYXJ5Pueci+WIhuatpeekuuiMg++8iOS4jeW8uuWItuWBmumimO+8iTwvc3VtbWFyeT48cD7oi6XmmK/ot6jms6jmhI/kuJTmjqjmlq3ml7bmlbTlj6XmupDmlofmnKzlj6/nlKjvvIzlhYHorrjlj5jljJbvvJvoi6XmlLnnmoTmmK/mnKrmnaXnm67moIfogIzmqKHlnovlnKhldmFs5pe25bey5pyJ5Y+Y5YyW77yM5omN5oyH5ZCR5Zug5p6c6ZSZ6K+v44CC6Iul5piv5a6e5pe25ZCM5Lyg6L+e5rqQ5Y+l5bC+5Lmf5pyq55+l77yM5Lu75Yqh5a6a5LmJ5bey5Y+Y77yM6KaB6aKd5aSW5Yqg5rqQ56uv5Y+v6KeB5pe26Ze06ZmQ5Yi244CCPC9wPjwvZGV0YWlscz48cD7lpI3njrDot6/nur/vvJrlhYjov4fov5nkuIDooYzljZXlhYPmtYvor5XvvIzlho3lgZrplb/luqY44oCTMzLnmoTlkIjmiJDnv7vor5HvvIjovpPlhaXnrKblj7fliLDnoa7lrprovpPlh7rvvInvvJvkv53nlZnml6Dluo/or43ooovkvZzotJ/lr7nnhafjgIHorq3nu4PlhoXlkozov5zplb/mtYvor5XliIbliJfjgILmnIDlkI7miY3mjqXnnJ/lrp7lj4zor63mlbDmja7lkoznu5/kuIBCTEVV6ISa5pys44CC55Sx5bCP5Lu75Yqh5omA5b6X5Y+q6aqM6K+B56iL5bqP5LiO57uT5p6E77yM5LiN6IO956ew6L6+5Yiw6K665paH5oiQ57up44CCPC9wPjwvc2VjdGlvbj48L21haW4+PHNjcmlwdD4oZnVuY3Rpb24oKXtjb25zdCB2YWx1ZXM9W3si56ys5LqM6KGM5Y+v6KeB5p2D6YeNIjogIigwLjMzMzMzLCAwLjY2NjY3KSIsICLnrKzkuozooYzovpPlh7oiOiAzLjAsICLmnKvooYzovpPlh7oiOiA3LjcyMTM1fSwgeyLnrKzkuozooYzlj6/op4HmnYPph40iOiAiKDAuMzMzMzMsIDAuNjY2NjcpIiwgIuesrOS6jOihjOi+k+WHuiI6IDMuMCwgIuacq+ihjOi+k+WHuiI6IDY3LjU5MzA0fSwgeyLnrKzkuozooYzlj6/op4HmnYPph40iOiAiKDAuMTQyODYsIDAuMjg1NzEsIDAuNTcxNDMpIiwgIuesrOS6jOihjOi+k+WHuiI6IDcuMCwgIuacq+ihjOi+k+WHuiI6IDcuNzIxMzV9XTtjb25zdCB0PWRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCd2YWxzJykscD1kb2N1bWVudC5nZXRFbGVtZW50QnlJZCgncGljaycpO3AuYWRkRXZlbnRMaXN0ZW5lcignY2hhbmdlJywoKT0+e3QucmVwbGFjZUNoaWxkcmVuKC4uLk9iamVjdC5lbnRyaWVzKHZhbHVlc1srcC52YWx1ZV0pLm1hcCgoW2ssdl0pPT57Y29uc3QgdHI9ZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgndHInKSxoPWRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoJ3RoJyksYz1kb2N1bWVudC5jcmVhdGVFbGVtZW50KCd0ZCcpO2gudGV4dENvbnRlbnQ9aztjLnRleHRDb250ZW50PVN0cmluZyh2KTt0ci5hcHBlbmQoaCxjKTtyZXR1cm4gdHJ9KSl9KTt9KSgpOzwvc2NyaXB0PjwvYm9keT48L2h0bWw+">另存本讲完整互动版（无需网络）</a>。即使单独带走本文件，下文和可另存的互动版也都在这里。</p><div style="max-width:100%;overflow-x:auto;text-align:left"><div><p>大模型算法 · 论文 23/89 · 原创机制研习，不需服务器</p><h3>Transformer：从一行乘法找出“偷看未来”的位置</h3><p>翻译“the cat sleeps”时，训练文件同时附有真译文。为什么并排计算第三、第二个词不算作弊？反过来，把训练程序原封不动用到聊天，又为什么不能一次吐完整句？读完应能检查任意一层的张量、解释一条可疑的高分。</p></div><div><h4>要解决的问题，怎样从朴素办法出现</h4><p>如果把句子当词频袋，两句“我看你”和“你看我”会得到一样的统计。循环网络以前一时刻的状态传递顺序，第3步须等第2步。注意力换了一个问题：在已经有了上一层所有位置的表示时，每个位置能从哪些别的位置取回信息？“上一层都知道”不代表“真实未来可以看”。</p><p>设源长S，目标长T，维D。编码器把整段源句变成S行表示。训练时将目标“猫 睡 EOS”右移为“BOS 猫 睡”；第2行的标签是“睡”，输入只能携带BOS和猫。第2行可查整个源句，因为真实翻译时源句已经给出。</p></div><div><span>右移的输入[T,D]</span> → <span>Q和K相乘[T,T]</span> → <span>遮掉未来分数</span> → <span>各行归一化</span> → <span>乘V、并头、残差</span> → <span>预测下一词</span></div><div><h4>仿照一个检索器造出 Q、K、V</h4><p>XWq、XWk、XWv 各将[T,D]映成[T,d]（值宽可不同）。Q_i点乘K_j是相容性的分数而非概率，若有d个近独立、零均值、单位方差的乘积，和的方差约d，于是用√d缩放。再在j维做指数归一化，得到非负且每行和为1的权重。只在分数层把j&gt;i设为负无穷；若先归一再清零、不重新归一，剩余行的总质量会小于1。</p><p>取回是权重×V得到每个查询的一行。多头各有投影，拼回再经Wo，不是把同一个平均重复H次。加入位置编码、FFN和残差才能成原文的一层。编码器自注意、解码器因果自注意、解码器跨注意的Q/K来源不同；缺任何一种就不能声称重建了原编码器-解码器模型。</p></div><div><h4>把第二行手算两次，只改第3个词</h4><p>用最窄的一头d=1，第二行Q=ln2，K为[0,1,2]，V为[1,4,10]。未遮分数[0,ln2,ln4]对应指数[1,2,4]。第二行只见前两格，取回(1×1+2×4)/3=3。若把第三格V改成100，它仍应为3。若未遮因果性，第二行变成(1+8+40)/7=7；即使训练损失很好看也不是可用的预测。末行可以变化，是确认干预真的接进计算的正对照。</p><p>再把这一行放回整次翻译。展开代码里的tiny：两源词嵌入(1,0)/(0,1)，位置分量(0,.2)/(.1,0)，相加得(1,.2)/(.1,1)。教学位置表仅为方便跟算，原论文使用正弦/余弦。两头的Wq/Wk/Wv各挑一维，头宽1。第一源词在头1给分(1,.1)，权重约(.711,.289)，取回约.740；头2给分(.04,.2)，取回约.632。拼为(.740,.632)，Wo取单位阵，加回输入得(1.740,.832)，层归一约(1,−1)。前馈先逐维ReLU再乘.5，残差、归一，第一份源记忆近(1,−1)，第二份近(−1,1)。残差加后归一是原型Post-LN；Pre-LN先归一再过子层。</p><p>从BOS解码：自注意只见自己，两头拼接、残差归一得近(1,−1)。跨注意Q是这一行，K/V换成两行源记忆，允许看第二个源词；两维取回经拼接、残差、归一、前馈再归一后，得近(1,−1)。输出层用两个词的logits=[−h₀,+h₀]，概率约(.1192,.8808)。若目标是“乙 甲”，训练第二行喂真实乙，两个标签的NLL分别约.127和2.127，均值1.127；自由生成时却先从第一行选或抽一个ID，拿到它再跑第二行。改抽到甲可能改变后续状态。简单玩具不擅长译第二字；完整的是从源嵌入到损失/回喂的可执行数据流，不是训练质量。</p></div><div><h4>把最接近的另一个解释请进来</h4><p>跟同宽RNN相比，应分开并行的训练吞吐、单请求增量解码时延和翻译质量；不能只比词/秒。固定每头宽再把头数翻倍会改变参数；固定模型总宽时各头反而变窄。用同句长分组，分别比较1/多头及有无位置编码，才知道改的是谁。</p></div><div><h4>遮罩实验：先猜哪一行必须不变</h4><p>选择“改未来”时不改Q和K，只改未来V；第二行不许动、末行理应动。选择“去因果遮罩”时恢复原V；第二行权重第一次出现三格。这里演示一层注意力，不伪装成翻译器。</p><span>选择一次改变：</span><div><table>逐行记录的观测值<tbody><tr><th>第二行可见权重</th><td>(0.33333, 0.66667)</td></tr><tr><th>第二行输出</th><td>3.0</td></tr><tr><th>末行输出</th><td>7.72135</td></tr></tbody></table></div><p>只将未来值10改100</p><table><tr><th>第二行可见权重</th><td>(0.33333, 0.66667)</td></tr><tr><th>第二行输出</th><td>3.0</td></tr><tr><th>末行输出</th><td>67.59304</td></tr></table><p>去掉因果遮罩</p><table><tr><th>第二行可见权重</th><td>(0.14286, 0.28571, 0.57143)</td></tr><tr><th>第二行输出</th><td>7.0</td></tr><tr><th>末行输出</th><td>7.72135</td></tr></table><details><summary>复演源码：复制到 Python 3，不需联网或第三方包</summary><pre>import math
+def run(case):
+    # keys and values at three positions, one head, head width 1
+    q,k,v=[0.,math.log(2),1.],[0.,1.,2.],[1.,4.,10.]
+    if case==1: v[-1]=100.      # change only the future
+    rows=[]
+    for i,qi in enumerate(q):
+        allowed=range(3) if case==2 else range(i+1)
+        s=[qi*k[j] for j in allowed]; m=max(s)
+        e=[math.exp(x-m) for x in s]; z=sum(e)
+        rows.append((tuple(round(x/z,5) for x in e),round(sum(a*v[j] for a,j in zip(e,allowed))/z,5)))
+    return {&#x27;第二行可见权重&#x27;:str(rows[1][0]),&#x27;第二行输出&#x27;:rows[1][1],&#x27;末行输出&#x27;:rows[2][1]}
+
+# Optional end-to-end toy: 2 source/decoder dimensions, two 1-D heads,
+# no dropout/bias; epsilon in normalization. Not the paper&#x27;s trained network.
+def tiny():
+    sm=lambda v:[math.exp(a-max(v))/sum(math.exp(b-max(v)) for b in v) for a in v]
+    def ln(v):
+        mu=sum(v)/len(v); sd=(sum((x-mu)**2 for x in v)/len(v)+1e-5)**.5
+        return [(x-mu)/sd for x in v]
+    def block(X,KV,causal):
+        out=[]
+        for i,x in enumerate(X):
+            heads=[]
+            for j in range(2): # each projection selects one coordinate
+                context=KV[:i+1] if causal else KV
+                p=sm([x[j]*k[j] for k in context])
+                heads.append(sum(w*v[j] for w,v in zip(p,context)))
+            out.append(ln([a+b for a,b in zip(x,heads)])) # concat, Wo=identity + residual
+        return out
+    def ff(X):
+        return [ln([x[0]+max(x[0],0)*.5, x[1]+max(x[1],0)*.5]) for x in X]
+    init=lambda emb,pos:[[v[0]+p[0],v[1]+p[1]] for v,p in zip(emb,pos)]
+    src=init([[1,0],[0,1]],[[0,.2],[.1,0]])
+    memory=ff(block(src,src,False))
+    def dec(ids):
+        emb=[[.5,0],[0,1],[1,0]]
+        x=init([emb[i] for i in ids],[[0,.2],[.1,0],[0,.3]])
+        selfout=block(x,x,True); hidden=ff(block(selfout,memory,False))
+        # two word logits: -h0 and +h0 at each position
+        return [sm([-h[0],h[0]]) for h in hidden]
+    ps=dec([0,2]); free=dec([0]); generated=1+free[0].index(max(free[0]))
+    return {&#x27;memory&#x27;:memory,&#x27;p_given_gold_prefix&#x27;:ps,&#x27;teacher_forced_NLL&#x27;:-(math.log(ps[0][1])+math.log(ps[1][0]))/2,&#x27;first_generated_input_id&#x27;:generated,&#x27;next_distribution&#x27;:dec([0,generated])[1]}
+print(&#x27;完整翻译教学轨迹:&#x27;,tiny())
+
+for case in range(3):
+    print(case, run(case))</pre></details><p>把代码接回有批维的模型时，检查mask广播后的最后两维真的是[查询,键]。固定eval模式关掉dropout、保留padding mask，给相同前缀拼两种后缀，逐层定位最先出现偏离的一层；再核对监督标签只右移了一次。</p></div><div><h4>回到论文：哪项数据能支持这条因果链？</h4><p>Vaswani等图1中两个模块不能画成同一根箭头：原实验是翻译。表2英→德base 27.3、big 28.4是特定测试集BLEU；表3的多头消融在开发集，不能把跨表数字之差解释成多头收益。训练时真实目标已知仅是输入构造，不支持推断未来能并行采样。</p><p><a href="https://arxiv.org/pdf/1706.03762v7">作者论文及原表（联网）</a> · <a>本地原版读记与定位</a></p><details><summary>展开已有读记：原设置、结果和限制</summary>
+<p><strong>Vaswani 等，Attention Is All You Need，NeurIPS 2017；<a href="https://arxiv.org/pdf/1706.03762v7">阅读版：arXiv v7</a>。</strong> 阅读范围：主文 §1–7；附录注意力可视化不计。原文定位：图1/2、式1/2/3、表2/3/4。</p>
+<ul>
+<li>过去 RNN 的第 t 步必须等第 t−1 步算好。同一注意力层里，各位置可以共同用上层已算好的矩阵，彼此不等待；相比递归路径，稠密自注意力里两位置一步可连。但运算随长度≈二次增长，还要算投影。这是训练并行性，不是取消生成的因果依赖。训练时把真实目标整体右移，通过遮掉未来位置，仍可同算全部训练位置的损失；推断时那些真实词还不存在。</li>
+<li>把 Q 看作问题、K 看作索引、V 看作取回的内容。若独立分量方差为1，d 个乘积加起来的方差是 d，除以 √d 做尺度校正，避免把 softmax 推得极端。原文架构编码器、解码器各6层，原版 Post-LN；解码器既有带因果掩码的自注意力，又有读编码器 K/V 的交叉注意力。它并不是今天 decoder-only LLM 的完整配方。</li>
+<li>表2 WMT14 En→De newstest2014：Base 27.3，Big 28.4 BLEU。表3是 newstest2013 开发集、不同设置且不平均检查点，8头25.8、1头24.9、32头25.4，不应与表2横比。正文 §6.1 En→Fr 写 41.0，表2 列 41.8；本导读不把两者合并，复现实验先固定实际评测口径再解释差异。作者表4还实测 WSJ 句法，不等于已证一般任务质量。</li>
+<li><strong>小试。</strong> 构造训练可见的查表翻译或复制/逆序任务：固定训练长度8–32、测试长32/64，小模型 d=128，2+2层；先固定整段源句，只改解码器 t 之后的目标输入，验证 t 及之前 logits 不变；反之改源句后部是正对照、可影响前位输出，因果掩码要与 padding 分开处理。等参数比较1/4/8头、正弦与无位置编码，报告不同长度的序列完全匹配率、交叉熵和训练耗时；先过数值测试再谈效果。<strong>原规模。</strong> 用 WMT14 约450万英德对、共享约37k子词，与 §5 base/§6 beam=4、长度惩罚0.6、末五检查点平均一致；大模型分开报告，原论文采用8张 P100 训练而非单卡。8头最优不是验收必达条件，报告各头宽和其它变量。</li>
+</ul>
+</details></div><div><h4>换一个没有见过的任务</h4><p>现在源句末尾从“猫”改成“狗”，目标第2行的输出也变了。测试是否应判泄漏？</p><details><summary>看分步示范（不强制做题）</summary><p>若是跨注意且推断时整句源文本可用，允许变化；若改的是未来目标而模型在eval时已有变化，才指向因果错误。若是实时同传连源句尾也未知，任务定义已变，要额外加源端可见时间限制。</p></details><p>复现路线：先过这一行单元测试，再做长度8–32的合成翻译（输入符号到确定输出）；保留无序词袋作负对照、训练内和远长测试分列。最后才接真实双语数据和统一BLEU脚本。由小任务所得只验证程序与结构，不能称达到论文成绩。</p></div></div><h4>回到这门课，怎样用？</h4><p>离线轨迹以 s₀,a₀,s₁,a₁,… 交错存储。只测预测 s₁：编码器若读了整条轨迹，而解码器用了严格因果 mask，是否足够？请设计一次交换输入的实验。</p><details><summary>看完整推理和不成立的条件</summary><p>不足。未来 s₁ 若已进入双向编码器，解码器可通过交叉注意力绕过目标端的 mask。固定 s₀,a₀，把 s₁ 以后的真实观测换成完全不同的轨迹。冻结种子/模型、先比较预测分布，而不要比较两次随机采样得到的单点。若分布随未来观测变化，说明至少一条非法通道存在；逐层比较源表示与交叉注意力可定位。未来动作是否允许，取决于任务：有给定候选动作序列的条件轨迹预测可以访问候选动作，不可访问待预测真实状态。相同输出也不是无泄漏的证明，可另造强对比输入并检查数据装载。</p></details></details><!--/qdepth-embed:23-vision-1--></section><section class="chapter" id="vision-2" aria-label="VQ-VAE · 把一帧变成编号"><div class="paper-meta"><span class="labtag">视觉表示与生成 · 论文精读 08</span><label class="subtle"><input type="checkbox" data-mark="vision-2"> 标记已读</label></div><h2>VQ-VAE｜图像怎么变成可以预测的编号？</h2><div class="lead"><b>给相近画面同一个编号，代价在哪里？</b><p>几万像素压成少量编号，后续序列预测的长度可能下降。可若两个小开关位置在量化后落进同一个格子，后面的系统即使完美预测编号，也未必知道门开没开。</p></div><p><strong>题名中译</strong>　《神经网络的离散表示学习》。van den Oord、Vinyals、Kavukcuoglu，2017。<strong>首读</strong> <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/1711.00937#page=3">图 1 和 §3.1–3.2</a>，再读 <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/1711.00937#page=5">§3.3、§4.2 和图 2</a>。</p>
+<h3 id="unit-10-摘要导译">摘要导译</h3>
+<p>作者让自编码器把输入映射到一组有限的可学习向量。每个位置只能挑一个向量，再由解码器还原数据。学好这套表示后，可以对编号序列另训练概率模型，生成新样本。论文在图像、视频和语音上展示了这种离散表示的用途，并讨论了强解码器忽略潜变量的问题。离散化并不保证所有编号都会得到充分利用。</p>
+<h3 id="unit-10-手算一次向量量化">手算一次向量量化</h3>
+<p>先想起 K-means：把一个点分配给最近的中心。这里相似，不过编码器也在一起学，中心叫码本向量。假设编码器给某块图像的输出是 z=(1.7, 0.2)。</p>
+<div class="tablebox"><table>
+<thead>
+<tr class="header">
+<th>编号</th>
+<th>码本向量</th>
+<th style="text-align: right;">平方距离</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>(0, 0)</td>
+<td style="text-align: right;">1.7²+0.2²=2.93</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>(2, 0)</td>
+<td style="text-align: right;">(−0.3)²+0.2²=0.13</td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td>(0, 2)</td>
+<td style="text-align: right;">1.7²+(−1.8)²=6.13</td>
+</tr>
+</tbody>
+</table></div>
+<p>因此选编号 1。<strong>编号 1、向量 (2, 0)、原输入 (1.7, 0.2) 是三种不同的东西</strong>：离散预测器可以去猜编号，解码器用查表得到的向量还原图像，编码器在量化前给连续值。编号可任意重排，只要所有查表关系保持一致；别把编号差当成空间距离。</p>
+<h3 id="unit-10-argmin-没法直接反向传播怎么办">argmin 没法直接反向传播，怎么办？</h3>
+<p>最近邻选择在绝大多数局部区域不随输入微小变化而变化。原论文使用直通估计，反向时借用一条近似梯度路径。读式 3，先按「最小化损失」的写法拆开：</p>
+<pre class="text"><code>z = encoder(x)；e = 选中的码本向量
+z_q = z + stop_gradient(e − z)
+总损失 = 重建损失 + ||stop_gradient(z) − e||²
+                 + β ||z − stop_gradient(e)||²</code></pre>
+<ul>
+<li>前向 z_q 正好等于 e。反向时，stop_gradient 内部不传梯度，重建误差经 z_q 传给编码器，仿佛量化这一步是恒等映射。这是近似，不是 argmin 的严格导数。</li>
+<li>中间项让码本靠近编码器输出；最后一项叫承诺损失，鼓励编码器别离选定码字太远。上例 β=0.25 时，两项分别为 0.13 和 0.0325。数值相似，更新对象不同。</li>
+<li>原文训练自编码器时先用固定均匀的离散先验。完成后才在离散表示上拟合自回归先验。<strong>压缩当前帧与预测下一帧是两个问题。</strong> 会还原不等于会预测动作后果。</li>
+</ul>
+<h3 id="unit-10-压缩率和实际开销要分开算">压缩率和实际开销要分开算</h3>
+<p>原文 §4.2 把一幅 128×128 的 8 位 RGB 图像变为 32×32 个编号，每处 512 选一。若定长紧密打包，每个编号需 9 bit，总共 9,216 bit；原图 393,216 bit，约缩小 42.7 倍。若训练中用 int64 存编号，则这张编号图占 8,192 字节，相比原始 RGB 字节数组的 49,152 字节只有 6 倍差距。两者都没算码本、参数及中间激活，不能直接写成「训练显存下降 42.7 倍」。</p>
+<p>回看 <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/html/2402.15391v1">Genie 图 2 和方法部分</a>：一套离散表示记录画面内容，另一套用很少的编号概括帧间变化。视觉代码和潜动作不是同一种标签。动作名称要靠干预去核对，不能看编号猜含义。</p>
+<details class="asidebox"><summary>为什么跨过边界会跳变？</summary><p>只看两个码 (0,0) 和 (2,0)，距离平方相减得到 4x−4。x=1 是分界线。取 y=0.2，x 从 0.99 到 1.01 只动了 0.02，选出的向量却变了 2；相反在同一侧走很远，编号可能一次也不变。直通梯度是训练的替代路径，不是声称阶跃函数的真实导数等于 1。</p></details><div class="lab" id="vq"><div class="labtag">实验 08 · VQ-VAE</div><h3>跨过哪条线，编号就变了？</h3><p>横纵轴为编码器输出 z 的两个坐标。把点拖到最近的码附近，再慢慢越过边界。等距时演示取编号最小者。</p><div class="screenonly"><div class="controls"><label>横坐标 x <b id="zx-l"></b><input id="zx" type="range" min="0" max="2" step="0.05" value="1.7"></label><label>纵坐标 y <b id="zy-l"></b><input id="zy" type="range" min="0" max="2" step="0.05" value="0.2"></label></div><div id="vq-viz"></div><p class="read" id="vq-result" aria-live="polite"></p></div><p><b>读图：</b>(1.7,0.2) 最近的是 1；把 x 改成 0.9 则选 0。若 x=y=1，三个码都等距；不同实现的平局规则要先写清楚。</p><button data-reset="vq" class="screenonly">还原算例</button></div><div class="quiz"><div class="kicker">选做　/　不影响继续阅读</div><h3 id="unit-10-自测与解析">自测与解析</h3>
+<ol type="1">
+<li>每帧 16×16 个位置，词表有 1024 个编号，紧密定长打包需要多少字节？</li>
+<li>只用四个编号就能重建大部分静态背景，是否说明码本已经够好？</li>
+</ol>
+<details class="answers"><summary>展开答案与原因</summary><p><strong>答案。</strong> ① 每处 10 bit，共 256×10÷8=320 字节，不包括元数据。② 不一定。先统计各编号频率，再查钥匙、开关等小但改变任务状态的物体能否被区分。若持有钥匙与空手被编码为同一表征，后面的规划器再强也无法仅凭这一帧辨认。</p></details>
+</div>
+ <details class="notes screenonly"><summary>留一条笔记 · 标记回看</summary><label>记录我想再看的论证、改过的参数或自己的反例<textarea data-note="vision-2" maxlength="12000" rows="4"></textarea></label><label><input type="checkbox" data-review="vision-2"> 加入回看</label></details>
+ <div class="forward"><a href="#top">回到目录</a><a data-next="vision-2" href="#vision-3">接着读 · DDPM · 分清两种时间 →</a></div><aside class="yc-case" id="yc-depth-vision-2"><span class="yc-tag">推演室 · 可复算的教学例，不是论文实测</span><h3>量化编号几乎不变时，误差还会发生什么？</h3><p>编码器输出一维位置 z，从码本 [0,2,5] 取平方距离最小者。输入1.01和1.99都编码为2，重构误差分别为.9801和.0001；反过来，.99与1.01非常接近却送往不同编号。编号是离散容器，不是相邻数值的线性测量；训练一个自回归模型要建模的是编号序列的概率，不该把整数标签当回归值。</p><p>最近邻选取几乎处处对 z 没有梯度。训练时常把解码梯度通过直通估计送回编码器，而码本由明确的码本损失或移动均值更新；这是假设性梯度，并非离散索引突然可导。将频繁从不上榜的码字移远并不会增加有效容量；应一并报告占用和重构，不只报词表尺寸。</p><details><summary>看可运行的 Python 3 与结果</summary><pre><code>book=[0,2,5]
+for z in (.99,1.01,1.99):
+    i=min(range(len(book)),key=lambda j:(z-book[j])**2)
+    print('z/编号/码字/误差',z,i,book[i],round((z-book[i])**2,4))</code></pre><p>代码从头运行的逐项输出：</p><div class="yc-trace">z/编号/码字/误差 0.99 0 0 0.9801
+z/编号/码字/误差 1.01 1 2 0.9801
+z/编号/码字/误差 1.99 1 2 0.0001</div></details></aside><aside id="wm-cell-vision-2" aria-label="码本压得很好，为什么机器人连开关开没开都不知道？" style="border-left:4px solid #187361;padding:.7rem 1rem;margin:1rem 0;overflow-wrap:anywhere"><p><small>完整讲堂 · 原创推演</small></p><h3>码本压得很好，为什么机器人连开关开没开都不知道？</h3><p>把两像素小画面写成 (B,S)：背景亮度 B=±2，开关 S=±0.1；四种组合等可能。机器人唯一的任务是报告开关正或负。只许使用两个码字，比较两套真实可实现的压缩器。这个极小实验能把<strong>表示丢失</strong>和<strong>下游预测器没训好</strong>分开，而不借用视觉主观评分。</p>
+<h4>两种分割怎样把四帧压成两类？</h4><p>码本甲=(−2,0),(2,0)，用最近中心。它按背景来分，解码准确还原亮度，把另一维输出为0。每帧平方误差和=.1²=.01。四帧中背景正、负各用一个编号，使用频率50:50。码本乙=(0,−.1),(0,.1)恰好相反，开关恢复正确，但抹去背景，每帧误差4，频率也50:50。两者都是两个有效码字；熵都是1比特，单看使用率看不出哪个对任务有用。</p>
+<p>只给一个固定的甲编号，它对应的两种 S 符号各占一半，任何只读该编号的确定性分类器都必错一半；加入与当前画面独立的随机数也不提高期望成绩。乙的编号直接确定 S，分类可100%正确。把下游 Transformer 增大十倍，并不能从<strong>这份固定输入</strong>复原已抹去的一比特。若可看历史、动作日志或其他传感器，结论可能改变，必须在实验里明确谁看到什么。</p>
+<h4>能不能只改刻度，不扩词表？</h4><p>用加权误差 (ΔB)²+λ(ΔS)² 比较这两套码本：甲 .01λ，乙 4；λ&gt;400 时乙的目标更好，等号时两者打平。这只是给定两种候选的比较，不是证明学习算法一定搜到其中之一。现实可对小目标显式加权或加辅助预测头；风险是把真实任务外的背景细节全忘掉。与其只报词表大小和平均像素误差，不如表列“码字使用频率、按开关分组的召回、背景变化时的动作一致性”。换成四个码字时还要查四种组合是否真的都被使用；容量上界不等于有效表示。原文VQ-VAE的具体停梯度与码本学习见上文，这一实验故意冻结码本以定位信息瓶颈。</p><details><summary>用 Python 3 重走计算（仅标准库）</summary><pre style="white-space:pre-wrap">from itertools import product
+from collections import Counter
+frames=list(product((-2,2),(-.1,.1)))
+for mode in (&#x27;背景&#x27;,&#x27;开关&#x27;):
+    codes={f:int(f[mode==&#x27;开关&#x27;]&gt;0) for f in frames}
+    rec={f:((f[0],0) if mode==&#x27;背景&#x27; else (0,f[1])) for f in frames}
+    sse=sum(sum((a-b)**2 for a,b in zip(f,rec[f])) for f in frames)/4
+    joint=Counter((codes[f],f[1]&gt;0) for f in frames)
+    correct=sum(max(joint[k,s] for s in (False,True)) for k in set(codes.values()))
+    print(mode,dict(Counter(codes.values())),&#x27;平均平方误差和&#x27;,round(sse,3),&#x27;最优猜开关准确率&#x27;,correct/4)</pre><p>这段教学程序实际输出：</p><pre>背景 {0: 2, 1: 2} 平均平方误差和 0.01 最优猜开关准确率 0.5
+开关 {0: 2, 1: 2} 平均平方误差和 4.0 最优猜开关准确率 1.0</pre></details></aside></section><section class="chapter" id="vision-3" aria-label="DDPM · 分清两种时间"><div class="paper-meta"><span class="labtag">视觉表示与生成 · 论文精读 09</span><label class="subtle"><input type="checkbox" data-mark="vision-3"> 标记已读</label></div><h2>DDPM｜视频在往前走，去噪的时间却往回走？</h2><div class="lead"><b>能预测编号，还要去噪做什么？</b><p>如果任务要求输出画面，离散表示可能丢掉细纹与光照。生成器可以补出与条件相容的细节，但“看起来像”不证明遮挡后的真实标志位被找回。先把“给哪一帧上色”和“这一次去掉多少噪声”分开。</p></div><p><strong>题名中译</strong>　《去噪扩散概率模型》。Ho、Jain、Abbeel，2020。<strong>首读</strong> <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2006.11239#page=2">图 2 和式 4</a>，再读 <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2006.11239#page=4">算法 1、2 及式 14、表 1</a>。初读可先跳过变分下界的逐项推导。</p>
+<h3 id="unit-11-摘要导译">摘要导译</h3>
+<p>作者训练一个反向生成过程：先规定怎样把干净样本逐渐变成噪声，再让神经网络学习从带噪样本逐步恢复数据分布。论文将这一训练方式与去噪分数匹配联系起来，用简化目标获得较好的图像生成质量。原论文研究图像生成；动作条件、视频时序是后续系统另加的结构。</p>
+<h3 id="unit-11-一张视频帧有两个不同的时间">一张视频帧有两个不同的「时间」</h3>
+<div class="tablebox"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>轴</th>
+<th>表示什么</th>
+<th>例子</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>物理时间 k</td>
+<td>场景从哪个时刻走向哪个时刻</td>
+<td>第 10 帧杯子在左，第 11 帧向右</td>
+</tr>
+<tr class="even">
+<td>扩散时间 t</td>
+<td>同一样本加入了多少噪声</td>
+<td>对第 11 帧或整段未来视频从高噪声逐步去噪</td>
+</tr>
+</tbody>
+</table></div>
+<p>100 步去噪并不表示预测了 100 帧未来。下面把要生成的一幅图或一段视频统称为 x₀，下标 0 指没有扩散噪声，不指视频开头。</p>
+<h3 id="unit-11-一次就能构造训练输入">一次就能构造训练输入</h3>
+<p>设每步加入的噪声方差是 βₜ，令 αₜ=1−βₜ，ᾱₜ 是从第 1 步到第 t 步所有 α 的乘积。式 4 允许直接采样：</p>
+<pre class="text"><code>ε 来自标准正态分布
+xₜ = √ᾱₜ · x₀ + √(1−ᾱₜ) · ε
+训练时模型读 xₜ 和 t，输出估计的噪声 ε̂
+简化损失 = 对样本、时间步和噪声，平均 ||ε − ε̂||²</code></pre>
+<p>为什么不必真的循环 t 次？每次乘系数后再加独立高斯噪声，展开后仍是高斯。原信号系数逐步相乘，而噪声方差按独立项相加，合成 1−ᾱₜ。训练时随机选一个 t 就能造练习题；生成时从噪声开始，原始算法 2 要依次跑反向链。</p>
+<p><strong>手算一个标量。</strong> x₀=0.5、ᾱₜ=0.64、ε=−1，得到 xₜ=0.8×0.5−0.6=−0.2。若模型预测 ε̂=−0.8，单点噪声平方误差是 0.04。把前式反解，x̂₀=(−0.2+0.6×0.8)/0.8=0.35。噪声误差的绝对值 0.2 变成了信号误差 0.15，比例为 √[(1−ᾱₜ)/ᾱₜ]。这是对干净样本的单次估计，<strong>不是完整采样算法，也不等于 xₜ₋₁</strong>。</p>
+<h3 id="unit-11-为何先学这一篇再回看-gaia-1">为何先学这一篇，再回看 GAIA-1？</h3>
+<p>如果把历史画面、动作或视觉代码作为条件 c，网络就可以写作 ε̂(xₜ,t,c)。这只是条件生成的通用教学形式，不表示所有视频模型都用完全相同的噪声目标。<a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/html/2309.17080v1">GAIA-1 图 2、§2.4</a> 里，世界模型先自回归预测视觉编号，视频扩散解码器再负责渲染和提高时间分辨率。<strong>编号预测错了，画得更清楚也可能只是更清楚地画错。</strong></p>
+<p>表 1 里原始 DDPM 在无条件 CIFAR-10 图像生成上的 FID 是 3.17。FID 衡量真实与生成样本在特征分布上的差异，不需要给每张图指定正确动作，无法独立评估动作服从性。做世界模型实验，至少再固定相同场景、相同噪声种子，改变一个动作，并核对变化是否对应环境真值。</p>
+<details class="asidebox"><summary>误差为什么在重噪声时放大？</summary><p>从混合式两边同时减去 √(1−ᾱ) ε̂，再除以 √ᾱ，得到 x̂₀−x₀=√[(1−ᾱ)/ᾱ]·(ε−ε̂)。因此 ᾱ 越小，反算越敏感。这里只在同一 xₜ 上比较不同噪声估计；真实逆向链会多次迭代，这不是最终成图误差的闭式公式。</p></details><div class="lab" id="ddpm"><div class="labtag">实验 09 · 扩散前向与预测误差</div><h3>噪声预测偏一点，原图估计偏多少？</h3><p>纯标量例子：x₀=0.5，固定真实 ε=−1。前向 xₜ=√ᾱₜ·x₀+√(1−ᾱₜ)·ε，再用预测 ε̂ 反推 x̂₀。ᾱₜ 是扩散步累计信号比例，不是视频帧号。</p>
+<div class="screenonly"><div class="controls"><label>累计信号 ᾱₜ <b id="al"></b><input id="alpha" type="range" min="0.04" max="0.96" step="0.04" value="0.64"></label><label>网络预测 ε̂ <b id="el"></b><input id="epred" type="range" min="-2" max="0" step="0.1" value="-0.8"></label></div><p id="dResult" class="read" aria-live="polite"></p></div>
+<div id="ddpm-viz" class="screenonly"></div><p><b>默认：</b>xₜ=−0.2，x̂₀=0.35。把 ε̂ 调回 −1，x̂₀=0.5；在相同预测误差下，降低 ᾱₜ 会增加这个反推公式的误差放大。它不是完整采样链。</p><button data-reset="ddpm" class="screenonly">还原算例</button></div><div class="quiz"><div class="kicker">选做　/　不影响继续阅读</div><h3 id="unit-11-自测与解析">自测与解析</h3>
+<ol type="1">
+<li>当 ᾱₜ 从 0.64 降到 0.20，固定大小的噪声预测误差会被放大多少？</li>
+<li>训练时知道 ε 是不是泄题？</li>
+</ol>
+<details class="answers"><summary>展开答案与原因</summary><p><strong>答案。</strong> ① 由 0.75 倍变成 √(0.8/0.2)=2 倍，即同样 0.2 的噪声误差对应 0.4 的信号误差。② 训练者采样 ε 来造输入并作监督标签；网络拿到的是混合后的 xₜ、时间步及允许的条件，没有直接得到正确 ε。若把 ε 直接送给网络抄，就失去任务意义。</p></details>
+</div>
+ <details class="notes screenonly"><summary>留一条笔记 · 标记回看</summary><label>记录我想再看的论证、改过的参数或自己的反例<textarea data-note="vision-3" maxlength="12000" rows="4"></textarea></label><label><input type="checkbox" data-review="vision-3"> 加入回看</label></details>
+ <div class="forward"><a href="#top">回到目录</a><a data-next="vision-3" href="#vision-4">接着读 · I-JEPA · 猜特征，不画图 →</a></div><aside class="yc-case" id="yc-depth-vision-3"><span class="yc-tag">推演室 · 可复算的教学例，不是论文实测</span><h3>已知噪声时能倒回去，为什么还要学去噪器？</h3><p>一次前向加噪写成 x_t=√a·x0+√(1−a)·ε，这里的 a 是从第0步到第t步的累计保真系数。设 a=.64、原像素2、抽中的 ε=−1，得到 x_t=1。若真知道这次噪声，就能解出 x0=(1−.6ε)/.8=2；但生成时没有这个随机种子，网络要从含噪状态、步号等信息估计噪声。</p><p>若噪声估计偏高0.2，反演偏差为−√((1−a)/a)×.2。a 从.64变到.04，系数由.75变到约4.90。同样预测误差在高噪阶段会放大。这里比较单步 x0 的代数误差，不代表整条随机反向链最后误差就等于该数，也不能据此把多步采样删成一步。</p><details><summary>看可运行的 Python 3 与结果</summary><pre><code>from math import sqrt
+for a in (.64,.04):
+    x=sqrt(a)*2-sqrt(1-a)
+    for eps in (-1,-.8): print(a,eps,'估计原像素',round((x-sqrt(1-a)*eps)/sqrt(a),4))</code></pre><p>代码从头运行的逐项输出：</p><div class="yc-trace">0.64 -1 估计原像素 2.0
+0.64 -0.8 估计原像素 1.85
+0.04 -1 估计原像素 2.0
+0.04 -0.8 估计原像素 1.0202</div></details></aside><aside id="wm-cell-vision-3" aria-label="用两步扩散弄清：估干净帧、抽前一噪声帧，是两件什么事？" style="border-left:4px solid #187361;padding:.7rem 1rem;margin:1rem 0;overflow-wrap:anywhere"><p><small>完整讲堂 · 原创推演</small></p><h3>用两步扩散弄清：估干净帧、抽前一噪声帧，是两件什么事？</h3><p>上面的正向式可以一行把干净帧 x₀ 变成 xₜ，但反过来除一个系数通常不是采样算法。现在追一条恰好两步的标量链：x₁=√.8 x₀+√.2 u；x₂=√.5 x₁+√.5 v。u 和 v 为相互独立的标准高斯。把 x₁ 代进第二式，得到 x₂=√.4 x₀+√.1 u+√.5 v。最后两项合起来方差 .1+.5=.6，因此由 x₀ 直跳 x₂ 可只抽一个新的标准正态。这里 x₂ 是“同一数据的第二次加噪”，不是视频的第二帧。</p>
+<h4>先假装答案 x₀ 已知：前一拍还有不确定性吗？</h4><p>取 x₀=1，观测 x₂=0。第一步给 x₁ 的先验均值 m=√.8、方差 P=.2；第二步是一次可见的传感器观测 x₂=H x₁+噪声，H=√.5、噪声方差 R=.5。正好可用前面 Kalman 的“预测 → 残差 → 更新”：增益 K=PH/(H²P+R)=.2√.5/.6≈.2357。于是前一拍的条件均值 m+K(0−Hm)≈.74536；方差 (1−KH)P=1/6≈.16667，不是0。两个独立噪声投影成一个读数，仅知道它们的线性组合，不能倒推出各自的值。把 x̂₀=1 当作 x₁ 会错；总把 x₁ 写成均值也会消灭应有的样本差异。</p>
+<h4>实际生成时最关键的答案反而不知道</h4><p>再令 x₀ 以等概率取+1或−1。看到 x₂=0 时两边的<strong>概率密度</strong>相同，故对称的后验权重各半（连续变量在一点用条件密度解释，不是假装“恰等于0”频繁发生）。在负帧分支均值为−.74536，方差仍1/6。混合后的 x₁ 均值为0，方差是“分支内方差 + 分支均值的方差”，约.16667+.55556=.72222。用零作为唯一前一帧，根本没有表达这个双分支的不确定性。原始DDPM的参数化反向步以学习均值的高斯近似真实逆过程；真实的每步是否接近单高斯与步长、数据分布有关。</p>
+<p>这也解释了为什么噪声估计网络会在平方损失下学条件均值，而复原不能理解成对这条随机路径原样倒带。从噪声开始、在各步条件采样，生成的是和条件相容的新样本，不保证重现某个被遮住的历史。要验证动作服从，保持同一个初态和噪声随机源，仅改变动作，对照真实转移；看哪张图更漂亮不能回答因果问题。本例是原创两步高斯实验，不是用两个步数复现论文CIFAR样本质量。</p><details><summary>用 Python 3 重走计算（仅标准库）</summary><pre style="white-space:pre-wrap">from math import sqrt
+m,P,H,R=sqrt(.8),.2,sqrt(.5),.5
+K=P*H/(H**2*P+R)
+mu=m+K*(0-H*m); within=(1-K*H)*P
+print(&#x27;条件增益、单分支均值/方差、混合方差&#x27;,
+      *(round(v,6) for v in (K,mu,within,within+mu**2)))
+assert abs(within-1/6)&lt;1e-12</pre><p>这段教学程序实际输出：</p><pre>条件增益、单分支均值/方差、混合方差 0.235702 0.745356 0.166667 0.722222</pre></details></aside></section><section class="chapter" id="vision-4" aria-label="I-JEPA · 猜特征，不画图"><div class="paper-meta"><span class="labtag">视觉表示与生成 · 论文精读 10</span><label class="subtle"><input type="checkbox" data-mark="vision-4"> 标记已读</label></div><h2>I-JEPA｜预测遮挡区的特征，为何能帮助理解世界？</h2><div class="lead"><b>如果最终不是为了画图，可以不画吗？</b><p>让系统在隐藏区域预测老师给出的向量。它可以不把每根毛发都复原。但“特征相近”到底表示类别相近、位置相近，还是动作后果相近，需要另外拿任务验证。</p></div><p><strong>题名中译</strong>　《利用联合嵌入预测架构从图像中自监督学习》。Assran 等，2023。<strong>首读</strong> <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2301.08243#page=3">图 3、图 4、§3</a>，再查 <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2301.08243#page=5">表 1 和表 2</a>。</p>
+<h3 id="unit-12-摘要导译">摘要导译</h3>
+<p>给定一张图中分散可见的部分，作者让模型推测同一图像里几个被遮区域的特征。目标区域要足够大，让局部纹理插值不容易解决任务；上下文也要覆盖足够的场景，使预测有据可依。作者在分类、物体计数和深度预测上检验这套表示。它先解决「看懂一张图」的问题，尚未学习动作会使物体如何变化。</p>
+<h3 id="unit-12-两个编码器各看什么">两个编码器各看什么？</h3>
+<pre class="text"><code>学生：可见图块 → 上下文编码器 → 加入目标位置信息 → 预测特征
+老师：完整图像 → 目标编码器 → 只抽取待预测区域的特征
+训练：比较相同位置；梯度更新学生和预测器，老师缓慢跟随学生</code></pre>
+<p>目标编码器先看整张图片，之后才抽取目标区域；学生输入在编码前就要去掉与目标重叠的区域。为什么两边不一样？老师需要给出含有完整上下文的参考答案，学生要靠缺失以外的线索去推断。如果目标特征直接交给学生，任务就会退化为复制。</p>
+<p><strong>用小格子复盘。</strong> 假设图像分为 4×4 个图块，给学生的初选区域覆盖全部 16 格，目标区域为其中 2×2 的 4 格。去重后学生只读 12 格；预测器拿到这 12 格的表示和 4 个位置提示，老师从全部 16 格的编码结果中抽出那 4 格监督。这个小例子仅说明信息流。原文图 4 通常采 4 个可能重叠的目标块，每块面积比例 15%–20%，不能把 4×20% 直接当作固定遮挡率。</p>
+<h3 id="unit-12-手算损失与移动平均">手算损失与移动平均</h3>
+<p>按原论文 §3，单个目标位置的预测是 (0.6, 0.4)，老师输出 (0.9, 0.3)，平方 L2 距离为 (−0.3)²+(0.1)²=0.10。老师的某个参数旧值是 2.0，学生更新后变成 3.0；若教学用移动平均系数为 0.9，老师新值为 0.9×2.0+0.1×3.0=2.1。这里移动平均更新的是<strong>网络参数</strong>，不是把两张图强行平均。</p>
+<p>如果老师和学生都输出相同常数，损失也可能很低，所以光看预训练损失不够。拿冻住的表示训练一个线性分类器，检查类别信息是否容易读出，这叫线性探测。原文表 1 的 ViT-H/14 预训练 300 个 epoch，在 ImageNet-1K 全标注线性评估中 Top-1 为 79.3%；表 2 同架构 73.3% 对应只用 1% 标签、允许按方法选择适配方式的另一协议。两行不适合直接用来估计少标注的纯粹因果影响。</p>
+<h3 id="unit-12-回到世界模型还缺哪两块">回到世界模型：还缺哪两块？</h3>
+<ol type="1">
+<li><strong>时间。</strong> I-JEPA 补的是同一张图的缺失区域；视频表示还要处理多帧。遮挡中间帧而允许两边都可见，与只给历史来预测未来又是两种任务。</li>
+<li><strong>动作。</strong> <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/html/2506.09985v1">V-JEPA 2 的 §2.1 和 §3.1</a> 把自监督表示和动作条件预测分成不同阶段。先学会哪些视觉信息值得保留，再学习给定候选动作后特征如何演化。前者能从无动作标签的视频学习，不能直接替代后者。</li>
+</ol>
+<details class="asidebox"><summary>所有向量都相同时会怎样？</summary><p>让老师和学生总输出同一个向量，平方距离也能是零，但开关两种状态再也无法区分。所以低损失本身不是无坍塌的证据。可测批次特征方差与有效维度，再固定表示、用相同训练预算的小分类器预测开关状态。前者检查整体退化，后者检查关键信息是否可读；两项都好，仍要测真实控制。</p></details><div class="lab" id="jepa"><div class="labtag">实验 10 · I-JEPA</div><h3>遮掉了多少，老师又看了多少？</h3><p>4×4 个图块。目标 A 与 B 都占 2×2；A 在左上角，B 与它同高，可向右移。学生最初接收全图，去除目标并集。另观察老师单参数从 2 向学生的 3 更新。</p><div class="screenonly"><div class="controls"><label>目标 B 右移列数 <b id="shift-l"></b><input id="shift" type="range" min="0" max="2" step="1" value="1"></label><label>老师旧值权重 <b id="ema-l"></b><input id="ema" type="range" min="0" max="1" step="0.01" value="0.9"></label></div><div id="jepa-viz"></div><p class="read" id="jepa-result" aria-live="polite"></p></div><p><b>读图：</b>重合时只藏 4 格；右移 1 列藏 6 格；完全分开藏 8 格。老师始终编码 16 格。更新系数为 0.9 时新参数为 2.1，改变它不改变掩码。</p><button data-reset="jepa" class="screenonly">还原算例</button></div><div class="quiz"><div class="kicker">选做　/　不影响继续阅读</div><h3 id="unit-12-自测与解析">自测与解析</h3>
+<ol type="1">
+<li>如果目标块始终只遮一两个像素，模型可能优先学到什么？</li>
+<li>一个特征能准确区分猫和狗，却无法区分盒盖开与关。拿它做「合上盒盖」的目标距离会出什么问题？</li>
+</ol>
+<details class="answers"><summary>展开答案与原因</summary><p><strong>答案。</strong> ① 可能主要学临近颜色与纹理的局部规律，无需理解场景整体；遮得过大又会让可见证据不足。② 不同动作可能得到近乎相同的目标距离，规划器无法据此挑出正确动作。应先做盒盖状态探测，再比较同一初态、不同动作下的预测排序和真实结果。</p></details>
+<p><strong>回看路线。</strong> 只读决策模型时无需先通读扩散理论；读 Genie，优先回看掩码和 VQ；读 GAIA-1，把视觉编号预测与扩散解码串起来；读 V-JEPA 2，先区分学生与老师的输入，再检查预测器何时拿到动作、什么信息只能用作监督。这四篇不是所有世界模型必须同时具备的模块。</p>
+</div>
+ <details class="notes screenonly"><summary>留一条笔记 · 标记回看</summary><label>记录我想再看的论证、改过的参数或自己的反例<textarea data-note="vision-4" maxlength="12000" rows="4"></textarea></label><label><input type="checkbox" data-review="vision-4"> 加入回看</label></details>
+ <div class="forward"><a href="#top">回到目录</a><a data-next="vision-4" href="#frontier">接着读 · 前沿 · 表征能做决策吗 →</a></div><aside class="yc-case" id="yc-depth-vision-4"><span class="yc-tag">推演室 · 可复算的教学例，不是论文实测</span><h3>不预测具体像素意味着允许忽略什么？</h3><p>两幅被遮住的小窗中都有一个竖边，亮度依次是 [0,2] 和 [2,4]。把目标表示 f(x)=x右−x左，则两幅的特征都为2。预测为 [0,2] 时，像素均方误差在第二幅上是4，而表示误差为0。这是「对全局亮度不敏感」的代数写法，不是所有失真都能忽略：若第二幅变成 [4,2]，特征−2，会明确失败。</p><p>如果用常数函数当编码器，所有特征误差都将是零！所以仅见目标下降不能断言表示有意义，需用变化探针、迁移任务及防坍缩设计检查。对辨边有用的表示不一定对测光有用；在真实任务中先定义不可丢的信息，再选目标表征。</p><details><summary>看可运行的 Python 3 与结果</summary><pre><code>pred=[0,2]
+for truth in ([2,4],[4,2]):
+    pix=sum((x-y)**2 for x,y in zip(pred,truth))/2
+    edge=lambda x:x[1]-x[0]
+    print(truth,'像素损失',pix,'特征损失',(edge(pred)-edge(truth))**2)</code></pre><p>代码从头运行的逐项输出：</p><div class="yc-trace">[2, 4] 像素损失 4.0 特征损失 0
+[4, 2] 像素损失 8.0 特征损失 16</div></details></aside><!--qdepth-embed:10-vision-4--><details class="qdepth-inline" style="max-width:100%;min-width:0;overflow-wrap:anywhere;margin:1.3rem 0;padding:.7rem;border:1px solid #7ba99c;border-radius:.5rem"><summary><strong>展开完整讲堂：I-JEPA 的低误差是学会了物体，还是只学会了位置？</strong></summary><p>在完整流程里分开上下文编码、目标编码、预测器收到的位置信息，再对一项看似漂亮的遮挡重建成绩做诊断。</p><p><a download="p10.html" href="data:text/html;base64,PCFkb2N0eXBlIGh0bWw+PGh0bWwgbGFuZz0iemgtQ04iPjxoZWFkPjxtZXRhIGNoYXJzZXQ9InV0Zi04Ij48bWV0YSBuYW1lPSJ2aWV3cG9ydCIgY29udGVudD0id2lkdGg9ZGV2aWNlLXdpZHRoLGluaXRpYWwtc2NhbGU9MSI+PHRpdGxlPkktSkVQQe+9nOmBruaOieS4gOWdl+eFp+eJh++8jOmihOa1i+eahOaYr+iwgeecvOS4reeahOS7gOS5iO+8nzwvdGl0bGU+PHN0eWxlPip7Ym94LXNpemluZzpib3JkZXItYm94fWJvZHl7bWFyZ2luOjA7YmFja2dyb3VuZDojZjVmNGVkO2NvbG9yOiMxNzJkMzI7Zm9udDoxN3B4LzEuNzggc3lzdGVtLXVpLHNhbnMtc2VyaWZ9aGVhZGVyLG1haW4sZm9vdGVye21heC13aWR0aDo5MjBweDttYXJnaW46YXV0bztwYWRkaW5nOjE4cHggY2xhbXAoMTZweCw1dncsNjRweCl9aGVhZGVye2JhY2tncm91bmQ6IzEyM2I0MDtjb2xvcjojZjlmYWYzfWhlYWRlciBhe2NvbG9yOiNlN2ZmZTd9aGVhZGVyIHB7Y29sb3I6I2Q4ZThkN31tYWlue2JhY2tncm91bmQ6I2ZmZmVmOX1zZWN0aW9ue3BhZGRpbmc6MTZweCAwO2JvcmRlci1ib3R0b206MXB4IHNvbGlkICNjNmQyY2J9aDEsaDIsaDN7bGluZS1oZWlnaHQ6MS4zNX1oMXtmb250LXNpemU6Y2xhbXAoMjZweCw0dncsNDJweCl9aDJ7Y29sb3I6IzEyNTk0ZTtmb250LXNpemU6MS4zNXJlbX1oM3tmb250LXNpemU6MS4xcmVtfW5hdntkaXNwbGF5OmZsZXg7Z2FwOi42ZW07ZmxleC13cmFwOndyYXB9YXtjb2xvcjojMDc1ODRlO3RleHQtZGVjb3JhdGlvbi10aGlja25lc3M6MXB4O3RleHQtdW5kZXJsaW5lLW9mZnNldDozcHg7b3ZlcmZsb3ctd3JhcDphbnl3aGVyZX1wcmUsY29kZSwubWF0aHtmb250OiAuOTRyZW0vMS42IHVpLW1vbm9zcGFjZSxtb25vc3BhY2U7YmFja2dyb3VuZDojZWRmMmVkO3BhZGRpbmc6MTBweDtib3JkZXItcmFkaXVzOjZweDt3aGl0ZS1zcGFjZTpwcmUtd3JhcDtvdmVyZmxvdy13cmFwOmFueXdoZXJlfWRldGFpbHN7Ym9yZGVyOjFweCBzb2xpZCAjOWZiYWIwO2JvcmRlci1yYWRpdXM6NnB4O21hcmdpbjoxNHB4IDA7cGFkZGluZzo4cHggMTNweH1zdW1tYXJ5e2N1cnNvcjpwb2ludGVyO2ZvbnQtd2VpZ2h0OjcwMH1we21hcmdpbjouNjVlbSAwfS5ub3Rle2ZvbnQtc2l6ZTouODdyZW07Y29sb3I6IzQ5NjI1YX1mb290ZXJ7Zm9udC1zaXplOi44NXJlbX1ibG9ja3F1b3Rle2JvcmRlci1sZWZ0OjNweCBzb2xpZCAjNjhhODlkO3BhZGRpbmctbGVmdDoxNHB4O21hcmdpbi1pbmxpbmU6MH08L3N0eWxlPjwvaGVhZD48Ym9keT48aGVhZGVyPjxuYXY+PGEgaHJlZj0iLi4vdjIvd29ybGQuaHRtbCNpLWplcGFzZWxmLXN1cGVydmlzZWQtbGVhcm5pbmctZnJvbS1pbWFnZXMtd2l0aC1hLWpvaW50LWVtYmVkZGluZy1wcmVkaWN0aXZlLWFyY2hpdGVjdHVyZSI+6L+U5Zue5Y6f6K665paH6K++44CB5Ye65aSE5LiO5pen5YaF5a65PC9hPiA8YSBocmVmPSIuLi9pbmRleC5odG1sIj7lm5vnur/noJTnqbbpppbpobU8L2E+PC9uYXY+PHA+5LiW55WM5qih5Z6L57K+6K6yIMK3IDEwIC8g5Y6f6K665paH5LiO54us56uL5pWZ5a2m5a6e6aqM5YiG5YiXPC9wPjxoMT5JLUpFUEHvvZzpga7mjonkuIDlnZfnhafniYfvvIzpooTmtYvnmoTmmK/osIHnnLzkuK3nmoTku4DkuYjvvJ88L2gxPjxwPkktSkVQQe+9nFNlbGYtU3VwZXJ2aXNlZCBMZWFybmluZyBmcm9tIEltYWdlcyB3aXRoIGEgSm9pbnQtRW1iZWRkaW5nIFByZWRpY3RpdmUgQXJjaGl0ZWN0dXJlPC9wPjwvaGVhZGVyPjxtYWluPjxuYXY+PGEgaHJlZj0iI3Byb2JsZW0iPuWFiOeUu+S4pOW8oOS4gOagt+mavueci+eahOihpeWFqDwvYT4gPGEgaHJlZj0iI21lY2hhbmlzbSI+6LCB6IO955yL5Yiw5LuA5LmIPC9hPiA8YSBocmVmPSIjdHJhY2UiPuS4gOasoeiuree7g+eahOaVsOWtl+i0pjwvYT4gPGEgaHJlZj0iI2V4cGVyaW1lbnQiPuaAjuagt+ivu+WOn+iuuuaWh+e7k+aenDwvYT4gPGEgaHJlZj0iI3JlcHJvZHVjZSI+5LuO57q46Z2i6LWw5Yiw56iL5bqPPC9hPiA8YSBocmVmPSIjdHJhbnNmZXIiPui/geenu+WIsOaYvuW+rumVnOinhumHjjwvYT4gPC9uYXY+PHNlY3Rpb24gaWQ9InByb2JsZW0iPjxoMj7lhYjnlLvkuKTlvKDkuIDmoLfpmr7nnIvnmoTooaXlhajvvZzkuLrku4DkuYjlg4/ntKDnmoTmnIDkvbPpooTmtYvkuZ/lj6/og73lvojlt648L2gyPjxwPuWBh+iuvuS4gOW8oOW3peeJjOWPs+WNiuiiq+mBruS9j+OAguW3puWNiuacieS4gOauteW8p+W9oueslOeUu++8jOWfuuacrOiDveaWreWumuWPs+WNiuS7jeaYr+i/meS4quWtl++8m+S9huWtl+e6uOS4iuavj+eykuWZqueCueS4jeWPr+efpeOAguiLpeWPs+S+p+WDj+e0oOWcqOS4pOS4quWPr+iDveS4lueVjOWIhuWIq+S4ujDkuI4x77yM5Ye6546w5qaC546H5ZCE5Y2K77yM5oqleOeahOW5s+Wdh+W5s+aWueivr+W3ruS4ult4wrIrKDHiiJJ4KcKyXS8y44CC6YWN5pa55Li6KHjiiJIxLzIpwrIrMS8077yM5omA5Lul5pyA5L2z562U5qGI5piv54Gw6Imy77yM6ZSZ6K+v5LiN5piv5Zug5Li65qih5Z6L5bCP44CC5LiA56eN5pu/5Luj5piv6K6p6aKE5rWL55uu5qCH5Y+q5L+d55WZ5L2N572u44CB5ZCM5LiA5a+56LGh44CB5pW05L2T5YWz57O7562J5Y+v5o6o55+l55qE5Lic6KW/44CC6Zq+5aSE5piv5rKh5Lq65LqL5YWI5ZGK6K+J5py65Zmo5ZOq5Lqb6YeP566X4oCc6K+t5LmJ4oCd44CCSS1KRVBB55qE55uu5qCH5piv5Y+m5LiA57yW56CB5Zmo5Lqn55Sf55qE5Zu+5Z2X6KGo56S677yM6ICM6Z2e5Lq657uZ55qE5a+56LGh5qCH562+44CCPC9wPjxwPuWKqOacuuS4jeaYr+e6ueeQhuS4gOaXoOaYr+WkhOOAguWmguaenOS7u+WKoeaYr+i+qOiupOe6uOW8oOe6pOe7tO+8jOWOi+aOiee6ueeQhuWPr+iDveato+WlveS4ouS6huetlOahiOOAguiuree7g+aIkOWKn+W/hemhu+WQjOaXtuivtOWHuu+8muWcqOWTquenjeS4i+a4uOmXrumimOW+l+WIsOWlveihqOekuu+8jOWcqOWTquenjemXrumimOacquW/heacieWlveWkhOOAgjwvcD48L3NlY3Rpb24+PHNlY3Rpb24gaWQ9Im1lY2hhbmlzbSI+PGgyPuiwgeiDveeci+WIsOS7gOS5iO+9nOeUu+WHuuS4pOS4quaWueWQkeebuOWPjeeahOeureWktDwvaDI+PHA+5bCG5ZCM5LiA5byg5Zu+5YiH5oiQ572R5qC844CC5pWZ5biI5ZCD5pW05Zu+77yM6Ieq5rOo5oSP5Yqb5ZCO5q+P5LiA5L2N572u55qE6L6T5Ye66YO95Y+v5YCf6YK75bGF55CG6Kej6Ieq5bex77yb5Y+W5Ye655uu5qCH5Z2X5L2N572u55qE5ZCR6YeP77yM5L2c5Li65b6F6aKE5rWL5qCH562+44CC5a2m55Sf5YWI5LuO6L6T5YWl5YmU6Zmk55uu5qCH77yM5YaN57yW56CB5Ymp5L2Z5LiK5LiL5paH44CC6aKE5rWL5Zmo5ou/5a2m55Sf55qE5LiK5LiL5paH6KGo56S65ZKM4oCc6K+35Zyo6L+Z5Lqb5Z2Q5qCH5L2c562U4oCd55qE5L2N572u5qCH6K6w77yM5Li65q+P5Liq55uu5qCH5L2N572u6L6T5Ye65ZCR6YeP44CC54m55Yir5rOo5oSP77ya5pWZ5biI5YWI57yW5pW05Zu+5YaN5Y+W5L2N572u77yb5LiN5piv5YWI5oqg5Ye655uu5qCH5a2k56uL57yW56CB44CC5a2m55Sf5YWI5Yig5YaN57yW77yb5LiN5piv6K6p5a2m55Sf5YG355yL5omA5pyJ5YOP57Sg5ZCO6YGu6L6T5Ye644CC5YmN6ICF5Luk5qCH562+5pyJ5LiK5LiL5paH77yM5ZCO6ICF6Zi75q2i566A5Y2V5oqE562U5qGI44CCPC9wPjxwIGNsYXNzPSJtYXRoIj7lj6/op4HlnZcgQyDihpIgZs64KHhfQykg4oaSIGfPhijkuIrkuIvmlocs55uu5qCH5Z2Q5qCHKSDihpIgxbdfau+8m+aVtOWbviDihpIgZs6+KHgpIOKGkiDlnKhq5Y+WIHlfaiDihpIg5YGc5qKv5bqm44CC6aKE5rWL5o2f5aSx5q+U6L6DIMW3X2og5LiOIHlfauOAgjwvcD48cD7mjZ/lpLHnmoTmoq/luqblj6rnu4/ov4flrabnlJ/kuI7pooTmtYvlmajvvJvmlZnluIjmnYPph43mjInOvuKGkG3OvisoMeKIkm0pzrjnvJPmhaLmm7TmlrDjgILoi6VtPS4544CB5pen5pWZ5biI5p2D6YeNMuOAgeS4gOatpeWQjueahOWtpueUnzPvvIzmlZnluIjkuI3mmK8z5Lmf5LiN5pivMu+8jOiAjOaYrzIuMeOAguWug+eos+WumueahOaYr+ebruagh+WPmOWMlumAn+W6pu+8m+aJgOacieS9jee9ruaBkuS4uuWQjOS4gOWQkemHj+S5n+iDveS7pOWMuemFjeaNn+WkseW+iOWwj++8jOS4jeiDveS7jui/meadoeabtOaWsOivgeaYjuihqOekuuS4jeWdjeWhjOOAguiuuuaWh+eUqOaIkOWdl+OAgeWwuuW6puS4jeWQjOeahOaKveagt+iuqeWtpueUn+mcgOimgei+g+W5v+S4iuS4i+aWh++8m+WOn+aWueazleS4jeetieS6juaMieagvOWtkOeLrOeri+aJlOehrOW4geOAgjwvcD48L3NlY3Rpb24+PHNlY3Rpb24gaWQ9InRyYWNlIj48aDI+5LiA5qyh6K6t57uD55qE5pWw5a2X6LSm772c5Li65LuA5LmI6aKE5rWL5Zmo6ZyA6KaB55+l6YGT55uu5qCH55qE5Z2Q5qCHPC9oMj48cD7lgYforr4yw5cz572R5qC857y65Lik5qC877yM55u45a+55qiq5Z2Q5qCHceWIhuWIq+KIkjHjgIErMe+8m+e7j+aVmeW4iOeahOaVtOWbvue8luegge+8jOWug+S7rOS4gOS4quWMheWQq+i+uee8mOeahOi/m+WFpeOAgeS4gOS4quWMheWQq+i+uee8mOeahOemu+W8gO+8jOeugOWMluebruagh3k9WzEsM13jgILlrabnlJ/ku47lj6/op4HlnZfmgLvnu5Plh7rkuK3lv4Por63kuYljPTLjgILlj5bmnoHlsI/pooTmtYvlmajFtz1jK3dx77yMd+WIneWnizDvvIzkuKTlpITpg73pooTmtYsy77yb55So5Lik5Liq5L2N572u55qE5bmz5Z2H5bmz5pa56K+v5beu56S66IyD5rGC5a+877yI5LiN5piv5aSN5Yi75L2c6ICF5a6e546w55qE5o2f5aSx57yp5pS+77yJ44CCxbfiiJJ5PVsxLOKIkjFd77yM5a+85pWw5Li6MsK3bWVhbigoxbfiiJJ5KXEpPeKIkjLjgILlrabkuaDnjocuMjXlkI53PS4177yM5YaN6aKE5rWLWzEuNSwyLjVd77yM5o2f5aSxMeKGki4yNeOAguWPquacieS4gOS4quWFseS6q+W4uOaVsOeahOmihOa1i+WZqOaXoOiuuuiureWkmuS5heacgOS8mOmDveetieS6jjLvvIzor6/lt67ljaHlnKgx44CC6L+Z6YeM6aKE5rWL5Zmo5a2m55qE5piv5ZCM5LiA5LiK5LiL5paH5YaF55qE5L2N572u5beu5byC77yM5LiN5piv6L6T5Ye65pW05Liq54Wn54mH44CCPC9wPjxkZXRhaWxzPjxzdW1tYXJ5PuWmguaenOaKiuS4pOWdkOagh+aNouaOie+8jOS9huS+neaXp+aLv+WQjOS4gOaVmeW4iOebruagh+mFjeWvue+8jOS4i+S4gOatpeair+W6puS8muaAjuagt++8nzwvc3VtbWFyeT48cD5x5LiO55uu5qCH55qE5a+55bqU5YWz57O75Y+N5ZCR5pe277yMdz0w55qE5qKv5bqm5LuO4oiSMuWPmCsy77yb5oqK6ZSZ6K+v55uu5qCH5ZaC57uZ5a6D77yM5Lya6Z2e5bi46K6k55yf5Zyw5a2m5Ye65Y+N5pa55ZCR55qE5L2N572u6KeE5b6L44CC6K6t57uD56iL5bqP5LiN5oql6ZSZ77yM5omA5Lul5bqU5Zyo5LiK5qih5Z6L5YmN55So5Lik5qC85Lq65bel5Z2Q5qCH5rWL6K+V57Si5byV44CCPC9wPjwvZGV0YWlscz48L3NlY3Rpb24+PHNlY3Rpb24gaWQ9ImV4cGVyaW1lbnQiPjxoMj7mgI7moLfor7vljp/orrrmlofnu5PmnpzvvZzkv6Hmga/nm67moIfkuI7orq3nu4PmiJDmnKzkuI3og73mt7fmiJDkuIDpobk8L2gyPjxibG9ja3F1b3RlPjxwPuivgeaNruS4jui+ueeVjOOAguWbvjMvNOWSjMKnM+e7meWHuiBNPTQg5Liq5Y+v6YeN5Y+g55uu5qCH5Z2X5LiO55uu5qCHL+S4iuS4i+aWh+S4jemHjeWPoOOAguihqDEgVmlULUgvMTQgSW1hZ2VOZXQg57q/5oCnNzkuM++8iFZpVC1ILzE2IDQ0OOS4ujgxLjHvvInvvIzooag35Zyo5L2O5qCH562+57q/5oCn5o6i6ZKI77yM5ZCMIFZpVC1MLzE2IOebruagh+eJueW+gTY2LjnvvIg1MDDova7vvInjgIHlg4/ntKA0MC4377yIODAw6L2u77yJ5L2G5LiN5piv5ZCM6L+t5Luj54K577yb6KGoNeabtOWkp+W5tuS4jeS/neivgSBDbGV2ci9jb3VudCDkuI4gZGVwdGgg5ZCM5pe25Y2H44CC5pys5paH5LiN5o+Q5L6b5Yqo5L2c5Zug5p6c77yM5Lmf5LiN6IO95oqK5Y+v6KeG5YyW6Kej56CB5Zmo5qC35Zu+562J5ZCM5LqO6K6t57uD55uu5qCH44CCPC9wPjwvYmxvY2txdW90ZT48cD7igJznur/mgKfmjqLpkojigJ3mmK/lhrvnu5PnvJbnoIHlmajjgIHlj6rorqnluKbmoIfnrb7orq3nu4Ppm4bmi5/lkIjkuIDkuKrnur/mgKfliIbnsbvlpLTvvJvlroPmtYvor5XnsbvliKvmmK/lkKblrrnmmJPku47ooajnpLrkuK3or7vlh7rvvIzkuI3mtYvor5Xooqvpga7pg6jliIblg4/ntKDov5jljp/lvpflpJrlg4/jgILlr7nmr5TnoJTnqbbml7bpl67kuKTlj6XvvJrlm7rlrprlk6rnp43nvJbnoIHlmajjgIHmoIfnrb7mlbDlkozor7vlh7rlpLTorq3nu4PpooTnrpfvvJ/ooajph4znmoTkuKTkuKrmoLzlrZDmmK/lkKbov57orq3nu4Pova7mrKHpg73kuIDmoLfvvJ/oi6XmsqHmnInvvIzmlbDlrZfmlK/mjIHov5nkuKTkuKrphY3mlrnnmoTnu5PmnpzvvIzkuI3og73lrprph4/liIbop6Pmr4/kuIDliIbmmK/lk6rpobnlr7zoh7TnmoTjgII8L3A+PC9zZWN0aW9uPjxzZWN0aW9uIGlkPSJyZXByb2R1Y2UiPjxoMj7ku47nurjpnaLotbDliLDnqIvluo/vvZzlhYjmjpLpmaTpobrluo/lkoznm67moIfms4TmvI88L2gyPjxoMz7ni6znq4vov5DooYzvvZxQeXRob24gMyDmoIflh4blupM8L2gzPjxwcmU+PGNvZGU+cT1bLTEsMV07IHk9WzEsM107IGM9MgpkZWYgc3RlcCh3LHBvc2l0aW9ucyk6CiAgICBlPVtjK3cqdC1hIGZvciB0LGEgaW4gemlwKHBvc2l0aW9ucyx5KV0KICAgIHJldHVybiBzdW0odip2IGZvciB2IGluIGUpLzIsIHN1bSh2KnQgZm9yIHYsdCBpbiB6aXAoZSxwb3NpdGlvbnMpKQpsb3NzLGdyYWQ9c3RlcCgwLHEpCnc9LS4yNSpncmFkCnByaW50KCZxdW90O2xvc3MsIGdyYWQsIG5ld193LCBuZXh0X2xvc3MmcXVvdDssbG9zcyxncmFkLHcsc3RlcCh3LHEpWzBdKQpwcmludCgmcXVvdDtzd2FwcGVkX2dyYWQmcXVvdDssc3RlcCgwLHFbOjotMV0pWzFdLCZxdW90O3RlYWNoZXImcXVvdDssLjkqMisuMSozKQphc3NlcnQgKGxvc3MsZ3JhZCx3LHN0ZXAodyxxKVswXSk9PSgxLC0yLC41LC4yNSk8L2NvZGU+PC9wcmU+PGRldGFpbHM+PHN1bW1hcnk+5bGV5byA5bey6L+Q6KGM55qE6L6T5Ye65LiO5qC45a+5PC9zdW1tYXJ5PjxwcmU+bG9zcywgZ3JhZCwgbmV3X3csIG5leHRfbG9zcyAxLjAgLTIgMC41IDAuMjUKc3dhcHBlZF9ncmFkIDIgdGVhY2hlciAyLjE8L3ByZT48L2RldGFpbHM+PHA+5LuO6L+Z5q615Zue5b2S5pS+5aSn5Yiw5Zu+5YOP77yM5YWI5LulMsOXM+WbuuWumuagvOiusOW9leWtpueUn+WPr+ingee8luWPt+OAgeaVmeW4iOebruagh+e8luWPt+OAgemihOa1i+i+k+WHuueahOe8luWPt+W5tumAkOmhueaguOWvue+8m+aVheaEj+aKiuS4gOS4quebruagh+WdkOagh+mUmeS9je+8jOajgOafpeS4gOW8oOWbvueahOaJi+W3peivr+W3ruehruWunuaUueWPmOOAguWGjeWbuuWumuWbvueJhy/mqKHlnovorqHnrpfph4/vvIzorq3nu4PkuKTkuKrliIbmlK/vvJrkuIDmlK/pooTmtYvmlZnluIjnibnlvoHvvIzkuIDmlK/pooTmtYvljp/lg4/ntKDjgILlhrvnu5PlkI7liIbliKvmtYvniankvZPnsbvliKvkuI7nu4bnurnmlrnlkJHvvJvliqHlv4XmjInljp/lm77ogIzpnZ7oo4HniYfpmo/mnLrliIborq3nu4PlkozmtYvor5XjgILoi6Xnm67moIflhajnm7jlkIzvvIzmiqXlh7rmr4/nu7TmoIflh4blt67jgIHkuI3lkIznhafniYfkuYvpl7TlubPlnYfot53nprvlj4rmjqLpkojnu5PmnpzvvIzkuI3miorigJzorq3nu4PmjZ/lpLHkvY7igJ3lvZPov5vmraXjgII8L3A+PC9zZWN0aW9uPjxzZWN0aW9uIGlkPSJ0cmFuc2ZlciI+PGgyPui/geenu+WIsOaYvuW+rumVnOinhumHju+9nOWTquS4gOenjeiDveWKm+ayoeacieiiq+ivgeaYju+8nzwvaDI+PHA+55yf5a6e6ZyA5rGC5pyJ5Lik6aG577ya5Lyw6K6h57uG6IOe5pWw6YeP44CB6L6o5Yir57uG5b6u5p+T6Imy57q555CG44CC5YmN6ICF5Y+v5rWL6K+V57KX56m66Ze05YWz57O75piv5ZCm5L+d55WZ77yb5ZCO6ICF5Y+v6IO96KaB5rGC6KKr5b+955Wl55qE6auY6aKR44CC6K+35Li65ZCM5LiA5Liq5qih5Z6L6K6+6K6h5LiA5a+55YiG56a76K+B5o2u77yM6ICM5LiN5piv5Li+5LiA5Liq5aW955yL6KGl5YWo44CCPC9wPjxkZXRhaWxzPjxzdW1tYXJ5PuWQjOS4gOaJueacquingeagt+acrOS4iu+8jOexu+WIq+e6v+aAp+aOoumSiOaPkOWNh+OAgee7hue6ueinkuW6puWbnuW9kuWPmOW3ru+8jOWmguS9leino+mHiu+8nzwvc3VtbWFyeT48cD7kv53mjIHnm7jlkIzlhrvnu5PnibnlvoHlkozlpLTlrrnph4/vvIzliIbliKvmiqXlkYrkuKTku7vliqHor6/lt67kuI7ljp/lm77pmo/mnLrnp43lrZDvvIzkuI3lubPlnYfmnaXmjqnnm5blt67lvILjgILoi6XmlLnkuLrkvY3nva7mm7Tnu4bnmoTmjqnnoIHlkI7op5Lluqblm57ljYfvvIzkvYborqHmlbDpmY3kvY7vvIzov5nmmK/kv6Hmga/kv53nlZnmnYPooaHjgILpnZnmgIHlm77nmoTkuIrkuIvmlofooaXlhajmsqHmnInml7bpl7Tpobrluo/miJblj6/mjqfliqjkvZzvvIzmiYDku6XkuI3nlLHmraTmjqjmlq3og73op4TliJLjgII8L3A+PC9kZXRhaWxzPjwvc2VjdGlvbj48L21haW4+PGZvb3Rlcj48cD7orrrmlofniYjmnKzvvJo8YSBocmVmPSJodHRwczovL2FyeGl2Lm9yZy9wZGYvMjMwMS4wODI0M3YzIj5odHRwczovL2FyeGl2Lm9yZy9wZGYvMjMwMS4wODI0M3YzPC9hPuOAguacrOiusuWfuuS6juaXp+eJiOato+aWh+mYheivu+iusOW9leWSjOacrOi9rumAkOiKguWkjeaguOWOn+iusuOAgemHjeeul+ivvuWgguWunumqjO+8m+S4jeaKiuWug+WGmeaIkOWGjeasoemAmuivu+WFqOevh+WPiumZhOW9leOAgjwvcD48L2Zvb3Rlcj48L2JvZHk+PC9odG1sPg==">另存本讲完整互动版（无需网络）</a>。即使单独带走本文件，下文和可另存的互动版也都在这里。</p><div style="max-width:100%;overflow-x:auto;text-align:left"><div><h4>先画两张一样难看的补全｜为什么像素的最佳预测也可能很差</h4><p>假设一张工牌右半被遮住。左半有一段弧形笔画，基本能断定右半仍是这个字；但字纸上每粒噪点不可知。若右侧像素在两个可能世界分别为0与1，出现概率各半，报x的平均平方误差为[x²+(1−x)²]/2。配方为(x−1/2)²+1/4，所以最佳答案是灰色，错误不是因为模型小。一种替代是让预测目标只保留位置、同一对象、整体关系等可推知的东西。难处是没人事先告诉机器哪些量算“语义”。I-JEPA的目标是另一编码器产生的图块表示，而非人给的对象标签。</p><p>动机不是纹理一无是处。如果任务是辨认纸张纤维，压掉纹理可能正好丢了答案。训练成功必须同时说出：在哪种下游问题得到好表示，在哪种问题未必有好处。</p></div><div><h4>谁能看到什么｜画出两个方向相反的箭头</h4><p>将同一张图切成网格。教师吃整图，自注意力后每一位置的输出都可借邻居理解自己；取出目标块位置的向量，作为待预测标签。学生先从输入剔除目标，再编码剩余上下文。预测器拿学生的上下文表示和“请在这些坐标作答”的位置标记，为每个目标位置输出向量。特别注意：教师先编整图再取位置；不是先抠出目标孤立编码。学生先删再编；不是让学生偷看所有像素后遮输出。前者令标签有上下文，后者阻止简单抄答案。</p><p>可见块 C → fθ(x_C) → gφ(上下文,目标坐标) → ŷ_j；整图 → fξ(x) → 在j取 y_j → 停梯度。预测损失比较 ŷ_j 与 y_j。</p><p>损失的梯度只经过学生与预测器；教师权重按ξ←mξ+(1−m)θ缓慢更新。若m=.9、旧教师权重2、一步后的学生3，教师不是3也不是2，而是2.1。它稳定的是目标变化速度；所有位置恒为同一向量也能令匹配损失很小，不能从这条更新证明表示不坍塌。论文用成块、尺度不同的抽样让学生需要较广上下文；原方法不等于按格子独立扔硬币。</p></div><div><h4>一次训练的数字账｜为什么预测器需要知道目标的坐标</h4><p>假设2×3网格缺两格，相对横坐标q分别−1、+1；经教师的整图编码，它们一个包含边缘的进入、一个包含边缘的离开，简化目标y=[1,3]。学生从可见块总结出中心语义c=2。取极小预测器ŷ=c+wq，w初始0，两处都预测2；用两个位置的平均平方误差示范求导（不是复刻作者实现的损失缩放）。ŷ−y=[1,−1]，导数为2·mean((ŷ−y)q)=−2。学习率.25后w=.5，再预测[1.5,2.5]，损失1→.25。只有一个共享常数的预测器无论训多久最优都等于2，误差卡在1。这里预测器学的是同一上下文内的位置差异，不是输出整个照片。</p><details><summary>如果把两坐标换掉，但依旧拿同一教师目标配对，下一步梯度会怎样？</summary><p>q与目标的对应关系反向时，w=0的梯度从−2变+2；把错误目标喂给它，会非常认真地学出反方向的位置规律。训练程序不报错，所以应在上模型前用两格人工坐标测试索引。</p></details></div><div><h4>怎样读原论文结果｜信息目标与训练成本不能混成一项</h4><blockquote><p>证据与边界。图3/4和§3给出 M=4 个可重叠目标块与目标/上下文不重叠。表1 ViT-H/14 ImageNet 线性79.3（ViT-H/16 448为81.1），表7在低标签线性探针，同 ViT-L/16 目标特征66.9（500轮）、像素40.7（800轮）但不是同迭代点；表5更大并不保证 Clevr/count 与 depth 同时升。本文不提供动作因果，也不能把可视化解码器样图等同于训练目标。</p></blockquote><p>“线性探针”是冻结编码器、只让带标签训练集拟合一个线性分类头；它测试类别是否容易从表示中读出，不测试被遮部分像素还原得多像。对比研究时问两句：固定哪种编码器、标签数和读出头训练预算？表里的两个格子是否连训练轮次都一样？若没有，数字支持这两个配方的结果，不能定量分解每一分是哪项导致的。</p></div><div><h4>从纸面走到程序｜先排除顺序和目标泄漏</h4><h5>独立运行｜Python 3 标准库</h5><pre><code>q=[-1,1]; y=[1,3]; c=2
+def step(w,positions):
+    e=[c+w*t-a for t,a in zip(positions,y)]
+    return sum(v*v for v in e)/2, sum(v*t for v,t in zip(e,positions))
+loss,grad=step(0,q)
+w=-.25*grad
+print(&quot;loss, grad, new_w, next_loss&quot;,loss,grad,w,step(w,q)[0])
+print(&quot;swapped_grad&quot;,step(0,q[::-1])[1],&quot;teacher&quot;,.9*2+.1*3)
+assert (loss,grad,w,step(w,q)[0])==(1,-2,.5,.25)</code></pre><details><summary>展开已运行的输出与核对</summary><pre>loss, grad, new_w, next_loss 1.0 -2 0.5 0.25
+swapped_grad 2 teacher 2.1</pre></details><p>从这段回归放大到图像，先以2×3固定格记录学生可见编号、教师目标编号、预测输出的编号并逐项核对；故意把一个目标坐标错位，检查一张图的手工误差确实改变。再固定图片/模型计算量，训练两个分支：一支预测教师特征，一支预测原像素。冻结后分别测物体类别与细纹方向；务必按原图而非裁片随机分训练和测试。若目标全相同，报出每维标准差、不同照片之间平均距离及探针结果，不把“训练损失低”当进步。</p></div><div><h4>迁移到显微镜视野｜哪一种能力没有被证明？</h4><p>真实需求有两项：估计细胞数量、辨别细微染色纹理。前者可测试粗空间关系是否保留；后者可能要求被忽略的高频。请为同一个模型设计一对分离证据，而不是举一个好看补全。</p><details><summary>同一批未见样本上，类别线性探针提升、细纹角度回归变差，如何解释？</summary><p>保持相同冻结特征和头容量，分别报告两任务误差与原图随机种子，不平均来掩盖差异。若改为位置更细的掩码后角度回升，但计数降低，这是信息保留权衡。静态图的上下文补全没有时间顺序或可控动作，所以不由此推断能规划。</p></details></div></div><h4>回到这门课，怎样用？</h4><p>给四幅训练图，左边总是0、右边总是1：预测器只按位置输出同样的值，完全不看上下文。它和一个真用物体线索的预测器都能得零误差。怎样在不更换遮挡位置的条件下区分？</p><details><summary>看完整推理和不成立的条件</summary><p>构造配对：掩码、位置、大小和目标编码器冻结；交换两幅图中跨越遮挡边界的物体身份，同时让可见邻域提供线索，并确认目标表征确实随内容变化。原位置策略在两例给同一输出；若两目标为0和1，固定预测0或1的均方误差均为.5，最佳常数.5的均方误差仍.25，依靠可见线索预测两值才可能为0。若目标表征本身恒定，这个实验无法诊断；需先查目标方差与真实下游表现。</p></details></details><!--/qdepth-embed:10-vision-4--></section><section class="chapter" id="frontier" aria-label="前沿 · 表征能做决策吗"><div class="kicker">前沿观察　/　从预测到行动</div><h2>状态预测完全正确，规划仍然可能走错</h2>
+<p>你要去墙后的目标。向前一步距离从 3 米变成 2 米，却进了死胡同；绕路第一步距离从 3 米变成 4 米，最后能绕到门口。假设模拟器精确到厘米，如果只看一步、按终点直线距离打分，它依然选死胡同。错误发生在<strong>比较标准和观察范围</strong>，不在预测器。</p>
+<h3 id="compare">把两篇新工作叠在一张问题表上</h3>
+<p><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2506.09985">V-JEPA 2（2025）</a>先用视频做自监督表示学习，再用机器人交互轨迹对动作条件模型 V-JEPA 2-AC 做后训练。论文报告在两处实验环境部署机械臂，按目标图像做取放等任务。这里“零样本”不能读成“从没见过动作信息”，表示学习、动作对齐、部署到新场景是三道不同的关。这比 I-JEPA 多了时间和行动两个条件。</p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2609.39235#page=2">The Planning Limits of Latent World Models（2026，预印本，图 1 与引言）</a>追问：给定一段历史和一张目标图，隐空间里的距离能否把专家动作排在随机动作前面？作者在特定的冻结视觉骨干与动作预测器设置中报告，想象 5 步时，这种排序在约 5–10 个控制步以内更有用，而所考察任务的目标可远达 16–53 步。还把学到的预测器替换为模拟器，检验短视野失败是否全能归咎于预测偏差。</p>
+<p>这两篇不是在做同一场比赛。前者说明在给定设定下可以工作；后者考察<strong>目标离你多远</strong>时，选择依据会失效。后者的冻结骨干和操作任务不能直接代表前者所有部署，更不是“世界模型最多预测十步”的定律。排序对不等于任务挑对，挑对一次也不等于走到终点。</p>
+<div class="tablebox"><table><thead><tr><th>先固定什么</th><th>只替换什么</th><th>要区分的原因</th></tr></thead><tbody>
+<tr><td>初态、候选动作、目标与打分</td><td>学得的动力学 → 真实模拟器</td><td>若仍失败，别只扩大预测器</td></tr>
+<tr><td>相同动作前缀、计算预算单独列出</td><td>远目标 → 近子目标</td><td>是否只是短时的排序信号太弱</td></tr>
+<tr><td>同一个场景，保持外观不动</td><td>手柄开/关、物品有/无</td><td>特征原本有没有留下决策线索</td></tr>
+<tr><td>相同初态和总时长</td><td>一次执行全部 → 每步重观测</td><td>收益来自更准的预测，还是更勤快的纠偏</td></tr>
+</tbody></table></div>
+<h3 id="rank">示范：一个便宜的排序检查</h3>
+<p>三组相同起点的动作对，按“越小越好”的目标距离记录（专家，随机）为 (0.2,0.8)、(0.5,0.4)、(0.1,0.1)。一次胜、一次败、一次平手。约定平手记半分，则 (1+0.5)/3=0.5。换一个近目标后若变成两胜一平，指标是 0.833。先别急着下结论：这里只有三组；如果来自同一条轨迹，相邻时刻也不独立。应按完整场景切分，报告每种距离分组的样本量，最后单独测闭环回报。这是教学构造，不是论文实测数据。</p>
+ <details class="notes screenonly"><summary>留一条笔记 · 标记回看</summary><label>记录我想再看的论证、改过的参数或自己的反例<textarea data-note="frontier" maxlength="12000" rows="4"></textarea></label><label><input type="checkbox" data-review="frontier"> 加入回看</label></details>
+ <div class="forward"><a href="#top">回到目录</a><a data-next="frontier" href="#project">接着读 · 实作 · 两种误差追踪 →</a></div></section><section class="chapter" id="project" aria-label="实作 · 两种误差追踪"><h2 id="unit-2-通关实验用同一段轨迹接通后验预测和规划">选做项目｜把观测、预测和规划分开验</h2>
+<p>给定一个无外部依赖的玩具环境：小球位置是隐藏的真实状态，速度指令 a∈{−1,0,+1}，转移是 x′=x+a+w，观测 y=x+v。w 和 v 是独立零均值噪声。先把过程方差固定为 0.25，观测方差从 0.5、2、8 里选。另设一个完全可观测、离散且无噪声的版本，把 x 看成格子，用来跑 Dyna 或 UCT。两个版本不要混着比较指标。</p>
+<h3 id="unit-2-action-1做滤波版一次只用该看到的观测">做滤波版，一次只用该看到的观测</h3>
+<ul>
+<li>初始化估计均值和方差；按动作预测新的均值，加上过程方差。</li>
+<li>收到当前观测后用 Kalman 增益更新。把预测值、观测、更新后估计各画一条线。</li>
+<li>想象未来 5 步时只做预测，不使用尚不存在的观测。若在滚动模拟里插入真实未来帧，你测的是有答案提示的跟踪，而非世界模型开环预测。</li>
+</ul>
+<h3 id="unit-2-action-2做决策版区分真经验与想象经验">做决策版，区分真经验与想象经验</h3>
+<p>比较左右动作是否能走向目标。写一张固定奖励表，对比只从真实转移做 Q 更新、每步追加 k 次模型备份的 Dyna。用相同真实交互步数画两条曲线，另记模型更新次数或墙钟。做一次故意设错的模型：一个格子的动作回报记错。看 k 增大时，错误是被修正还是被学得更牢。UCT 另做可选版本：固定模拟预算，记录根节点访问次数和平均回报。</p>
+<h3 id="unit-2-action-3把指标和可能的失效写清楚">把指标和可能的失效写清楚</h3>
+<div class="tablebox"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>待验收</th>
+<th>要记录的证据</th>
+<th>常见误判</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>观测更嘈杂时是否更信先验</td>
+<td>增益 K 和三条状态轨迹</td>
+<td>把噪声方差当标准差代入</td>
+</tr>
+<tr class="even">
+<td>想象有没有节省真实交互</td>
+<td>相同真实步数下的回报、额外模拟成本</td>
+<td>只比更新次数却不报真实步数</td>
+</tr>
+<tr class="odd">
+<td>表示是不是为下游保留了信息</td>
+<td>被遮挡时能否恢复状态；可用相同小探针比</td>
+<td>仅用重建误差判断控制表现</td>
+</tr>
+<tr class="even">
+<td>离线误差是不是泄漏</td>
+<td>按完整轨迹切分；禁止未来 token 的错误捷径</td>
+<td>邻接帧进了训练和测试两边</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>交付</strong>：两张图（状态轨迹、真实交互曲线）、一份随机种子/数据切分、一段失败分析。能解释「为什么同一时刻有两份 z」和「为什么在模型里变好不等于在真实环境变好」，就可以返回 PlaNet、Dreamer 与 MuZero。原图像/视频替换属于后续扩展，不需要先训大模型。</p>
+<h3 id="project-a">A　·　同一台相机，关掉最后五次读数</h3>
+<p>起点 x₀=0 已知，估计方差从 0 开始。前七步一直观测，再让一条轨迹断线、一条继续跟踪，后五步两者执行相同的指令。过程与观测噪声来自相互独立假设下的伪随机标准正态样本，分别乘 0.5 与 √R。切换 R 时保留同一组标准化噪声，方便对照。真实位置只用于画图评分。</p>
+<div class="lab screenonly" id="track"><div class="controls"><label>读数方差 R<select id="variance"><option>0.5</option><option selected>2</option><option>8</option></select></label><label>轨迹种子 <b id="seed-l"></b><input id="seed" type="range" min="1" max="99" value="7"></label></div><div id="track-viz"></div><p class="read" aria-live="polite" id="track-result"></p><details><summary>逐步核账：输入、增益、状态和方差</summary><div id="ledger" class="tablebox"></div></details><button data-reset="track">回到种子 7</button> <button data-csv="track">导出轨迹 CSV</button></div>
+<p><strong>先不看图也能推出来。</strong>第一步动作 +1，先验均值 1，方差 0.25。R=2 时增益是 0.25/2.25=1/9，第一条观测只修正偏差的九分之一。最后五步断线后，均值只按动作移动，每一步方差加 0.25，所以末端方差比第七步多 1.25。持续观察那条线使用更多信息，不能与开环数字放在同一张“预测能力”排行榜上。一条轨迹的误差偶尔更小也不足以推翻这个区分。</p>
+<h3 id="project-b">B　·　改错一格奖励，看规划还能不能帮忙</h3>
+<p>换成完全可见的离散世界。起点 A 左走立刻拿 0.4 结束；右走到 B 得 0，B 只有右走到终点、拿 1 的动作。折扣 0.9。左侧价值作为已知基准固定在 0.4，右侧两个 Q 初值均为 0。为隔离更新机制，按固定行为每回合实际走 A→B→终点；并不假装是自由探索。真实更新学习率 0.5。每走一步，规划组再做 k 次模拟更新，按 B、A 循环，只回放见过的转移。把模型奖励刻意设错时，错误固定存在，真实更新依然读 1。</p>
+<div class="lab screenonly" id="policy"><div class="controls"><label>每次真实更新追加 k 次 <b id="k-l"></b><input id="k" type="range" min="0" max="8" step="1" value="2"></label><label>模型中的终点奖励<select id="reward"><option value="1">1 · 正确</option><option value="-1">−1 · 记反了</option><option value="0.4">0.4 · 低估</option></select></label></div><div id="policy-viz"></div><p id="policy-result" class="read" aria-live="polite"></p><details><summary>每步 Q 和贪心策略回报</summary><div id="policy-table" class="tablebox"></div></details><button data-reset="policy">还原正确模型</button> <button data-csv="policy">导出策略 CSV</button></div>
+<p>纵轴是当前贪心策略从 A 出发在真实规则下的<strong>折扣回报</strong>，不是训练时走出来的累计得分。每一个实际步及随后 k 次回放之后，用 Q(A,右) 与 0.4 比较，平手选左。Q 可以渐渐变化，而策略暂时纹丝不动。k=0 时，四回合后的起点价值依次为 0、0.225、0.45、0.61875，因此第 3 回合才选择右走。k=2 且模型正确时，第 1 回合最后一次模拟后起点是 0.3375，第 2 回合就转向右。模型奖励反号时，增加模拟预算会加固错觉。</p><p><strong>把算力收益和模型收益拆开。</strong>三组沿用同一条真实行为轨迹。第三组与模型组在相同次序、相同状态上多更新相同次数，却只重复已经收到的真实转移：B 的目标始终为 1。故模型正确时两者逐格相等；奖励记反时它们分开，就不能把差异归因于更多更新。这个世界转移无随机性，回放一条记录没有引入新证据；换成随机奖励会重复利用某次观测，其均值不必等于真实期望。图上回报重叠只说明所选动作相同，展开逐步账本比较两组的 Q 才能看见门槛下的差异。</p>
+<details><summary>带走一个能交给同学重做的实验设计</summary><ol><li>先写预期：同一个观测时刻增大 R 会降低 K；相同真实步数下，多回放只在模型可信时可能更早换边。</li><li>导出两组轨迹。先用种子 1–10 查程序，锁定参数，再用 11–30 的完整轨迹评估。对每条轨迹分别汇总第 8–12 步的平均绝对误差，保留配对差和异常样本；不得根据测试结果反复挑种子。</li><li>用 k=0、2、8 和两种终点奖励，比较首次稳定右移所需真实步数、末端策略回报、额外模拟次数。若预算内从未稳定，记作未达成。墙钟耗时需另测。</li><li>写一段失败分析：物理转移有没有错？目标表示是否丢信息？规划的距离够不够？分别给一个只改一处的对照。把“模型偏差”和“随机样本的偶然误差”分开。</li></ol><p>选作延伸：把固定行为改成 ε 贪心，比较真实访问覆盖改变后的曲线。再把遮挡加入状态，问一张画面是否仍满足马尔可夫条件。此时不要原封不动地拿完全观测基线来比较。</p></details>
+ <details class="notes screenonly"><summary>留一条笔记 · 标记回看</summary><label>记录我想再看的论证、改过的参数或自己的反例<textarea data-note="project" maxlength="12000" rows="4"></textarea></label><label><input type="checkbox" data-review="project"> 加入回看</label></details>
+ <div class="forward"><a href="#top">回到目录</a><a data-next="project" href="#sources">接着读 · 原文与讲义对照 →</a></div></section><section class="chapter" id="sources" aria-label="原文与讲义对照"><div class="kicker">阅读台　/　交叉参照</div><h2>查原文时，先确定你要核对哪件事</h2>
+<p>正文保留十篇先修论文的题名中译、导读、推导、示例与原文入口。中文为讲解与摘要意译，不是全文翻译。下列讲义只取与本课对应的段落；并未把整门大学课程当成十篇论文的背书。所有推导、实验和答案留在本机，点外链才需要联网。</p>
+<div class="tablebox"><table><thead><tr><th>材料 · 点开查原文</th><th>读哪一处</th><th>拿它跟哪一步对照</th></tr></thead><tbody>
+<tr><td><a target="_blank" rel="noopener noreferrer" href="https://stanford.edu/class/ee363/lectures/allslides#page=194">Stanford EE363<br>2008–09 冬</a></td><td>The Kalman filter：测量更新与时间更新</td><td>先读条件均值的创新项，再令观察矩阵 C=1、测量噪声协方差 V=R。矩阵更新化成第一篇的 K，前提不是所有场景都线性。</td></tr>
+<tr><td><a target="_blank" rel="noopener noreferrer" href="https://inst.eecs.berkeley.edu/~cs188/sp26/assets/discussions/cs188-sp26-disc05-sols.pdf#page=2">UC Berkeley CS188<br>2026 春讨论 5</a></td><td>Q-learning 中 sample 与加权平均</td><td>把 sample 写成 r+γ max Q；旧 Q 权重 1−α，样本权重 α。Dyna 的不同之处在于另有模型提供样本，并非换掉 Bellman 目标。</td></tr>
+<tr><td><a target="_blank" rel="noopener noreferrer" href="https://d2l.ai/chapter_recurrent-modern/lstm.html">《动手学深度学习》英文在线版</a></td><td>Gated Recurrent Networks，LSTM memory cell 图及公式</td><td>对照早期 LSTM 和后来的遗忘门。现代门控式适合手算，别倒推原论文就有今天的完整接口。</td></tr>
+<tr><td><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/1811.04551#page=3">PlaNet</a></td><td>§3、算法 1 与循环状态图</td><td>从真实图像更新当前状态，向未来只给候选动作。规划器在模型中求解，实际只迈第一步。</td></tr>
+<tr><td><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2301.08243#page=4">I-JEPA §3</a></td><td>Loss 的求和下标</td><td>按目标块数取平均，块内对位置求和。正文只演示一个位置的平方范数；其他实现的归一化和损失需看对应版本。</td></tr>
+</tbody></table></div>
+<h3 id="lookup">原论文速查卡</h3><p>每一行最后一列是重新阅读时要质疑的判断。年份以所列版本为准。原始实验的任务、指标和教学例题分开看。</p><div class="tablebox"><table><thead><tr><th>详读与定位</th><th>常见疑问</th><th>纠偏</th></tr></thead><tbody><tr><td><a href="#latent-1">Kalman</a><br><a target="_blank" rel="noopener noreferrer" href="https://cs-www.cs.yale.edu/homes/yry/readings/general/Kalman1960.pdf#page=1">Theorem 3 · (21), (26)–(30)</a></td><td>最优线性估计是否必然给出完整后验？</td><td>误差二阶矩可以支持线性最优；把后验分布完整地写成高斯还要额外假设。</td></tr><tr><td><a href="#latent-2">LSTM</a><br><a target="_blank" rel="noopener noreferrer" href="https://sferics.idsia.ch/pub/juergen/lstm.pdf#page=8">LSTM · constant error carousel</a></td><td>原始结构已经有现代三门吗？</td><td>不是。读 1997 年的恒定误差通路，再对照 2000 年遗忘门。</td></tr><tr><td><a href="#latent-3">VAE</a><br><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/1312.6114">AEVB · §2.2–2.4</a></td><td>KL=0 就一定重建准确吗？</td><td>正则项为零只说明两个分布相同；还要看重建及潜变量是否被使用。</td></tr><tr><td><a href="#decision-1">Dyna</a><br><a target="_blank" rel="noopener noreferrer" href="https://www.derongliu.org/adp/adp-cdrom/refs/sutton19900216.pdf">Dyna · 图 1、3、4</a></td><td>更少真实交互是否等于更少计算？</td><td>不等价。模拟回放也有开销，应分别报真实步数与计算成本。</td></tr><tr><td><a href="#decision-2">PPO</a><br><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/1707.06347#page=3">PPO · §3 式 7</a></td><td>高概率坏动作会被截掉惩罚吗？</td><td>A<0 且 r>1.2 时保留较小的 rA，不会用 1.2A 替它开脱。</td></tr><tr><td><a href="#decision-3">UCT</a><br><a target="_blank" rel="noopener noreferrer" href="https://aima.cs.berkeley.edu/~russell/classes/cs294/s11/readings/Kocsis%2BSzepesvari%3A2006.pdf">UCT · §2、图 1</a></td><td>树内模拟时的探索分等于行动价值吗？</td><td>探索奖励帮助分配模拟预算，不能当作真实回报。</td></tr><tr><td><a href="#vision-1">Transformer</a><br><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/1706.03762#page=3">Attention · §3.1–3.2</a></td><td>只遮对角线上方就绝对不会泄漏吗？</td><td>若输入与目标没有正确错位，该行仍可读到自己要抄的答案。</td></tr><tr><td><a href="#vision-2">VQ-VAE</a><br><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/1711.00937#page=3">VQ-VAE · §3.1–3.3</a></td><td>编号越近就一定长得越像吗？</td><td>编号可随码本一起置换，真实几何距离需要查向量。</td></tr><tr><td><a href="#vision-3">DDPM</a><br><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2006.11239#page=2">DDPM · 算法 1–2</a></td><td>去噪步和视频时间是一回事吗？</td><td>前者是噪声调度，后者是环境演化。一个视频帧也能经历许多去噪步。</td></tr><tr><td><a href="#vision-4">I-JEPA</a><br><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2301.08243#page=3">I-JEPA · 图 3–4、§3</a></td><td>目标编码器输入完整图像就是作弊吗？</td><td>它在监督一侧。需要限制的是学生可用的输入，尤其要去掉重叠区域。</td></tr></tbody></table></div>
+ <details class="notes screenonly"><summary>留一条笔记 · 标记回看</summary><label>记录我想再看的论证、改过的参数或自己的反例<textarea data-note="sources" maxlength="12000" rows="4"></textarea></label><label><input type="checkbox" data-review="sources"> 加入回看</label></details>
+ <div class="forward"><a href="#top">回到目录</a><a data-next="sources" href="#intro">接着读 · 从一台断线的相机开始 →</a></div></section>
+</main></div>
+<footer>世界模型先修论文导读　/　离线阅读本　·　外部文献按需打开</footer>
+<div class="screenonly" id="snip" hidden><span id="picked"></span><div><button id="noteit">存入笔记</button> <button id="askit">整理成问题</button> <button id="forgetit">关闭</button></div>
+<div id="draft" hidden><label>可编辑后复制到任意对话。本页不会替你发送。<textarea id="prompt" rows="5"></textarea></label><button id="copyit">复制文字</button> <span id="copy-status" role="status"></span></div></div>
+<script>
+const M={"route": ["intro", "latent-1", "latent-2", "latent-3", "bridge", "decision-1", "decision-2", "decision-3", "vision-1", "vision-2", "vision-3", "vision-4", "frontier", "project", "sources"], "paths": {"filter": ["估计一条看不见的轨迹", "latent-1", "latent-2", "latent-3", "bridge", "project"], "plan": ["为什么想象也会学错", "decision-1", "decision-3", "decision-2", "project"], "video": ["看懂视频模型的接口", "vision-2", "vision-1", "vision-3", "vision-4", "frontier"], "short": ["短线 · 看懂 PlaNet", "latent-1", "latent-3", "bridge"]}, "extra": {"intro": "从一台断线的相机开始", "bridge": "合流 · 把两条箭头画对", "frontier": "前沿 · 表征能做决策吗", "project": "实作 · 两种误差追踪", "sources": "原文与讲义对照", "latent-1": "Kalman · 先猜，再看", "latent-2": "LSTM · 记住，不一定说出", "latent-3": "VAE · 学一个看得见的后验", "decision-1": "Dyna · 把奖励往回传", "decision-2": "PPO · 策略该往哪边动", "decision-3": "UCT · 给稀有分支一次机会", "vision-1": "Transformer · 封住未来的入口", "vision-2": "VQ-VAE · 把一帧变成编号", "vision-3": "DDPM · 分清两种时间", "vision-4": "I-JEPA · 猜特征，不画图"}};
+'use strict';
+const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s)), f=(x,n=2)=>x.toFixed(n);
+function kalman(){const r=+$('#noise').value,k=4/(4+r),m=3+2*k,p=(1-k)*4;$('#rlabel').textContent=r;$('#postDot').style.left=(15+70*k)+'%';$('#kResult').textContent='K='+f(k)+'；后验均值 '+f(m)+'，后验方差 '+f(p)+'。';}
+function vae(){const m=+$('#mu').value,s=+$('#sigma').value,e=+$('#eps').value,z=m+s*e,kl=.5*(m*m+s*s-1-Math.log(s*s));$('#mul').textContent=f(m);$('#sigl').textContent=f(s);$('#epsl').textContent=f(e);$('#vResult').textContent='样本 z='+f(z,3)+'；KL(q∥p)='+f(kl,4)+' nat。';}
+function ppo(){const prob=+$('#prob').value,r=prob/.4,a=+$('#adv').value,x=r*a,y=Math.min(1.2,Math.max(.8,r))*a;$('#pl').textContent=f(prob);$('#pResult').textContent='r='+f(r)+'；未截断项 '+f(x)+'；截断项 '+f(y)+'；目标 '+f(Math.min(x,y))+'。';}
+function ddpm(){const a=+$('#alpha').value,e=+$('#epred').value,s=Math.sqrt(a),n=Math.sqrt(1-a),x=.5*s-n,z=(x-n*e)/s;$('#al').textContent=f(a);$('#el').textContent=f(e);$('#dResult').textContent='xₜ='+f(x,3)+'；x̂₀='+f(z,3)+'；绝对误差 '+f(Math.abs(z-.5),3)+'；噪声误差放大系数 '+f(n/s,3)+'。';}
+for(const [ids,fn] of [[['noise'],kalman],[['mu','sigma','eps'],vae],[['prob','adv'],ppo],[['alpha','epred'],ddpm]]){for(const d of ids){$('#'+d).addEventListener('input',fn);$('#'+d).addEventListener('change',fn)}fn();}
+
+const val=id=>Number(document.getElementById(id).value),el=id=>document.getElementById(id), put=(id,t)=>el(id).textContent=t;
+const colors=['#00695b','#b0461b','#395b9d','#785581','#695304'], span=(len,fn)=>Array.from({length:len},(_,i)=>fn(i));
+function svg(id,content,description,h=196,leg=[]){
+ el(id+'-viz').innerHTML='<svg viewBox="0 0 440 '+h+'" aria-label="'+description+'" role="img">'+content+'</svg><div class="legend">'+leg.map((v,i)=>'<span><i style="background:'+colors[i]+'"></i>'+v+'</span>').join('')+description+'</div>';
+}
+const txt=(x,y,t,c='#234442',a='middle')=>'<text x="'+x+'" y="'+y+'" font-size="14" fill="'+c+'" text-anchor="'+a+'">'+t+'</text>';
+const rect=(x,y,w,h,c)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="4" fill="'+c+'"/>';
+const dot=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
+const line=(x,y,X,Y,c,dash='')=>'<line stroke="'+c+'" stroke-width="1.3" stroke-dasharray="'+dash+'" x1="'+x+'" x2="'+X+'" y1="'+y+'" y2="'+Y+'"/>';
+function chart(id,data,leg,desc,opts={}){
+ const len=data[0].length,arr=data.flat().filter(Number.isFinite),lo=opts.low??Math.min(0,...arr),hi=opts.high??Math.max(0.001,...arr);
+ const X=i=>53+368*i/(len-1),Y=y=>168-142*(y-lo)/(hi-lo);
+ let g='',xstart=opts.start||0,xend=opts.end??(len-1);
+ for(let a of [lo,(lo+hi)/2,hi]) g+=line(53,Y(a),421,Y(a),'#cddbcf')+txt(46,Y(a)+5,f(a,2),'#45615b','end');
+ for(let i of [0,(len-1)/2,len-1])g+=txt(X(i),188,f(xstart+(xend-xstart)*i/(len-1),opts.prec||0));
+ if(opts.split!=null)g+=line(X(opts.split),12,X(opts.split),171,'#64705b','4 4')+txt(X(opts.split),18,opts.flag||'');
+ data.forEach((v,j)=>{
+ const p=v.map((y,i)=>Number.isFinite(y)?[X(i),Y(y)].join(','):'').filter(Boolean).join(' ');
+ g+='<polyline points="'+p+'" fill="none" stroke="'+colors[j]+'" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="'+(['','6 4','10 3 2 3','3 3','12 4'][j])+'"/>';
+ if(len<30)v.forEach((y,i)=>{if(Number.isFinite(y))g+=dot(X(i),Y(y),3,colors[j])});
+ if(opts.focus!=null && opts.focus>=0 && opts.focus<len)g+=dot(X(opts.focus),Y(v[opts.focus]),4,colors[j]);
+ });
+ svg(id,g,desc,198,leg);
+}
+function showPlots(){
+ let r=val('noise'),gain=4/(4+r);
+ chart('kalman',[span(101,i=>(1-i/100)**2*4+(i/100)**2*r)],['后验误差方差'],'横轴是假设给观测的权重 K，纵轴是误差方差；圆点标出最小值附近。',{focus:Math.round(100*gain),end:1,prec:1});
+ let m=val('mu'),s=val('sigma'),z=m+s*val('eps');
+ const pdf=(a,b)=>span(241,i=>Math.exp(-.5*((i/20-6-a)/b)**2)/(b*Math.sqrt(2*Math.PI)));
+ chart('vae',[pdf(0,1),pdf(m,s)],['先验 p','后验近似 q'],'横轴是 z，纵轴是概率密度；竖线是本次采样位置，不代表 KL。',{start:-6,end:6,split:Math.round((z+6)*20)});
+ let a=val('adv');
+ chart('ppo',[span(101,i=>a*i/40),span(101,i=>Math.min(a*i/40,a*Math.min(1.2,Math.max(.8,i/40))))],['rA','实际目标'],'横轴为新动作概率，纵轴为单样本目标。重叠处表示没削减收益，圆点是当前值。',{focus:Math.round(val('prob')*100),end:1,prec:1});
+ chart('ddpm',[span(93,i=>Math.sqrt((96-i)/(i+4)))],['误差放大倍数'],'横轴 ᾱ 从 0.04 到 0.96；纵轴只由噪声调度决定。改变 ε̂ 会改反算结果，不会改变曲线。',{focus:Math.round(val('alpha')*100)-4,start:.04,end:.96,prec:2});
+}
+function other(){
+ for(let q of all('.lab input[type=range]'))if(el(q.id+'-l'))put(q.id+'-l',q.value);
+ const F=val('forget'),o=val('outgate'),T=val('steps'),c=F**T,h=o*Math.tanh(c);
+ chart('gates',[span(51,i=>F**i),span(51,i=>o*Math.tanh(F**i))],['内部 c','可见 h'],'横轴是连续无写入的步数，纵轴是标量值；圆点标示当前步数。',{focus:T,high:1});
+ put('gates-result','c = '+F+'^'+T+' = '+f(c,4)+'；h = '+o+' × tanh(c) = '+f(h,4)+'。');
+ const n=val('rounds'),R=val('wrong'),q=n?.9*R:0;
+ chart('replay',[span(7,i=>i?.9*R:0),span(7,()=>.4)],['右移价值','立即奖励'],'横轴为完整回放轮数，纵轴为 A 的价值。学习率是 1，第一轮后不再改变。',{focus:n,low:-1,high:2});
+ put('replay-result','两次真实更新，另外 '+n*2+' 次模型更新。Q(B,右) = '+f(n?R:1)+'；Q(A,右) = '+f(q)+'，'+(q>.4?'选择右移':'选择立即拿 0.4')+'。');
+ const u=val('explore'),v=val('visits'),scores=[.7,.4].map((b,i)=>b+u*Math.sqrt(Math.log(9+v)/(i?v:9)));
+ let G='';
+ scores.forEach((x,i)=>{let y=18+49*i,b=i?.4:.7;G+=txt(50,y+20,i?'等待':'向右')+rect(81,y,120*b,29,colors[0])+rect(81+120*b,y,120*(x-b),29,colors[1])+txt(93+120*x,y+20,f(x,3),'#1d4640','start')});
+ svg('uct',G,'两段相加得到模拟选择分。条越长，越值得多试一次。',117,['历史均值','探索项']);
+ put('uct-result','N='+ (9+v)+'；向右 '+f(scores[0],4)+'，等待 '+f(scores[1],4)+'。下一次模拟：'+(scores[1]>scores[0]?'等待':'向右')+'。');
+ const allow=val('leak'),b=val('logit'),tokens=['F₀','a₀','F₁','a₁'];G='';
+ tokens.forEach((t,i)=>{G+=txt(121+i*81,20,t)+txt(42,57+39*i,t);const e=tokens.map((_,j)=>j<=i?1:i===1&&j===2&&allow?Math.exp(b):0),sum=e.reduce((a,b)=>a+b);
+ e.forEach((w,j)=>{let p=w/sum;G+=rect(83+81*j,32+i*39,76,34,p===0?'#ebefeb':i===1&&j===2?'#f4bb9e':'hsl(160, 38%, '+(94-36*p)+'%)')+txt(121+81*j,55+i*39,p?f(100*p,1)+'%':'×')})});
+ svg('mask',G,'纵轴为查询，横轴为可读来源。× 表示在归一化之前屏蔽。浅色小权重不等于严格屏蔽。',200);
+ put('mask-result','第 2 行读 F₁ 的权重：'+f(100*allow*Math.exp(b)/(2+allow*Math.exp(b)),2)+'%。'+(allow?'泄漏：训练时能读到目标。':'合法：只读当前及过去。'));
+ const x=val('zx'),y=val('zy'),px=t=>123+92*t,py=t=>218-92*t,points=[[0,0],[2,0],[0,2]],dist=points.map(([a,b])=>(x-a)**2+(y-b)**2),mind=Math.min(...dist),best=dist.findIndex(d=>Math.abs(d-mind)<1e-10);
+ G=rect(123,34,184,184,'#e0efdf')+rect(123,126,92,92,'#f9e3d1')+'<path d="M123 34H307L215 126H123Z" fill="#dce7f2"/>'+line(px(x),py(y),px(points[best][0]),py(points[best][1]),colors[0],'5 3');
+ points.forEach(([a,b],i)=>{G+=dot(px(a),py(b),6,'#163c36')+txt(px(a)+(a?39:-39),py(b), '码 '+i)});
+ G+=dot(px(x),py(y),5,'#b74317')+txt(220,14,'y ↑')+txt(347,150,'x →');
+ svg('vq',G,'色块是最近邻区域。橙点为待编码向量，黑点为码本；虚线指向选中项。',239);
+ put('vq-result','平方距离依次为 '+dist.map(d=>f(d,4)).join('、')+'。选编号 '+best+' → ('+points[best].join(', ')+')。');
+ const sh=val('shift'),w=val('ema');G=txt(108,21,'学生 · 可见输入')+txt(333,21,'老师 · 全图编码');
+ for(let i=0;i<16;i++){let u=i%4,v=Math.floor(i/4),tag=v<2?((u<2?'A':'')+(u>=sh&&u<sh+2?'B':'')):'';
+ for(let j=0;j<2;j++){let X=30+225*j+40*u,Y=32+39*v;G+=rect(X,Y,37,36,tag?(j?'#f1c6a2':'#d8dedb'):'#c3e5ce')+txt(X+18,Y+23,tag?(j?tag:'×'):'✓')}}
+ svg('jepa',G,'学生侧 × 不输入。老师侧 A、B 为取出特征的位置，AB 是两块的交集。',199);
+ put('jepa-result','交集 '+(4-2*sh)+' 格，遮挡 '+(4+2*sh)+' 格，学生可见 '+(12-2*sh)+' 格。老师新参数 = '+w+'×2 + '+f(1-w)+'×3 = '+f(3-w)+'。');
+}
+const dumps={};
+function dataTable(id,headers,rows){
+ const arr=rows.map(row=>row.map(x=>x===null?'':Number.isInteger(x)?String(x):f(x,4)));
+ dumps[id]=[headers,...rows.map(row=>row.map(x=>x===null?'':String(x)))].map(v=>v.join(',')).join('\r\n');
+ el(id==='track'?'ledger':'policy-table').innerHTML='<table><thead><tr>'+headers.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+arr.map(row=>'<tr>'+row.map(t=>'<td>'+t+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+}
+function runTrack(seed,R){
+ let state=seed>>>0;const rand=()=>((state=(Math.imul(1664525,state)+1013904223)>>>0)+.5)/4294967296;
+ const gauss=()=>Math.sqrt(-2*Math.log(rand()))*Math.cos(2*Math.PI*rand());
+ let x=0,m=0,P=0,op=0,V=0;
+ const rows=[[0,0,0,null,0,null,0,0,0,0]];
+ [1,1,0,-1,0,1,1,0,-1,-1,1,1].forEach((a,i)=>{
+  x+=a+.5*gauss();const y=x+Math.sqrt(R)*gauss(),pred=m+a,g=(P+.25)/(P+.25+R);
+  P=(1-g)*(P+.25);m=pred+g*(y-pred);
+  op=i<7?m:op+a;V=i<7?P:V+.25;
+  rows.push([i+1,a,x,y,pred,g,m,P,op,V]);
+ });return rows;
+}
+function runPolicy(k,R){
+ let pure=[0,0],dyn=[0,0],replay=[0,0],iterations=0,cursor=1,rows=[];
+ const reward=q=>q[0]>.4?.9:.4;
+ const step=(q,i,r)=>q[i]=.5*q[i]+.5*(i?r:.9*q[1]);
+ for(let t=1;t<=20;t++){
+   const i=(t-1)%2;step(pure,i,1);step(dyn,i,1);step(replay,i,1);
+   for(let j=0;j<k;j++){const z=t===1?0:cursor;step(dyn,z,R);step(replay,z,1);if(t>1)cursor=1-cursor;iterations++}
+   rows.push([t,pure[0],dyn[0],pure[1],dyn[1],reward(pure),reward(dyn),iterations,replay[0],replay[1],reward(replay)]);
+ }return rows;
+}
+function project(){
+ const seed=val('seed'),R=val('variance'),rows=runTrack(seed,R);
+ chart('track',[2,3,4,6,8].map(j=>rows.map(row=>row[j])),['真实','观测','一步先验','跟踪后验','开环分支'],'横轴是动作步数，纵轴是位置。虚线在第 7 步，两条估计线此前重合。一步先验仍接收此前真实观测。',{split:7,flag:'断线'});
+ const mae=j=>rows.slice(8).reduce((a,row)=>a+Math.abs(row[j]-row[2]),0)/5;
+ put('track-result','后五步平均绝对误差：跟踪 '+f(mae(6),3)+'；开环 '+f(mae(8),3)+'。开环末端方差 '+f(rows[12][9],3)+'，比断线时多 '+f(rows[12][9]-rows[7][9],2)+'。');
+ dataTable('track',['步','动作','真实','观测','先验','K','后验','方差','开环','开环方差'],rows);
+ const k=val('k'),r=val('reward'),p=runPolicy(k,r);
+ chart('policy',[[.4,...p.map(t=>t[5])],[.4,...p.map(t=>t[6])],[.4,...p.map(t=>t[10])]],['仅真实更新','加模型回放','等预算·回放真实样本'],'横轴是真实动作数，纵轴是当前策略的真实折扣回报。折线连接各步快照，重合说明此时选了同一动作。',{low:0,high:1});
+ const hit=j=>{let t=p.find(row=>row[j]>.4);return t?'第 '+t[0]+' 步':'预算内没有'};
+ const stable=j=>{const t=p.findIndex((row,i)=>row[j]>.4&&p.slice(i).every(s=>s[j]>.4));return t<0?'预算内未达成':'第 '+p[t][0]+' 步'};
+ put('policy-result','首次选择右移：仅真实 '+hit(5)+'；模型 '+hit(6)+'；真实样本回放 '+hit(10)+'。从某步直到第 20 步都选右：三组依次为 '+[5,6,10].map(stable).join('、')+'。后两组各额外做 '+p.at(-1)[7]+' 次更新。稳定仅指当前实验窗口，不是无限步保证。');
+ dataTable('policy',['真步','A 真','A 混','B 真','B 混','真回报','混回报','每个回放组的累计额外更新','A 样本回放','B 样本回放','等预算回报'],p);
+}
+function refresh(){kalman();vae();ppo();ddpm();showPlots();other();project()}
+all('.lab input,.lab select').forEach(x=>{x.addEventListener('input',refresh);x.addEventListener('change',refresh)});
+all('[data-reset]').forEach(b=>b.onclick=()=>{el(b.dataset.reset).querySelectorAll('input,select').forEach(x=>{if(x.tagName==='INPUT')x.value=x.defaultValue;else x.selectedIndex=Array.from(x.options).findIndex(v=>v.defaultSelected)===-1?0:Array.from(x.options).findIndex(v=>v.defaultSelected)});refresh()});
+function download(data,file,type){let url=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');a.href=url;a.download=file;a.click();setTimeout(()=>URL.revokeObjectURL(url),1800)}
+all('[data-csv]').forEach(b=>b.onclick=()=>{let m=b.dataset.csv;download('\uFEFF'+dumps[m],m+(m==='track'?'-seed'+val('seed')+'-R'+val('variance'):'-k'+val('k')+'-r'+val('reward'))+'.csv','text/csv;charset=utf-8')});
+refresh();
+const key='ai-learn.wm-prereq.records.v2',units=Object.keys(M.extra),ids=M.route,
+ routes={full:ids,...Object.fromEntries(Object.entries(M.paths).map(([k,v])=>[k,v.slice(1)]))};
+const marks=all('[data-mark]'),paperIDs=marks.map(x=>x.dataset.mark),anchors=all('.chapter,.chapter h3[id],.chapter .lab[id],.chapter h2[id]'),validPlaces=anchors.map(v=>v.id);
+let oldCount=0,available=true,storeLocked=false,pending=null,mode='full',origin='intro',previous='',reading='intro';
+function fresh(){return {schema:'wm-prereq/2',read:[],review:[],notes:{},pos:{full:'intro'}}}
+let state=fresh();
+function decode(raw){
+ if(typeof raw!=='string'||raw.length>1500000)throw Error();
+ let v=JSON.parse(raw),object=o=>o&&typeof o==='object'&&!Array.isArray(o);
+ if(!object(v)||v.schema!=='wm-prereq/2'||!Array.isArray(v.read)||!Array.isArray(v.review)||!object(v.notes)||!object(v.pos)||!v.pos.full||
+ Object.keys(v).some(k=>!Object.keys(fresh()).includes(k))||
+ v.read.some(k=>!paperIDs.includes(k))||v.review.some(k=>!ids.includes(k))||new Set(v.read).size!==v.read.length||new Set(v.review).size!==v.review.length||
+ Object.entries(v.notes).some(([k,n])=>!ids.includes(k)||typeof n!=='string'||n.length>12000)||
+ Object.entries(v.pos).some(([k,p])=>!Object.keys(routes).includes(k)||!validPlaces.includes(p)||!routes[k].includes(el(p).closest('.chapter').id)))throw Error();
+ return v;
+}
+try{
+ const raw=localStorage.getItem(key);
+ if(raw!=null){try{state=decode(raw)}catch{storeLocked=true;put('storage','原记录无法校验，已暂停自动保存以免覆盖。可导出本次记录后手工恢复。')}}
+ oldCount=paperIDs.filter(i=>localStorage.getItem('prereq-wm-v1:'+i)==='1').length;
+}catch{available=false;put('storage','当前浏览器无法存储，请离开前导出备份。')}
+if(oldCount)put('legacy','同一入口检测到旧版已读 '+oldCount+' 篇，单独保留，不计入本次。');
+function persist(){
+ if(!available||storeLocked)return;
+ try{localStorage.setItem(key,JSON.stringify(state))}
+ catch{available=false;put('storage','未能自动保存，请导出备份。')}
+}
+function makeLink(target,label){
+ const a=document.createElement('a');a.href='#'+target;a.textContent=label;return a;
+}
+function reflect(){
+ put('progress','本次已读 '+state.read.length+' / '+marks.length+' 篇');
+ marks.forEach(c=>{c.checked=state.read.includes(c.dataset.mark)});
+ all('[data-review]').forEach(c=>{c.checked=state.review.includes(c.dataset.review)});
+ all('[data-note]').forEach(c=>{c.value=state.notes[c.dataset.note]||''});
+ el('review').replaceChildren(...state.review.map(i=>makeLink(i,M.extra[i])));
+ if(!state.review.length)put('review','还没有标记要回看的段落。');
+}
+marks.concat(all('[data-review]')).forEach(c=>c.onchange=()=>{
+ const k=c.dataset.mark?'read':'review',i=c.dataset.mark||c.dataset.review;
+ state[k]=c.checked?[...new Set([...state[k],i])]:state[k].filter(a=>a!==i);persist();reflect();
+});
+all('[data-note]').forEach(n=>n.oninput=()=>{state.notes[n.dataset.note]=n.value;persist()});
+function current(){
+ let top=anchors.filter(a=>!a.closest('.chapter').hidden&&a.getBoundingClientRect().top<=108);
+ return top.sort((a,b)=>a.getBoundingClientRect().top-b.getBoundingClientRect().top).at(-1)?.id||routes[mode][0];
+}
+function paint(){
+ const label=mode==='full'?'整课':M.paths[mode][0],id=el(reading).closest('.chapter').id;
+ const name=label+' · '+M.extra[id];
+ if(name===previous)return;
+ previous=name;put('where',name);
+ all('[data-to]').forEach(x=>{if(x.dataset.to===id)x.setAttribute('aria-current','true');else x.removeAttribute('aria-current')});
+}
+function saveAt(place){
+ if(!validPlaces.includes(place)||!routes[mode].includes(el(place).closest('.chapter').id))return;
+ reading=place;
+ if(state.pos[mode]!==place){state.pos[mode]=place;persist()}paint();
+}
+function route(k){
+ mode=k;const list=routes[k];
+ all('.chapter').forEach(z=>{z.hidden=!list.includes(z.id)});
+ for(const i of list)el('main').append(el(i));
+ el('back').hidden=k==='full';
+ all('[data-next]').forEach(a=>{
+   const j=list.indexOf(a.dataset.next);if(j<0)return;
+   let dest=list[j+1]||(k==='full'?'intro':origin);a.href='#'+dest;
+   a.textContent=list[j+1]?'接着读 · '+M.extra[dest]+' →':k==='full'?'回到开头 ↑':'专题读完 · 返回发起处';
+   a.dataset.end=!list[j+1]&&k!=='full'?'true':'false';
+ });
+}
+let jumping=0;
+function go(id,k=mode){
+ if(!el(id))return;
+ let s=el(id).closest('.chapter');if(!s)return;
+ if(!routes[k].includes(s.id))k='full';
+ if(k!==mode)route(k);
+ let p=validPlaces.includes(id)?id:s.id;saveAt(p);
+ jumping=Date.now()+240;
+ try{history.replaceState({wm:mode,origin:origin},'','#'+encodeURIComponent(id))}catch{}
+ el(id).scrollIntoView({block:'start'});
+}
+all('[data-path]').forEach(x=>x.onclick=()=>{
+ const k=x.dataset.path;if(mode==='full')origin=state.pos.full;
+ go(state.pos[k]||routes[k][0],k)
+});
+el('back').onclick=()=>go(origin,'full');
+el('resume').onclick=()=>go(state.pos.full,'full');
+el('save').onclick=()=>{saveAt(current());put('save',available&&!storeLocked?'已记下':'本次有效');setTimeout(()=>put('save','记在这里'),1400)};
+document.addEventListener('click',event=>{
+ let a=event.target.closest('a[href^="#"]');if(!a||event.ctrlKey||event.metaKey)return;
+ let id=decodeURIComponent(a.hash.slice(1));if(!el(id)?.closest('.chapter'))return;
+ event.preventDefault();go(id,a.dataset.end==='true'||a.dataset.to?'full':mode);
+});
+let timer;
+addEventListener('scroll',()=>{clearTimeout(timer);timer=setTimeout(()=>{
+ if(Date.now()<jumping||el('toolbar').getBoundingClientRect().top>15)return;
+ saveAt(current());
+},280)},{passive:true});
+const corpus=ids.map(i=>[i,el(i).textContent.toLowerCase().replace(/\s+/g,' ')]);
+el('search').oninput=e=>{
+ let q=e.target.value.trim().toLowerCase(),hits=el('hits');hits.replaceChildren();if(!q)return;
+ for(const [i,base] of corpus){
+ const t=base+' '+(state.notes[i]||'').toLowerCase(),n=t.indexOf(q);
+ if(n<0)continue;
+ const section=el(i);let anchor=i;
+ for(const part of section.querySelectorAll('h2,h3,p,li,pre,td')){
+  if(part.matches('h2[id],h3[id]'))anchor=part.id;
+  if(part.textContent.toLowerCase().includes(q))break;
+ }
+ const note=!base.includes(q);
+ const a=makeLink(note?i:anchor,M.extra[i]+' · '+(note?'笔记：':'')+'…'+t.slice(Math.max(0,n-5),n+27)+'…');if(note)a.onclick=()=>{section.querySelector('.notes').open=true};
+ hits.append(a)
+ }
+ if(!hits.children.length)put('hits','没有匹配项。可以试试英文缩写。');
+};
+el('export').onclick=()=>download(JSON.stringify(state,null,2),'world-prerequisites.json','application/json');
+el('import').onchange=async e=>{
+ pending=null;el('apply').hidden=true;
+ const file=e.target.files[0];if(!file)return;
+ try{if(file.size>1800000)throw Error();pending=decode(await file.text());put('feedback','备份有效：已读 '+pending.read.length+' 篇、笔记 '+Object.keys(pending.notes).length+' 条。确认后会替换本页记录，建议先导出当前记录。');el('apply').hidden=false}
+ catch{put('feedback','不是本课有效备份；现有记录未改动。')}finally{e.target.value=''}
+};
+el('apply').onclick=()=>{if(!pending)return;state=pending;pending=null;el('apply').hidden=true;storeLocked=false;persist();reflect();put('feedback',available?'已恢复备份。':'已在本次页面恢复，浏览器存储不可用。');if(available)put('storage','');origin=state.pos.full;go(origin,'full')};
+reflect();paint();
+let initial;
+try{initial=decodeURIComponent(location.hash.slice(1))}catch{}
+if(initial&&el(initial)?.closest('.chapter')){
+ const scope=history.state?.wm;
+ if(validPlaces.includes(history.state?.origin))origin=history.state.origin;
+ go(initial,Object.keys(routes).includes(scope)?scope:'full')
+}
+let printState;
+addEventListener('beforeprint',()=>{printState={mode,reading,opened:all('details').map(x=>[x,x.open])};route('full');all('details:not(.screenonly)').forEach(x=>x.open=true)});
+addEventListener('afterprint',()=>{if(!printState)return;printState.opened.forEach(([x,v])=>x.open=v);go(printState.reading,printState.mode);printState=null});
+for(const name of ['palette','face','scale']){
+ const field=el(name),settingKey=key+'.'+name;
+ function selectSetting(){let value=field.value;
+ if(name==='palette')document.documentElement.dataset.theme=value;
+ if(name==='face')document.documentElement.dataset.font=value;
+ if(name==='scale')document.documentElement.style.setProperty('--scale',value)}
+ try{const saved=localStorage.getItem(settingKey);if([...field.options].some(v=>v.value===saved))field.value=saved}catch{}
+ selectSetting();field.onchange=()=>{selectSetting();try{localStorage.setItem(settingKey,field.value)}catch{}}
+}
+for(const i of ids)for(const lab of el(i).querySelectorAll('.lab')){
+ const text=lab.querySelector('h3')?.textContent|| (lab.id==='track'?'断线五步：状态轨迹':'模型偏差：回放与决策');
+ el('directory').append(makeLink(lab.id,M.extra[i].split(' · ')[0]+' / '+text));
+}
+el('md').onclick=()=>{
+ const md=ids.filter(k=>state.notes[k]||state.review.includes(k)).map(k=>'## '+M.extra[k]+'  (#'+k+')\n\n'+(state.review.includes(k)?'待回看\n\n':'')+(state.notes[k]||'').split('\n').map(x=>'    '+x).join('\n')).join('\n\n');
+ download('# 世界模型先修论文导读 · 私人笔记\n\n'+(md||'暂无记录'),'world-prerequisites-notes.md','text/markdown;charset=utf-8')
+};
+let snip;
+function pick(e){
+ if(e.target.closest('#snip'))return;
+ const sel=getSelection();if(!sel||sel.isCollapsed)return;
+ const a=sel.anchorNode?.parentElement,b=sel.focusNode?.parentElement,sect=a?.closest('.chapter');
+ if(!sect||sect!==b?.closest('.chapter')||a.closest('.notes,textarea,.screenonly,summary,.answers')||b.closest('.notes,textarea,.screenonly,summary,.answers'))return;
+ const quote=sel.toString().trim();if(!quote||quote.length>2200)return;
+ snip={i:sect.id,t:quote};put('picked',quote);el('snip').hidden=false;el('draft').hidden=true;put('copy-status','');
+}
+document.addEventListener('pointerup',e=>setTimeout(()=>pick(e),5));document.addEventListener('keyup',e=>{if(e.key==='Escape')el('snip').hidden=true;else if(e.shiftKey)pick(e)});
+el('forgetit').onclick=()=>{el('snip').hidden=true;getSelection()?.removeAllRanges()};
+el('noteit').onclick=()=>{
+ const {i,t}=snip,a=((state.notes[i]||'')+'\n「'+t+'」\n').trim();
+ if(a.length>12000){put('picked','该章笔记长度不足。可先导出后整理笔记。');return}
+ state.notes[i]=a;el(i).querySelector('.notes').open=true;persist();reflect();el('forgetit').click();
+};
+el('askit').onclick=()=>{el('draft').hidden=false;el('prompt').value='我在读《世界模型先修论文导读》· '+M.extra[snip.i]+'。\n原文：'+snip.t+'\n疑问：这一步为什么成立？请从所需的前置概念开始，用一个不同的小例子讲清楚，再给出不成立的条件。';el('prompt').focus()};
+el('copyit').onclick=async()=>{try{await navigator.clipboard.writeText(el('prompt').value);put('copy-status','复制成功。')}catch{el('prompt').select();put('copy-status','请按 ⌘C 或 Ctrl+C 手动复制。')}};
+
+</script><script id="yc-depth-widgets-js">
+(function(){function update(w){let inp=w.querySelector('input'),o=w.querySelector('output'),x=+inp.value,t=w.dataset.ycKind,r;
+let f=v=>Number(v).toFixed(3);
+if(t==='world'){let p=x/100,acts=[0,-1,1],risk=(a,p)=>p*(1+a)**2+(1-p)*(-1+a)**2+.1*(a!==0),cost=acts.map(a=>risk(a,p)),i=cost.indexOf(Math.min(...cost));r='模型右行率 '+x+'%｜三种代价 '+cost.map(f).join(' / ')+'｜选指令 '+acts[i]+'｜独立环境代价 '+f(risk(acts[i],.55))+'（不动=1.000）';}
+if(t==='pre'){let k=9/(9+x);r='R='+x+'｜K='+f(k)+'｜位置='+f(10+4*k)+'米｜更新方差='+f((1-k)*9)+'平方米';}
+if(t==='llm'){let a=Math.exp(1/Math.sqrt(2)),z=1+a,b1=a/(1+a);let blind=(4*a+2)/z, leak=(2+4*a+x*a)/(1+2*a);r='V未来='+x+'｜合法权重 '+f(1/(1+a))+' / '+f(b1)+' / 0.000，输出 '+f(blind)+'｜不加掩码的错误对照 '+f(leak);}
+if(t==='ml'){let a=18+x,b=3+4*x;r='单价 '+x+'｜松阈值 '+a+'｜严阈值 '+b+'｜按此损失应选：'+(a<b?'松':a>b?'严':'两者相同');}
+o.textContent=r;}
+function install(el){if(el.matches&&el.matches('.yc-widget'))update(el);if(el.querySelectorAll)el.querySelectorAll('.yc-widget').forEach(update);}
+install(document);document.addEventListener('input',e=>{let w=e.target.closest('.yc-widget');if(w)update(w);});new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1)install(n)}))).observe(document.body,{subtree:true,childList:true});})();
+</script></body></html>

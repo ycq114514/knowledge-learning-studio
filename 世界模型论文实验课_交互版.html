@@ -1,0 +1,1315 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>世界模型论文实验课</title><style>
+:root{--bg:#f1f6f8;--ink:#142d40;--muted:#425d70;--line:#d4e1e6;--accent:#076557;--dark:#172b4a}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.78 system-ui,"Noto Sans CJK SC",sans-serif}a{color:#075e73;text-underline-offset:3px}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #c76919;outline-offset:3px}header{background:var(--dark);color:white;padding:3.8rem max(1.2rem,calc((100% - 65rem)/2));background-image:radial-gradient(ellipse at 87% 10%,#27606d 0,transparent 65%)}header p{max-width:42rem;color:#c8e5e7;margin:0.7rem 0}header h1{font-size:clamp(2.2rem,6vw,4.5rem);line-height:1.12;margin:0.65rem 0 1rem;letter-spacing:-.03em}.eyebrow{font-size:.9rem;font-weight:800;letter-spacing:.13em;color:#a9ead5}.frame{max-width:70rem;padding:1.4rem 1.25rem 4rem;margin:auto;display:grid;grid-template-columns:12rem minmax(0,1fr);gap:1.8rem}aside{position:sticky;top:1rem;align-self:start;font-size:.93rem}aside .navlist{display:grid;gap:.35rem}aside a{padding:.2rem .3rem}main{min-width:0}section.book,section.lab{margin:0 0 1.3rem;background:#fff;border:1px solid var(--line);border-radius:1rem;padding:clamp(1rem,3vw,2.25rem)}h1,h2,h3,h4{line-height:1.35;text-wrap:pretty}h1,h2{margin-top:.12rem}h2{color:#103d51}h3{margin-top:1.5rem;color:var(--accent)}p,li{overflow-wrap:anywhere}li+li{margin-top:.32em}blockquote{background:#e9f5f1;border-left:.25rem solid #269780;margin:1em 0;padding:.2em 1em}pre{background:#eaf1f4;border-radius:.5rem;padding:.8rem;white-space:pre-wrap;overflow-wrap:anywhere}code{font-size:.9em}table{border-collapse:collapse;width:100%;font-size:.94em;overflow-wrap:anywhere}td,th{padding:.5rem;border:1px solid var(--line);text-align:left;vertical-align:top}th{background:#e5eff3}.tablebox{overflow-x:auto}button{background:#e8f4f0;border:1px solid #9dc7bb;color:#103c34;border-radius:.45rem;padding:.55rem .75rem;font:inherit;font-weight:650;cursor:pointer}button:hover{background:#d2eee3}button:disabled{opacity:.53;cursor:default}.choices{display:flex;gap:.45rem;flex-wrap:wrap;margin:.7rem 0}.read{padding:.65rem;background:#eef6f7;border-radius:.6rem;min-height:2.5rem}.lab{border-top:.26rem solid #1e856e!important}.labtag{color:var(--accent);font-weight:850;letter-spacing:.11em;font-size:.89rem}.result{font-weight:750}.paper-meta{display:flex;gap:.8rem;justify-content:space-between;align-items:flex-start}.meter{display:grid;grid-template-columns:minmax(6rem,10rem) 1fr 4rem;gap:.55rem;align-items:center;margin:.4rem 0}.track{height:.82rem;border-radius:1rem;background:#e5eef2;overflow:hidden}.fill{height:100%;background:#168571;border-radius:1rem;transition:width .2s}.sliders{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}.sliders input{display:block;width:100%;accent-color:#08725f}.printonly{display:none}details{border:1px solid var(--line);border-radius:.5rem;padding:.5rem .8rem;margin:.65rem 0}summary{cursor:pointer;font-weight:700;color:var(--accent)}.subtle{color:var(--muted);font-size:.92rem}.stepnums{font-weight:750}.footer{color:var(--muted);font-size:.9rem}.progress{padding:.45rem;background:#e0f0ee;border-radius:.4rem;margin-bottom:.6rem}.tocbuild{columns:2}.lesson h2:not(:first-child){margin-top:1em}.skip{position:absolute;left:-1000px}.skip:focus{left:1rem;top:1rem;background:white;z-index:3}@media(max-width:760px){.frame{display:block;padding:.85rem}.navlist{grid-template-columns:1fr 1fr!important}aside{position:static;margin-bottom:1rem}.paper-meta{display:block}.tocbuild{columns:1}}
+@media print{@page{size:A4;margin:14mm 15mm 16mm}body{background:white;font-size:10.2pt;line-height:1.53}header{padding:13mm 10mm 12mm;background:#172b4a!important;print-color-adjust:exact}header h1{font-size:30pt}.frame{display:block;padding:0}.screenonly,aside,.paper-meta label{display:none!important}.printonly{display:block}section.book,section.lab{border:0!important;padding:0;margin:1.35rem 0}.lesson,.project{break-before:page}section.lab{background:#edf5f4;padding:3mm 5mm;break-inside:avoid;print-color-adjust:exact}h1,h2,h3,h4{break-after:avoid}pre,tr,blockquote{break-inside:avoid}table{font-size:9pt}a{color:#075e73}details{border:0;padding:0}details>summary{list-style:none}}
+</style><style>.worldgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.32rem;margin:.7rem 0}.cell{text-align:center;border-radius:.45rem;background:#eef1f7;color:#31435a;padding:.3rem .12rem;line-height:1.2;min-width:0}.cell b{display:block;font-size:1.1rem}.cell.sel{background:#076557;color:white}.controls{display:flex;gap:.9rem;flex-wrap:wrap}.controls label{display:grid;gap:.15rem}select{font:inherit;background:#eaf5f2;border:1px solid #abcac4;border-radius:.35rem;padding:.25rem}.navlist{max-height:calc(100vh - 5rem);overflow:auto}.worldnote{font-size:.89rem;color:#3a4f68}.memgrid{display:grid;gap:.5rem;grid-template-columns:repeat(2,minmax(0,1fr));margin:.6rem 0}.memroom{padding:.6rem;border:1px solid #adbdce;border-radius:.55rem;min-height:3.5rem}.memroom strong{display:block}.memroom.active{background:#e4f2ef;border-color:#619e91}input[type=range]{accent-color:#086c58;max-width:100%;width:15rem}@media(max-width:760px){.navlist{max-height:none}}</style><meta name="color-scheme" content="light"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'"><style>:root{--ink:#183437;--bg:#f3f3ec;--line:#d7e2df;--accent:#096456;--muted:#405a5c}html{scroll-behavior:auto;scroll-padding-top:1rem}body{padding-bottom:3rem;line-height:1.88;overflow-wrap:anywhere}header{background:#103c3e;padding:clamp(1.3rem,4vw,3.5rem) 1.2rem}header h1{font-size:clamp(2.6rem,6vw,4.2rem);letter-spacing:.02em}header p{color:#ecf6e7;line-height:1.75}header a{color:#a3efdb}.inside{max-width:68rem;margin:auto;display:grid;grid-template-columns:1.35fr 1fr;align-items:center;gap:6%}.inside svg{width:100%;max-width:400px}.solid,.soft{font-weight:750;text-decoration:none;padding:.46rem .85rem;border-radius:.45rem}.solid{background:#baf3cf;color:#0f383d}.soft{box-shadow:inset 0 0 0 1px #78b7a9;color:#fff}.frame{max-width:71rem;grid-template-columns:14rem minmax(0,1fr);gap:1.4rem}.frame>*{min-width:0}.book h1,.book h2,.lab h2{font-size:clamp(1.4rem,3vw,1.9rem);margin-top:.35em;color:#112f3b}.labtag,.eyebrow{letter-spacing:.09em}aside .navlist{max-height:calc(100vh - 8rem);gap:.1rem}aside b{color:#41666c;font-size:.8rem;margin:.55rem 0 .05rem}aside a{text-decoration:none;line-height:1.65;padding:.15rem .4rem;border-radius:.4rem}aside a:hover,aside a.current{background:#d9e9df;color:#0c544a}a:hover{text-decoration:underline}.routes,.boards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}.routes a{padding:1rem;text-decoration:none;border-radius:.6rem;background:#edf4ee;font-size:.89rem}.routes a:nth-child(2),.routes a:nth-child(3){background:#f5f1e8;color:#6b4a1e}.routes b{display:block;font-size:1rem}.routes a:hover{box-shadow:inset 0 0 0 2px #4e897c}.experiment{background:#f7faf7;padding:.2rem clamp(.65rem,2vw,1.25rem) .4rem;margin:1.6rem 0;border:1px solid #bfd2ca;border-radius:.8rem}.experiment h3{margin-top:.8em}.formula{background:#153e43;color:#f0f8ef;padding:.9rem 1.1rem;border-radius:.6rem;font:1rem/1.8 ui-monospace,monospace}.choices{align-items:center;gap:.65rem}.choices label{max-width:100%}input[type=range]{width:10rem;display:block;max-width:100%}input[type=search],textarea{color:#233d3b;padding:.55rem;background:white;border:1px solid #9fbeb5;border-radius:.4rem;width:100%;font:inherit}label,input,select,button,details{max-width:100%;min-width:0}input[type=checkbox]{accent-color:var(--accent)}.experiment svg,figure svg{width:100%;display:block;max-width:31rem;margin:auto}figure{margin:1.2rem .2rem}figcaption,.subtle{font-size:.88rem;color:#456063}figcaption{text-align:center}.tablebox{margin:.8rem 0}.tablebox table{min-width:26rem}.tablebox td,.tablebox th{padding:.36rem .5rem}tr:nth-child(even){background:#f5f8f7}#metrics table{min-width:33rem}.chapter-end{border-top:1px solid var(--line);margin-top:1.6rem;padding-top:.3rem;font-size:.9rem}.chapter-end a{font-weight:650}.chapter-end label{cursor:pointer}.boards>div{min-width:0}.board{display:grid;gap:2px;margin:.35rem 0;align-self:start}.board span{display:grid;aspect-ratio:1;place-content:center;border-radius:.3rem;background:#e8f0e5;font-size:1.15rem}.board .c墙{background:#a8bcb5;color:#173631}.board .c我{background:#0d6057;color:#fff}.board .c钥,.board .c门,.board .c箱{background:#ffd694;color:#684415}.board .c开{background:#b9f5c7}#part{max-width:9rem}#whole{max-width:18rem}.dock{position:fixed;bottom:.7rem;right:1rem;left:auto;z-index:10;display:flex;flex-wrap:wrap;background:#123e41;color:white;padding:.3rem .7rem;border-radius:.8rem;box-shadow:0 .4rem 1rem #123e412e;max-width:94vw;font-size:.91rem}.dock a{color:#fff;text-decoration:none;padding:.22rem .5rem}.dock a:hover{text-decoration:underline}#risk{color:#ffdeab}#matches a,#notes-list article{display:block;padding:.5rem;border-bottom:1px solid var(--line)}#notes-list p{white-space:pre-wrap}.progress{font-size:.84rem}select:focus-visible,textarea:focus-visible{outline:3px solid #c76919;outline-offset:3px}.navlist b{grid-column:1/-1}
+@media(max-width:760px){.inside{display:block}.inside svg{max-width:260px;margin:0 auto;display:block}.frame{display:flex;flex-direction:column;gap:.5rem}.frame>*{width:100%}aside{order:2}aside .navlist{max-height:none}.routes{grid-template-columns:1fr}.boards{grid-template-columns:1.7fr 1fr}.board span{font-size:.83rem}body{font-size:15px}.dock{font-size:.85rem;right:.5rem;bottom:.5rem}main{order:1}aside:before{content:"课程目录";font-weight:bold}.meter{grid-template-columns:6rem 1fr 3rem}.labtag,.eyebrow{letter-spacing:.02em}}
+@media print{.inside,.frame{display:block}header svg{display:none!important}body{padding:0}.formula{color:#14333b;background:#eef1ed}.board span{aspect-ratio:auto}.tablebox table{min-width:0!important}.tablebox{overflow:visible}.experiment{break-inside:auto}details{display:block}section.lab{break-inside:auto}}
+
+@media(min-width:761px){.toc-access{display:none}}
+</style><style id="yc-case-css">.yc-case{max-width:100%;margin:1.6em 0;padding:clamp(14px,3vw,30px);border:1px solid #94b4b2;border-top:4px solid #147b70;border-radius:11px;background:#f3faf7;color:#173c3a}.yc-case p{line-height:1.86}.yc-case h3{margin-top:0;color:#154941}.yc-case summary{cursor:pointer;color:#135345;font-weight:650}.yc-case pre{max-width:100%;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:#133536;color:#f1fbf2;padding:14px;border-radius:7px;font:14px/1.65 ui-monospace,monospace}.yc-case .yc-trace{font-family:ui-monospace,monospace;border-left:3px solid #bb764a;padding:.6em .9em;white-space:pre-wrap;overflow-wrap:anywhere}.yc-tag{font-size:.76rem;letter-spacing:.08em;color:#35635b}.yc-widget{padding:12px 16px;margin:1.1em 0;background:#fff;border:1px solid #a1c1ba;border-radius:7px}.yc-widget h4{margin:0}.yc-widget input{max-width:100%;width:13rem;vertical-align:middle}.yc-widget output{display:block;margin:.7em 0;padding:.5em .7em;border-left:3px solid #187160;background:#edf7f3;font-variant-numeric:tabular-nums}.yc-widget small{color:#49645b}</style></head><body>
+<a class="skip" href="#main">跳到正文</a><header id="home"><div class="inside"><div><div class="eyebrow">WORLD MODELS　 /　 研究型实验课</div><h1>世界模型</h1><p>给你一张小球的照片。下一秒，它会在哪？</p><p>先试着恢复看不见的速度，再把“如果我反方向推它呢”放进模型。最后用一个会开门、会丢失记忆的小世界，检验模型到底学到了什么。</p><div class="choices"><a class="solid" id="start" href="#intro">开始整课</a><a class="soft" href="#map">选一个问题</a><a class="soft" href="#project">做小世界</a></div><a id="last" hidden></a></div>
+<svg viewBox="0 0 356 245" role="img" aria-label="小球在三个时间点的两种等速运动，前一格分别为左与右，当前重合，下一格分别为右与左"><defs><pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#70958d"/></pattern></defs><rect x="8" y="20" width="340" height="203" fill="url(#dots)"/><rect x="150" y="32" width="58" height="166" rx="29" fill="#f4edd5" opacity=".1"/><g fill="none" stroke-width="3"><path d="M49 57L179 115 309 173" stroke="#9cfaca"/><path d="M49 173L179 115 309 57" stroke="#ffc786" stroke-dasharray="6 5"/></g><g fill="#9cfaca"><circle cx="49" cy="57" r="10"/><circle cx="309" cy="173" r="10"/></g><g fill="#ffc786"><circle cx="49" cy="173" r="10"/><circle cx="309" cy="57" r="10"/></g><circle cx="179" cy="115" r="13" fill="#fff"/><g text-anchor="middle" font-size="14" fill="#f5f7ea"><text x="49" y="238">上一帧</text><text x="179" y="238">当前帧</text><text x="309" y="238">下一帧</text><text x="309" y="33">位置 1</text><text x="309" y="201">位置 3</text></g></svg></div></header><div class="frame"><aside id="contents" aria-label="课程目录"><div id="progress" class="progress screenonly">课程目录</div><nav class="navlist"><a href="#map">问题地图与搜索</a><a href="#records">记录与备份</a><b>01　从观测找回状态</b><a data-nav="intro" href="#intro">观察、状态和动作</a><a data-nav="hidden" href="#hidden">实验 · 隐藏速度</a><a data-nav="belief" href="#belief">先验与后验</a><b>02　把模型交给决策器</b><a data-nav="foundations-1" href="#foundations-1">World Models</a><a data-nav="foundations-2" href="#foundations-2">PlaNet</a><a data-nav="foundations-3" href="#foundations-3">DreamerV3</a><a data-nav="foundations-4" href="#foundations-4">MuZero</a><a data-nav="plan" href="#plan">实验 · 规划与偏差</a><a data-nav="errors" href="#errors">多步误差传播</a><b>03　看懂视频里的动作</b><a data-nav="actions" href="#actions">从相关到干预</a><a data-nav="vision-1" href="#vision-1">V-JEPA 2</a><a data-nav="vision-2" href="#vision-2">Genie</a><a data-nav="vision-3" href="#vision-3">GAIA-1</a><a data-nav="feature" href="#feature">实验 · 任务与像素</a><b>04　前沿选读 · 回访世界</b><a data-nav="frontier-1" href="#frontier-1">PlayWorld</a><a data-nav="frontier-2" href="#frontier-2">World-P³</a><a data-nav="frontier-3" href="#frontier-3">LinearEWM</a><a data-nav="memory" href="#memory">实验 · 物体持久性</a><b>05　动手研究与索引</b><a data-nav="project" href="#project">6×6 世界项目</a><a data-nav="evidence" href="#evidence">课程与证据</a></nav></aside><main id="main"><section class="book" id="map"><div class="labtag">学习路径　/　先选一条问题线</div><h2>一个能预言的模型，够不够用来行动？</h2>
+<p>会算条件概率就能开始。前三段主线从同一张照片出发，推到潜状态、规划，再检验视频里的控制信号。之后可选读长期一致性论文或直接做项目。所有演示和练习都可跳过；无需答对题才能继续。</p>
+<div class="routes"><a href="#belief"><b>它知道自己不确定吗？</b>信念更新 → 混合分布 → PlaNet</a><a href="#lambda"><b>模型该往前想多远？</b>价值自举 → 目标偏差 → 误差传播</a><a href="#actions"><b>看过，等于会做吗？</b>反事实 → 潜动作 → 表示选择</a><a href="#memory"><b>走出房间会发生什么？</b>离屏验证 → 亲手推箱 → 训练计数表</a></div>
+<p class="subtle">顶部「开始整课」记主线断点。点专题、目录或搜索可单独阅读，不会覆盖主线。沿每段底部继续，或随时回到发起处。资料定位见<a href="#evidence">研读索引</a>。</p>
+<p class="toc-access"><a href="#contents">查看完整目录：按学习顺序选读各篇论文</a></p><details><summary>十个实验直达</summary><div class="choices"><a href="#hidden">隐藏速度</a><a href="#bayes">方向信念</a><a href="#returns">回报倒推</a><a href="#plan">等待漏洞</a><a href="#drift">误差累积</a><a href="#confound">动作混杂</a><a href="#feature">盒子与背景</a><a href="#memory">离屏回访</a><a href="#playground">6×6 环境</a><a href="#counting">训练查表模型</a></div></details>
+<label class="screenonly">搜索讲解与术语 <input id="query" type="search" placeholder="试试：先验、动作、CEM、轨迹"></label><div id="matches" aria-live="polite"></div><noscript>脚本不可用时仍可阅读全文、查看静态算例和项目方案。开启脚本可在本机操作实验和保存笔记。</noscript></section><section class="book" id="intro"><h1 id="unit-1-开课前世界模型到底在预测什么">开课前｜世界模型到底在预测什么？</h1>
+<p>想象屏幕上有个小球，当前在第 2 格。它下一步向左还是向右？只看截图你不知道；再看前一帧能推测速度。如果你还能按键改变它的加速度，就需要回答第二个问题：<strong>同一段历史，按不同键会发生什么？</strong> 世界模型通常是对环境如何演化的可学习预测。它可能输出像素、表示、奖励或任务状态，并不要求每个系统都预测所有东西。</p>
+<h3 id="unit-1-order-1把观察状态动作分开">Order 1｜把观察、状态、动作分开</h3>
+<pre class="text"><code>历史观察 o₁…oₜ + 历史动作  ──&gt;  表示当前状态 zₜ
+                                     │
+                           试一个候选动作 aₜ
+                                     ↓
+                          预测 zₜ₊₁、奖励或下一帧
+                                     │
+                         继续想象几步，对候选动作打分
+                                     ↓
+                      在真实环境只做一步，读回新观察</code></pre>
+<ul>
+<li><strong>观察</strong> o 是摄像头或传感器收到的东西；<strong>状态</strong> s 是能决定未来所需的环境信息。球的位置在画面里可见，速度要从历史估计，房间外的东西甚至要靠记忆。</li>
+<li><strong>潜状态</strong> z 是模型保存的压缩表示，不保证每一维都是一个有名字的变量。不是所有视觉信息都对任务有用，但丢了门锁状态，就做不好开门任务。</li>
+<li><strong>动作条件</strong>：模型要能区分 <code>P(z_next | z, 左)</code> 和 <code>P(z_next | z, 右)</code>。高频动作的训练数据可能让忽略动作的模型也有很高平均准确率，因此需要对照。</li>
+<li><strong>规划</strong>：给几个候选动作序列，用预测串起来，按任务目标比较。规划器利用预测不等于预测一定可信；预测越长越可能累积错误。</li>
+<li><strong>开环 / 闭环</strong>：开环是一次定好动作全执行；闭环每做一步读新观察再修正。模型不够准时，重新观测能阻止误差一路滚下去。</li>
+</ul>
+<h3 id="unit-1-order-2三条常见路线不要混成一张榜">Order 2｜三条常见路线，不要混成一张榜</h3>
+<div class="tablebox"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>路线</th>
+<th>预测什么</th>
+<th>验证它是否有用</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>决策型世界模型</td>
+<td>潜状态、奖励、价值、结束概率</td>
+<td>真实环境回报、样本效率、不同规划深度</td>
+</tr>
+<tr class="even">
+<td>表示预测</td>
+<td>未来的视觉特征或目标状态</td>
+<td>什么信息被保留、下游规划是否更成功</td>
+</tr>
+<tr class="odd">
+<td>交互视频世界模型</td>
+<td>受动作控制的后续画面与事件</td>
+<td>影像质量、动作控制、物体是否持续存在、长任务能否完成</td>
+</tr>
+</tbody>
+</table></div>
+<p>一张漂亮的新画面不能证明动作生效；反过来，能做对棋步的模型也不需要画出照片级棋盘。做视觉世界模型时，你做过的 3DGS 可以当「给定视角如何渲染」的背景知识；要说世界在因动作而改变，还要有可验证的状态和动态，不能只换摄像机。</p>
+<h3 id="unit-1-order-3怎么学这十篇">Order 3｜怎么学这十篇</h3>
+<p>先拿 World Models / PlaNet 学潜状态，接 DreamerV3 / MuZero 比较「训练时想象」和「执行时搜索」。再学 V-JEPA 2 / Genie / GAIA-1，理解预测特征、潜动作与生成画面的区别。最后用 PlayWorld、World-P³ 和 LinearEWM 练辨别长期一致性、闭环与真实泛化。每篇都有原文、标题中译、摘要意译、例题和练习；不是逐句全文译本。</p>
+<div class="chapter-end screenonly"><div class="choices"><a data-flow href="#hidden">接着读 · 实验 · 隐藏速度 →</a><label><input type="checkbox" data-mark="intro">标记已读</label><label><input type="checkbox" data-save="intro">收藏</label></div><details><summary>写下思路或保留一个问题</summary><label>观察、状态和动作 · 本地自动保存<textarea data-note="intro" maxlength="5000" rows="4"></textarea></label><div class="choices"><button data-ask="intro">整理提问文本</button><a href="#records">查看记录</a></div><textarea aria-label="可手动复制的提问" readonly hidden rows="5"></textarea></details></div></section><section class="lab" id="hidden"><div class="labtag">实验 1 · 部分可观测</div><h2>同一张截图，为什么预测出两个方向？</h2><p>小球当前都在第 2 格。用过去的位置推速度 v，再用 x′=x+v+a 算下一格。动作 a 是这个教学环境里的速度增量。</p><div class="screenonly">
+<div class="controls"><label>历史观测<select id="history"><option value="1">第 1 格到第 2 格</option><option value="3">第 3 格到第 2 格</option></select></label><label>现在的动作<select id="accel"><option value="-1">向左加速</option><option value="0" selected>保持速度</option><option value="1">向右加速</option></select></label></div>
+<div class="worldgrid" id="hGrid"></div><p class="read" id="hResult" aria-live="polite"></p></div><p><b>纸面检验：</b>保持速度时，历史 1→2 的下一格是 3；历史 3→2 的下一格是 1。只保存当前图片会把这两个世界混成一个。</p><div class="chapter-end screenonly"><div class="choices"><a data-flow href="#intro">← 观察、状态和动作</a><a data-flow href="#belief">接着读 · 先验与后验 →</a><label><input type="checkbox" data-mark="hidden">标记已读</label><label><input type="checkbox" data-save="hidden">收藏</label></div><details><summary>写下思路或保留一个问题</summary><label>实验 · 隐藏速度 · 本地自动保存<textarea data-note="hidden" maxlength="5000" rows="4"></textarea></label><div class="choices"><button data-ask="hidden">整理提问文本</button><a href="#records">查看记录</a></div><textarea aria-label="可手动复制的提问" readonly hidden rows="5"></textarea></details></div></section><section class="book" id="belief"><div class="labtag">状态估计　/　从确切数字走向分布</div><h2>传感器也会错，速度还能“算出来”吗？</h2>
+<p>刚才用两帧相减求速度，悄悄借了两个条件：没有漏帧，位置也测得准。现在把球藏进管道，只留一个会误报方向的灯。真实方向只有「右」和「左」。如果灯闪右就一律向右猜，连续三次右闪和一次右闪的可信度难道相同？</p>
+<p>让记忆从一个速度变成一个数 <b>b = P(向右 | 过去看到的灯和做过的动作)</b>，它叫信念。向左的概率是 1−b。每一步先利用动力学预测，再让灯修正预测。这个顺序很重要：还没做的动作不能解释已经记录下来的灯。</p>
+<h3 id="predict">第一步：刚刚发生了什么？</h3>
+<p>先只观察，不施推力。上一刻有 70% 把握球向右。速度可能因碰撞反向，任一方向保持的概率都是 90%。想象 100 条可能历史：70 条右向有 63 条保留右向；30 条左向有 3 条转向右。新灯还没亮，右向共有 66 条。这一步是对互斥来源求和。</p>
+<div class="formula">b⁻ = b × 保持率 + (1−b) × (1−保持率) = 0.66</div>
+<h3 id="update">第二步：只看灯说「右」的那批</h3>
+<p>灯在两个方向上都以 80% 的概率报对。把例子放大到 1000 条：660 条真右里 528 条报右；340 条真左里 68 条也报右。因此碰到「报右」的 596 条，真右占 528/596 ≈ 88.6%，不是 80%。80% 回答的是<b>真右时灯怎样</b>，反过来必须考虑基础比例。</p><article class="experiment" id="bayes"><h3>把一盏灯的意见称重</h3>
+<div class="choices screenonly"><label>上一刻右向 <input type="range" id="prior" min="0" max="100" value="70"><output id="beta"></output></label><label>保持率 <input type="range" id="stay" min="0" max="100" value="90"><output id="sigma"></output></label><label>传感器报对 <input type="range" id="sensor" min="0" max="100" value="80"><output id="tau"></output></label><label>刚看到 <select id="obs"><option value="R">灯报右</option><option value="L">灯报左</option></select></label><button data-reset="bayes">复原</button></div>
+<div id="belief-bars"></div><p class="read" id="posterior" aria-live="polite"></p>
+<p>把报对率拉到 50%，两种真方向进入样本的比例相同，灯既不支持也不反对任何方向。再设「上一刻右向、保持率、报对率」都为 100%，让灯报左。此时模型给这次观察的总概率为零，不能除以零后装成五五开。应检查传感器或修正过于绝对的模型。</p></article>
+<h3>这和神经网络究竟差几步？</h3>
+<p>换成机器人，保持率会依赖你施的力。先用转移概率 T(s′|s,a) 对旧信念求加权和，再乘观测似然 O(o′|s′)，最后归一化。只有在状态对未来足够、传感器按此假设工作时，这样的信念才精确。高维图像里往往没有枚举好的状态表，所以改用网络压缩历史并近似预测、修正。它未必学出「速度」这一个可辨识的坐标。</p>
+<p><b>难点不是预测一个漂亮平均数。</b> 给定同一截图，下一格 1 或 3 各半。若报一个数 m，平均平方误差是 [(m−1)²+(m−3)²]/2 = (m−2)²+1，最优报 2；但 2 恰好一次也不会发生。要在 2 设置接球器，最小均方误差并不能保证接住。下一篇里的混合密度网络正好给出另一种选择：保留多个峰。</p><details><summary>选练：右向概率 0.2，确定不变向，灯报对率 0.8；灯报右后呢？</summary><p>可能是真右且报告正确：0.2×0.8=0.16。也可能是真左且误报：0.8×0.2=0.16。两者各占一半。若此后独立地再报右一次且方向仍不变，才到 0.8；重复读取同一条记录不能再乘一次。</p></details><div class="chapter-end screenonly"><div class="choices"><a data-flow href="#hidden">← 实验 · 隐藏速度</a><a data-flow href="#foundations-1">接着读 · World Models →</a><label><input type="checkbox" data-mark="belief">标记已读</label><label><input type="checkbox" data-save="belief">收藏</label></div><details><summary>写下思路或保留一个问题</summary><label>先验与后验 · 本地自动保存<textarea data-note="belief" maxlength="5000" rows="4"></textarea></label><div class="choices"><button data-ask="belief">整理提问文本</button><a href="#records">查看记录</a></div><textarea aria-label="可手动复制的提问" readonly hidden rows="5"></textarea></details></div></section><section class="book lesson" id="foundations-1"><div class="paper-meta"><span class="labtag">经典决策模型 · 论文精读 01</span><label class="subtle"><input type="checkbox" data-mark="foundations-1"> 标记已读</label></div><h2>World Models｜只看一张图，为什么猜不准下一步？</h2><p><strong>题名中译</strong>：《世界模型》。David Ha、Jürgen Schmidhuber，2018 年。<a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/1803.10122">原始预印本</a> · <a target="_blank" rel="noopener noreferrer" href="https://worldmodels.github.io/">作者交互论文，重点看 Car Racing</a> · <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/1809.01999">NeurIPS 2018 会议版本</a>，后者改题为《循环世界模型促进策略进化》。这一讲按原始作者网页解读，不把两个版本算成两项独立研究。</p>
+<h3 id="unit-3-先在纸上试一次同一个画面两种未来">先在纸上试一次：同一个画面，两种未来</h3>
+<p>屏幕上有一个滑块，当前都在横坐标 2。你按下“保持”，下一刻它在哪里？如果你不知道滑块刚才往哪边动，这道题信息不足。用课堂简化模型：时间间隔取 1，保持表示不改变速度，先更新速度，再移动。</p>
+<div class="tablebox"><table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>上一帧位置</th>
+<th>当前帧位置</th>
+<th>推断速度 v</th>
+<th>动作 a</th>
+<th>下一位置 x′ = x + v + a</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>2</td>
+<td>+1</td>
+<td>0</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td>2</td>
+<td>−1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<p>只看单帧，两个样本的输入都等于 2，监督标签却分别为 3 和 1。若两种情形等概率，最小化均方误差的单点预测是 2，偏偏哪条轨迹都不会到 2。模型可以学到两个可能结果的分布，但只有补充历史证据，才能判断当前属于哪一条分支。</p>
+<p><strong>记住三个对象</strong>：环境状态 s 是滑块真正的位置和速度；观测 o 是屏幕截图；潜在表示 z 是网络从截图里提取的数。z 不保证恰好能分解成位置和速度，更不等于真状态。把 z 连同历史摘要一起交给决策器，才有机会分辨刚才那两种运动。</p>
+<h3 id="unit-3-摘要导译让三个小问题各归其位">摘要导译：让三个小问题各归其位</h3>
+<p>作者让视觉网络把画面变成紧凑向量，再让循环网络学习这些向量随动作如何演变。这样，决策部分可以很小，专门处理“接下来做什么”。论文还研究了另一种训练方式：让控制器在学出的模拟环境中获得练习，再回原环境检查表现。模型学得像不像真实环境，最终要看它能否帮助决策。</p>
+<h3 id="unit-3-看懂-vmc-三块再看代码">看懂 V、M、C 三块，再看代码</h3>
+<ol type="1">
+<li><strong>V，视觉表示。</strong> 变分自编码器 VAE 从图像预测一个分布，采样获得 z，再尝试还原图像。重建项鼓励保留图像信息，KL 正则使编码分布别随意散开。重建清楚不代表保留了任务线索：小到只占一个像素的目标，也许比整片背景重要。</li>
+<li><strong>M，时间记忆。</strong> 循环网络把过去的表示和动作压进隐藏状态 h。给定当前 z、历史与动作，它用混合密度网络预测下一潜向量的分布。你学过高斯分布，可以把它想成“几个高斯各自有中心和宽度，另有一组权重指示该采哪一个”。分布能保留多种可能性，而不是强迫模型报一个折中点。</li>
+<li><strong>C，控制器。</strong> 输入 z 和 h，产生动作。作者在赛车任务里用很小的线性控制器，以一整局的回报评价参数，再用 CMA-ES 进化搜索更新候选参数分布。这里的进化搜索优化的是<strong>控制器参数</strong>，下一讲 PlaNet 的搜索优化的是<strong>此刻的动作序列</strong>。</li>
+</ol>
+<pre class="text"><code>截图 oₜ → V → zₜ ──┬── 与 hₜ 一起交给 C → 动作 aₜ → 原环境
+                   └── 与 hₜ、aₜ 交给 M → 新记忆与下一潜变量的分布</code></pre>
+<p><strong>为什么叫模型？</strong> 真正关键的是它支持假设：“如果按这个动作，接下来可能怎样？”仅有编码器，最多把现在压得很小；多了动作条件转移，才有条件比较不同选择。能想象不表示它一定会在执行时搜索多条计划。</p>
+<h3 id="unit-3-核对原文把三行放在一起读">核对原文：把三行放在一起读</h3>
+<p>作者在 CarRacing-v0 收集 10,000 条随机轨迹用于学习表示与动力学；图像缩放到 64×64，编码为 32 维 z。下表是作者网页列出的 100 次随机测试回报，保留原文的 ± 写法，不将它自行解释成置信区间。</p>
+<div class="tablebox"><table>
+<thead>
+<tr class="header">
+<th>控制器能看到什么</th>
+<th>回报</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>只有当前 z</td>
+<td>632 ± 251</td>
+</tr>
+<tr class="even">
+<td>只有当前 z，但给控制器增加隐藏层</td>
+<td>788 ± 141</td>
+</tr>
+<tr class="odd">
+<td>当前 z 与循环记忆 h</td>
+<td>906 ± 21</td>
+</tr>
+</tbody>
+</table></div>
+<p>相对第一行，第三行均值高 274；相对第二行，高 118。第二行告诉你，增加控制器容量本身也会改变得分。第三行的结果支持这套系统利用历史信息，不能单凭三行就证明所有增益都来自预测、或者所有任务都需要同样的记忆。<strong>赛车任务是在原模拟器中评估并优化控制器的</strong>，不要把论文另一个在学习模型内练习的实验套过来。</p>
+<h3 id="unit-3-两道自测">两道自测</h3>
+<ol type="1">
+<li>两条轨迹当前像素相同，未来一个向左一个向右。把 VAE 的编码维度从 32 增到 512 能根治吗？</li>
+<li>如果同一张图、同一段历史下仍有随机分叉，添加更多历史一定能消除预测误差吗？</li>
+</ol>
+<p><strong>答案。</strong> ① 不能凭空恢复输入中不存在的速度证据；可对比单帧、叠帧和带记忆模型。② 不一定。真实随机性留在条件分布里；应检查分布是否校准，而非只要求单一路径命中。上面的滑块不含随机性，所以给足历史才会恰好解决。</p>
+<h3 id="predictive-state">换个角度：为什么隐状态不是越大越好？</h3><p>想象压缩赛车画面。若只剩车道中央的像素，压缩率极高，却分不清车头朝左还是朝右。若保留全部像素，网络可能花大量容量复现天空。工程上先给两段历史配上同一个候选动作，问它们在任务相关后果上能否区分：相同转向后的偏离、碰撞分布不同，就不应合并。只比较当前帧的重建误差会漏掉这个错误。</p><p>用一只混合密度头把「两个峰」落实：输出归一化权重 π，两个均值 μ 和正标准差 σ。给下一帧隐变量 z′ 的密度为 Σᵢ πᵢ N(z′; μᵢ, σᵢ²)。训练时最小化 −log 这个总密度，而不是先把 μ 平均再算误差。推演时先抽一个分量，再在该分量里采样。多峰可能来自遮挡，也可能来自真实随机性；仅凭多峰看不出是哪一种。</p><div class="chapter-end screenonly"><div class="choices"><a data-flow href="#belief">← 先验与后验</a><a data-flow href="#foundations-2">接着读 · PlaNet →</a><label><input type="checkbox" data-save="foundations-1">收藏</label></div><details><summary>写下思路或保留一个问题</summary><label>World Models · 本地自动保存<textarea data-note="foundations-1" maxlength="5000" rows="4"></textarea></label><div class="choices"><button data-ask="foundations-1">整理提问文本</button><a href="#records">查看记录</a></div><textarea aria-label="可手动复制的提问" readonly hidden rows="5"></textarea></details></div><aside class="yc-case" id="yc-depth-foundations-1"><span class="yc-tag">推演室 · 可复算的教学例，不是论文实测</span><h3>两个一样的小球，为什么要预测分布而不是平均帧？</h3><p>球正穿过黑幕。黑幕中只有两条互斥轨道：揭幕时横坐标 X 为 −2 或 +2 米，各半。把模型输出压成单个数 m 时，平方误差风险为 [(m+2)²+(m−2)²]/2=m²+4，在 m=0 时最小。但现实里中间没有轨道。误差小不等于预测样本像真的；最小化平均像素误差会把互斥结果叠起来。</p><p>保留两条分支后才能回答「球会不会经过右端的按钮」。阈值 X&gt;1 的真实概率是 0.5；先取均值再作判断得到 0。这就是先对每个未来作非线性判断再平均，与先平均未来再判断的区别。若把右轨概率改到 0.8，均值 1.2 又会让确定性模型报出 100%，方向反过来。即使采样正确，这个例子也没说明神经模型学到了正确概率：要拿未见回合按频率对照。</p><details><summary>看可运行的 Python 3 与结果</summary><pre><code>for p in (.5,.8):
+    x = (-2,2); w=(1-p,p)
+    mean=sum(a*b for a,b in zip(x,w))
+    print('均值',round(mean,2),'按均值判断',int(mean&gt;1),'事件概率',p)</code></pre><p>代码从头运行的逐项输出：</p><div class="yc-trace">均值 0.0 按均值判断 0 事件概率 0.5
+均值 1.2 按均值判断 1 事件概率 0.8</div></details></aside><aside id="wm-cell-foundations-1" aria-label="用掉帧轨迹重走 V、M、C 的训练与执行" style="border-left:4px solid #187361;padding:.7rem 1rem;margin:1rem 0;overflow-wrap:anywhere"><p><small>完整讲堂 · 原创推演</small></p><h3>用掉帧轨迹重走 V、M、C 的训练与执行</h3><p>原课解释记忆为何有用，下面再把“学好像素”和“学对状态”分给不同训练阶段，并用一个反例说明在错误模拟器里训练得更久为何反而更差。</p><details><summary>逐段读原理、手算、原文证据和实现</summary><div id="wm-paper-60-problem"><h4>同一张图该向相反方向按键｜为什么解码清晰还不够？</h4><p>一辆桌面小车滑经原点。训练集中有一半正从左向右，另一半从右向左。这两张照片一模一样；要尽快停在原点，第一种要向左刹，第二种要向右刹。给网络更高分辨率不会创造速度信息；若保存上一帧，x_t−x_{t−1}便能区分。这个小反例解释了论文的V（单帧视觉）、M（循环记忆/随机动态）、C（低维控制）为什么不是三份重复工作。就算V能精确重画位置，还是没有在一帧里看见速度。</p></div><div id="wm-paper-60-mechanism"><h4>三套参数如何学｜有一项根本不靠逐帧标签</h4><p>V用变分自编码器把画面编码为潜分布，取z=μ+σε, ε来自标准正态；解码希望还原图像，潜变量还要受先验正则约束。M依赖z、上一步记忆与动作，输出下一z的混合高斯参数和新记忆；用真实序列训练时最大化观察到下一z的对数似然。若未来有两种模式，用均值代替两个峰会造出两种世界都不会出现的位置。C吃[z,h]，线性投影/按动作空间作变换产生行为；论文在外循环按整段回报比较控制器参数，并非拿一个人工“正确转向”逐帧监督。</p><p class="math">等权混合的两模式例：p(z&#x27;)=.5 N(−1,.2²)+.5 N(+1,.2²)。均值0不是第二步应当采样的“典型”位置。只回归均值与预测分布是两道题。</p><p>赛车场是拿真实模拟器回报搜索控制器参数；另一个演示用学习到的模拟器来训练再转回真实环境。把前者成绩说成全是“梦里练出来的”就混了实验。两者都要用真轨迹学环境模型；“在梦中优化某个策略”不是从零不接触真环境。</p></div><div id="wm-paper-60-trace"><h4>走一趟V→M→C｜同一帧的梦和现实为何不同？</h4><p>在教学世界，V把照片压成中心x=0。M保存上一帧x_prev；设h=x−x_prev=±1。C选动作a=−sign(h)，真实一拍后的x&#x27;=x+.5h+.5a，能让两个案例都停在0。只给x的策略面对同图只能做同一决定：若总向左，对右行者正确，对左行者却到−1；若动作可连续，均方最优是静止，两个末距都.5。真动态线性是教学设定，原M是可学习的循环混合密度网络。</p><p>另建一个交叉口模拟梦中投机。安全路线固定回报1，捷径正常回报4、失误−8。真实失误概率.35，则捷径期望4−12×.35=−.2；梦若只见少数失误并估p=.05，会预测3.4、强烈选择捷径，真测反输安全路线。阈值p=.25时两路平手。论文通过改变混合采样温度调节虚拟环境变化程度；不是直接把失误概率旋钮设真实。两类教学例串起来：记忆解决可辨性，温度与覆盖问题解决模型偏差，不可互代。</p></div><div id="wm-paper-60-experiment"><h4>如何读温度消融｜梦中最高分为什么需要警惕？</h4><blockquote><p>证据。 赛车表1，100 次随机试验，只有 z 是 632±251，加隐藏层 788±141，z+h 为 906±21。表2更关键：生成温度 0.10 时虚拟生存步数 2086±140，真实仅 193±58；温度 1.15 时虚拟 918±546，真实反升到 1092±556。温度改变虚实偏差，不是越高越好；原文对简单场景的结果不能外推为可靠模拟现实。</p></blockquote><p>对给定混合权重π，温度可以作用于离散混合概率，使π_i^(1/T)归一化；还可影响连续采样尺度。教学程序只展示离散一项，原程序的每一维处理需跟随实现。T接近0时偏向最常见模式，梦中挑战少、均值高，策略学会利用遗漏；T过大又可能模拟不真实。用独立真实种子评价，在梦中挑一百个策略再只汇报最佳梦分，没有测泛化。</p></div><div id="wm-paper-60-reproduce"><h4>从二峰分布到实际控制｜把每一项输出对上概念</h4><h5>独立运行｜Python 3 标准库</h5><pre><code>from math import sqrt,pi,exp
+def dens(z):return sum(.5*exp(-.5*((z-m)/.2)**2)/(.2*sqrt(2*pi)) for m in [-1,1])
+print(&quot;p at mean and mode&quot;,dens(0),dens(1))
+for v in [-1,1]:print(&quot;v, no-memory, memory endpoints&quot;,v,.5*v,.5*v+.5*(-v))
+for risk in [.05,.25,.35]:print(&quot;risk&quot;,risk,&quot;shortcut&quot;,round(4-12*risk,2),&quot;safe&quot;,1)
+for t in [.5,1,2]:
+ w=[p**(1/t) for p in [.9,.1]];print(&quot;T&quot;,t,&quot;rare mixture weight&quot;,round(w[1]/sum(w),4))
+assert dens(0)&lt;dens(1) and 4-12*.35&lt;1</code></pre><details><summary>展开已运行的输出与核对</summary><pre>p at mean and mode 7.433597573671489e-06 0.9973557010035817
+v, no-memory, memory endpoints -1 -0.5 0.0
+v, no-memory, memory endpoints 1 0.5 0.0
+risk 0.05 shortcut 3.4 safe 1
+risk 0.25 shortcut 1.0 safe 1
+risk 0.35 shortcut -0.2 safe 1
+T 0.5 rare mixture weight 0.0122
+T 1 rare mixture weight 0.1
+T 2 rare mixture weight 0.25</pre></details><p>复现实验分两条：相同真实轨迹训练V/M，固定控制器结构比较z-only与z+h；再固定V/M，改变生成温度，在每组梦境独立搜索C，并在相同预留真起点比较。报告真实交互数、梦步数和每个种子回报，另记终止事件是否建模；若模型永不预测结束，最优“活得久”可能毫无意义。先运行无图像教学版，只有它通过才接入VAE。</p></div><div id="wm-paper-60-transfer"><h4>新房间墙上有闪灯｜怎样辨清记忆到底存了什么？</h4><details><summary>闪灯频率和速度在训练时总一致，控制器拿高分，你如何验证h真反映运动？</summary><p>做一组固定物理轨迹、独立打乱灯频，另一组固定灯频但反转运动；前者不应使刹车反向，后者应该。再切断h并保持相同模型动作预算，对每个成对案例看哪项改变决定。若看起来只用了闪灯，则更大记忆不叫修复，应采集打破捷径的数据。</p></details></div></details><h4>换一个场景再走一次</h4><p>仓库小车两个隐藏模式“轻/重”在静止时外观相同。同样发单位推力，轻车下帧 x 增1、重车增0.5；预算两步，必须在末端位移1.5，动作只许每步取0或1。任何控制器都能靠记忆确保准确到达吗？</p><details><summary>解法、诊断与不成立的条件</summary><p>枚举可达位移：轻车两步只能到 0、1、2，重车只能到 0、.5、1。目标1.5对两种都不可达，故即使给出真实模式和完美 M 也做不到。这与看清模式不同：给第一步施推的读数，模式可以识别，但已花一次控制预算。若改目标为1，两步计划先推一次，轻车已到、重车再推一次，反馈能达到；盲目照搬固定两步方案则不能同时成功。这一对设置区分了可观测、可控和预算三种失败。</p></details></aside></section><section class="book lesson" id="foundations-2"><div class="paper-meta"><span class="labtag">经典决策模型 · 论文精读 02</span><label class="subtle"><input type="checkbox" data-mark="foundations-2"> 标记已读</label></div><h2>PlaNet｜从一张照片出发，先在脑中试几条路</h2><p><strong>题名中译</strong>：《从像素中学习用于规划的潜在动力学》。Danijar Hafner 等，ICML 2019。<a target="_blank" rel="noopener noreferrer" href="https://proceedings.mlr.press/v97/hafner19a.html">正式会议页面</a> · <a target="_blank" rel="noopener noreferrer" href="https://proceedings.mlr.press/v97/hafner19a/hafner19a.pdf">正文 §2–4、图 4 与表 1</a>。这里的 planning 是在做动作前比较未来，不是让模型写一份文字计划。</p>
+<h3 id="unit-4-摘要导译预测时不必把电影画出来">摘要导译：预测时不必把电影画出来</h3>
+<p>从图像直接学控制，难点在于如何让预测经过好几步仍能支持决策。PlaNet 在潜在空间里结合确定性记忆和随机状态，同时学会预测观察与奖励。执行时，规划器使用这个模型反复试动作序列，比较回报后只迈出第一步。作者也提出跨越多步的潜在训练目标，用于研究怎样约束远期预测。</p>
+<h3 id="unit-4-从你学过的条件概率认识-rssm">从你学过的条件概率认识 RSSM</h3>
+<p>RSSM 即循环状态空间模型。把潜在状态拆作两部分：h 是递归维护的记忆，z 是随机潜变量。以下统一采用课堂记号；t 时刻收到观测，再选动作。</p>
+<pre class="text"><code>hₜ = f(hₜ₋₁, zₜ₋₁, aₜ₋₁)      把上一步压进确定性记忆
+先验 p(zₜ | hₜ)                 还没看新帧时的预测
+后验 q(zₜ | hₜ, oₜ)             看见新帧后对当前状态的估计
+(hₜ, zₜ) → 图像、奖励预测        提供学习信号</code></pre>
+<p>“后验”是学到的近似推断分布。比如先验认为滑块在左、右的概率是 0.6、0.4，传感器读到“右”，该读数在真实左、右时出现的概率分别为 0.1、0.9。按贝叶斯公式，右侧的后验概率是 0.4×0.9 ÷ (0.6×0.1+0.4×0.9) ≈ 85.7%。这是离散教学类比，神经网络不必真的逐项套这个公式。</p>
+<p><strong>训练为什么不能只重建？</strong> 若 z 完全靠看图获取，模型独自往前走时就失去拐杖。训练用图像和奖励预测误差保留信息，再以 KL 项约束先验接近看过观测的后验。论文的 latent overshooting 把比较延伸到多步：从较早状态出发，给定中间动作一路预测，再与终点的后验比较。它是一种可研究的训练约束，不是“所有模型都必须加”的定律。</p>
+<h3 id="unit-4-手算一轮交叉熵法-cem">手算一轮交叉熵法 CEM</h3>
+<p>换成简化滑块，<strong>本题没有惯性</strong>：x′=x+a，起点 1，目标 4。每步奖励 r=−|4−x′|，看两步，不折扣。任务允许连续动作，表中四条是教学采样。</p>
+<div class="tablebox"><table>
+<thead>
+<tr class="header">
+<th>候选</th>
+<th>位置变化</th>
+<th>两步奖励</th>
+<th>总和</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>(1,1)</td>
+<td>1→2→3</td>
+<td>−2，−1</td>
+<td>−3</td>
+</tr>
+<tr class="even">
+<td>(1,0)</td>
+<td>1→2→2</td>
+<td>−2，−2</td>
+<td>−4</td>
+</tr>
+<tr class="odd">
+<td>(0,1)</td>
+<td>1→1→2</td>
+<td>−3，−2</td>
+<td>−5</td>
+</tr>
+<tr class="even">
+<td>(−1,1)</td>
+<td>1→0→1</td>
+<td>−4，−3</td>
+<td>−7</td>
+</tr>
+</tbody>
+</table></div>
+<p>回报越大越好。保留前两条，按每个时间位置分别取精英样本均值，得到 (1, 0.5)。若按总体方差估计，两个位置的标准差是 0、0.5。第一维已经坍缩，这反映了课堂样本太少；实际实现可考虑方差下限等策略，但不要把这个补丁当论文的实验设置。继续从更新后的分布采样、打分、重拟合，最后只执行第一步的均值。</p>
+<p><strong>为什么不一次执行完整段？</strong> 假设滑块实际只到 1.6，原先预计到 2。新观测已让第二步的起点变化；先估计新状态再规划，能让这一次误差不至于一直传下去。这叫滚动时域控制，也称模型预测控制 MPC。搜索期间，未来那张真实图还没出现，只能走先验；每执行一步后，才得到新观测做后验更新。</p>
+<h3 id="unit-4-表-1样本效率和最终分数是两件事">表 1：样本效率和最终分数是两件事</h3>
+<p>论文报告像素输入下的平均最终回报，表注为 5 个种子、10 条轨迹。D4PG 数值来自论文引用的既有结果。</p>
+<div class="tablebox"><table>
+<thead>
+<tr class="header">
+<th>方法</th>
+<th style="text-align: right;">训练回合</th>
+<th style="text-align: right;">Cheetah Run</th>
+<th style="text-align: right;">Finger Spin</th>
+<th style="text-align: right;">Walker Walk</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>PlaNet</td>
+<td style="text-align: right;">1,000</td>
+<td style="text-align: right;">662</td>
+<td style="text-align: right;">700</td>
+<td style="text-align: right;">951</td>
+</tr>
+<tr class="even">
+<td>D4PG</td>
+<td style="text-align: right;">100,000</td>
+<td style="text-align: right;">524</td>
+<td style="text-align: right;">985</td>
+<td style="text-align: right;">968</td>
+</tr>
+</tbody>
+</table></div>
+<p>PlaNet 在 Cheetah 得分更高，在 Finger 明显更低。100,000÷1,000=100 只是两行训练预算之比。表中另列的效率增益，是作者从曲线估计对照方法要用多少回合达到 PlaNet 的目标分数。两者不能互换，且环境交互少也不等于部署延迟短。</p>
+<h3 id="unit-4-两道自测">两道自测</h3>
+<ol type="1">
+<li>若每轮采样 100 条、每条滚动 12 步、共 5 轮，单次决策要预测多少个状态转移？真实环境前进几步？</li>
+<li>给搜索器输入未来的真实视频帧会怎样？</li>
+</ol>
+<p><strong>答案。</strong> ① 100×12×5=6,000 个候选转移，可并行，非 6,000 次串行调用；原环境只走 1 步。② 会泄漏未来信息。允许的是执行后读回新观测，不是提前用尚未发生的图像给候选纠偏。</p>
+<h3 id="kl">网络怎样学会闭眼预测？</h3><p>把先验想成闭眼学生 p，后验想成看过下一帧的助教 q。若只看重建，助教可以从下一帧抄答案，闭眼学生永远不进步；若只要求两者一致，同时永远输出均匀分布也能交差。因此训练把重建、奖励等预测任务与两者的分布差距放在一起。想象未来只能用闭眼学生；一旦有了真实观测，才让助教纠正。</p><div class="formula">KL(q‖p) = Σ qᵢ log(qᵢ/pᵢ)<br>q = (0.8, 0.2)，p = (0.5, 0.5)<br>0.8 ln 1.6 + 0.2 ln 0.4 ≈ 0.193 纳特</div><p>这个方向按照看过数据后的概率加权。p 若把 q 认为可能的事情判作绝不可能，会有无穷代价。这里用两类别解释，不是说 PlaNet 只用两类。进一步做多步预测时，每多走一步就少一次真图纠偏；这正是论文用多步隐状态约束试图处理的部分。</p><div class="chapter-end screenonly"><div class="choices"><a data-flow href="#foundations-1">← World Models</a><a data-flow href="#foundations-3">接着读 · DreamerV3 →</a><label><input type="checkbox" data-save="foundations-2">收藏</label></div><details><summary>写下思路或保留一个问题</summary><label>PlaNet · 本地自动保存<textarea data-note="foundations-2" maxlength="5000" rows="4"></textarea></label><div class="choices"><button data-ask="foundations-2">整理提问文本</button><a href="#records">查看记录</a></div><textarea aria-label="可手动复制的提问" readonly hidden rows="5"></textarea></details></div><aside class="yc-case" id="yc-depth-foundations-2"><span class="yc-tag">推演室 · 可复算的教学例，不是论文实测</span><h3>在线规划为什么只执行第一个动作？</h3><p>小车离站台还有两格，规划器每次只向前搜两步。动作 0 表示停、1 表示前进；终点代价是距离的平方，每次前进另收 0.1。令 x 为当前位置，a0、a1 为两次动作，合起来就是 J(x,a0,a1)=(x+a0+a1−2)²+0.1(a0+a1)。初始位置 0 时，序列(1,1)代价 0.2，小于(1,0)的1.1。注意候选并非两条真实平行宇宙，只是同一个模型中算出的分数。</p><p>现在第一步遇到顺风，多走一格，传感器报 x=2。若死守旧序列，再走一步，离目标反而远了一格；重新规划则会选停。这解释了模型预测控制的「滚动」：模型在一次选择内部作开环展开，系统在真实步之间靠新观测闭环。候选越多只能减轻搜索不足；若位置传感器系统偏移，扩展候选不能改正状态估计。</p><details><summary>看可运行的 Python 3 与结果</summary><pre><code>from itertools import product
+def rank(x):
+    return sorted(((x+sum(a)-2)**2+.1*sum(a),a) for a in product((0,1),repeat=2))
+print('初始',rank(0)); print('观测到2',rank(2))</code></pre><p>代码从头运行的逐项输出：</p><div class="yc-trace">初始 [(0.2, (1, 1)), (1.1, (0, 1)), (1.1, (1, 0)), (4.0, (0, 0))]
+观测到2 [(0.0, (0, 0)), (1.1, (0, 1)), (1.1, (1, 0)), (4.2, (1, 1))]</div></details></aside><aside id="wm-cell-foundations-2" aria-label="从隐状态的信念到下一次真实观测" style="border-left:4px solid #187361;padding:.7rem 1rem;margin:1rem 0;overflow-wrap:anywhere"><p><small>完整讲堂 · 原创推演</small></p><h3>从隐状态的信念到下一次真实观测</h3><p>原课说明潜动力学，下面追踪前一帧的后验怎样变成想象先验，并在执行首动作后以一次真实读数重新规划。</p><details><summary>逐段读原理、手算、原文证据和实现</summary><div id="wm-paper-61-problem"><h4>为什么不先画出未来再挑？｜观察、状态、信念要区分</h4><p>你看到滚珠从拐角处冒出一半，还不知道它在左槽还是右槽。每一次规划都先把每种可能的未来重新画成图片，再识别回报，既贵又可能在画面中抹掉决定得分的小特征。PlaNet把记忆和不确定性保存在隐空间，就在那里模拟动作和奖励；训练时的像素还原对“学出含足够信息的状态”很有用，规划时却不必画图。即使最可能的槽位是左，也不表示右的概率为零，代价敏感时尤其不能拿单个猜测代替信念。</p></div><div id="wm-paper-61-mechanism"><h4>RSSM里谁看到了新图片？｜先验预测和后验校正</h4><p>确定性h负责跨步携带信息（由上一h、随机状态和动作更新）；在不知道新观测时，由h给随机状态的先验p(s_t|h_t)。如果新真实图像o_t到来，再用q(s_t|h_t,o_t)得到后验。训练时从后验状态解码观测、拟合奖励，同时用KL约束后验与可用于想象的先验；否则后验只在见图时很好、关上图像的规划器却失明。多步overshooting是让滚动多步的先验也与后面已观测后验对应的附加目标，不是最终所有设置的必备条件。</p><p class="math">贝叶斯小例（展示后验为何会改变，不是论文网络必须显式用贝叶斯表）：先验p(左)=.6，p(亮|左)=.8，p(亮|右)=.2。看见亮，p(左|亮)=.48/(.48+.08)=.8571；看见暗则=.12/(.12+.32)=.2727。</p></div><div id="wm-paper-61-trace"><h4>一拍挑动作，两拍选计划｜哪条未来证据足以改变决定？</h4><p>报左成功+2、错−2，选安全退出得1。先验下报左期望.4&lt;1，亮灯后报左约1.4286&gt;1，暗灯后约−.909&lt;1。若想象中的亮灯本身来自模型采样，把它当成真实观测后验就会自欺：真正执行前的信息仍是先验。</p><p>转到可手算的两步位置规划：预测x_{t+1}=x_t+a_t，动作0或1，目标2；教学代价J=(x+a₀+a₁−2)²+.1(a₀+a₁)。x=0的四候选00、01、10、11代价4、1.1、1.1、.2。按代价与词典次序选前两11、01；将CEM抽样分布分解为两步独立Bernoulli，精英的a₀平均.5、a₁平均1，下一轮更常试后动。在这个二元教学版中一轮后取最佳候选首动作1（原论文用连续动作分布，并从精炼分布形成控制）。若真实物理将这一步带到了2而非预计1，新反馈下00代价0，11代价4.2，必须放弃旧计划的第二个1。每次用真图再规划才是模型预测控制。</p></div><div id="wm-paper-61-experiment"><h4>实际证据看哪些图｜规划、模型和探索谁的功劳？</h4><blockquote><p>证据。 式(4)、图2区分确定性记忆与随机状态；式(7)、图3的 latent overshooting 使隔多步预测的先验也向看到观测的后验靠拢，作者强调最终 RSSM 并不依赖这项正则。表1：图像任务 Cheetah Run，PlaNet 1,000 回合 662，D4PG 100,000 回合 524；Finger Spin 同列却是 700 对 985；所以不能写成“每项超过基线”。图5的随机采集和随机射击对照，分别检验数据覆盖和迭代搜索。</p></blockquote><p>若随机射击比迭代选精英差，先固定相同总模型调用数；否则多轮组可能只是算得更多。若随机采集轨迹分差，也不能直接说RSSM差：训练数据根本没覆盖高奖状态。诊断可把同一规划器依次接真动力学、学到的潜动力学、再接真实奖励/学到的奖励，通过哪次替换改变动作排名定位。</p></div><div id="wm-paper-61-reproduce"><h4>一次运行两种不确定性｜看不清和控制漂移不能混</h4><h5>独立运行｜Python 3 标准库</h5><pre><code>from itertools import product
+for likelihood in [(.8,.2),(.2,.8)]:
+ l,r=likelihood;p=.6*l/(.6*l+.4*r);print(&quot;posterior&quot;,round(p,4),&quot;bet value&quot;,round(4*p-2,4))
+def rank(x):
+ return sorted(((round((x+sum(a)-2)**2+.1*sum(a),4),a) for a in product([0,1],repeat=2)))
+r=rank(0);elite=[v for _,v in r[:2]]
+print(&quot;rank&quot;,r,&quot;elite means&quot;,[sum(k)/2 for k in zip(*elite)],&quot;replan&quot;,rank(2)[0])
+assert r[0][1]==(1,1) and rank(2)[0][1]==(0,0)</code></pre><details><summary>展开已运行的输出与核对</summary><pre>posterior 0.8571 bet value 1.4286
+posterior 0.2727 bet value -0.9091
+rank [(0.2, (1, 1)), (1.1, (0, 1)), (1.1, (1, 0)), (4.0, (0, 0))] elite means [0.5, 1.0] replan (0.0, (0, 0))</pre></details><p>把两段实验证据分开：第一段只检验观测校正与行动阈值；第二段用确定转移检验CEM重估和真实反馈重规划。落地可先在有真状态的桌面仿真验证计划，再把输入改成图像并记录先验/后验KL、单步回报误差及长程动作排名。按完整起点留出测试，固定环境交互与规划预算，把退化分成感知/模型/规划问题，而不是一律提高采样数。</p></div><div id="wm-paper-61-transfer"><h4>若奖励符号反了｜看起来稳定的模型何以一直走错？</h4><details><summary>同一套RSSM可以精确重画位置，但最优计划总是远离目标。怎么查？</summary><p>用真实奖励给同一批隐轨迹重新排序，若排名翻转先修奖励头或归一化；再把真实动态换入但保留模型奖励，区分动力学误差。最终回真实环境测目标距离，不能把重建分等同决策分。若真实奖励也偏好走远，检查任务定义与目标编码而非责怪RSSM。</p></details></div></details><h4>换一个场景再走一次</h4><p>小车须到 x=2，已在 x=1；下一步向前真实可能走0或2，或等待走0。若向前与等待均无立即奖励，终点损失为(x−2)²，两个动作的期望损失各是多少？为什么用平均位置排名会出错？</p><details><summary>解法、诊断与不成立的条件</summary><p>向前两种结果 x=1、3，各一半，两者均距目标1，故期望损失1；等待终点也是1，损失1。若用均值坐标，向前的期望位置正好2，会错误地记损失0。E[(X−2)²]=(E[X]−2)²+Var(X)，在这里漏掉的1恰是分叉造成的方差。增加动作代价.1，正确的期望损失会选等待，均值替代则仍选向前。记录样本轨迹后逐条算回报再平均，而非仅看平均轨迹。</p></details></aside></section><section class="book lesson" id="foundations-3"><div class="paper-meta"><span class="labtag">经典决策模型 · 论文精读 03</span><label class="subtle"><input type="checkbox" data-mark="foundations-3"> 标记已读</label></div><h2>DreamerV3｜能不能在想象中练熟，执行时直接行动？</h2><p><strong>题名中译</strong>：《通过世界模型掌握多样化控制任务》。Hafner 等，<a target="_blank" rel="noopener noreferrer" href="https://www.nature.com/articles/s41586-025-08744-2">Nature 2025 正式版</a> · <a target="_blank" rel="noopener noreferrer" href="https://danijar.com/project/dreamerv3/">作者项目与实验视频</a> · <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2301.04104">2023 年首发、2024 年修订的预印本</a>，预印本题名用的是“多样化领域”。以下训练超参数明确取自预印本 v2，不跨版本拼接。</p>
+<h3 id="unit-5-摘要导译把试错放在训练里">摘要导译：把试错放在训练里</h3>
+<p>DreamerV3 用观测学环境的变化规律，然后让策略在模型生成的轨迹中练习。它希望同一套算法配置能适应奖励量级、动作类型和视觉输入差别很大的任务。为此，作者把许多精力放在怎样表示数值、平衡训练信号和稳定优化上，而不只是换一个更大的预测器。</p>
+<h3 id="unit-5-三份作业三种学习信号">三份作业，三种学习信号</h3>
+<div class="tablebox"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>模块</th>
+<th>学什么</th>
+<th>靠什么判断学对了</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>世界模型</td>
+<td>给定潜状态和动作，接下来会发生什么</td>
+<td>真实轨迹中的观测、奖励、是否继续，以及先验与后验的一致性</td>
+</tr>
+<tr class="even">
+<td>Actor，策略</td>
+<td>在当前潜状态下，倾向选哪个动作</td>
+<td>想象轨迹中哪些选择比原来的价值估计更好</td>
+</tr>
+<tr class="odd">
+<td>Critic，价值</td>
+<td>从这里按当前策略走下去，能得到多少折扣回报</td>
+<td>多步奖励与后续估值组合成的训练目标</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>按执行顺序看一遍。</strong> 首先在环境采集轨迹并存入经验库。随机抽一段，用真实观测推断状态并训练世界模型。从若干看过真实数据的潜状态出发，策略选动作，模型产生新状态、奖励和继续信号；后面的观测不再来自真实环境。再用这些轨迹更新价值与策略。回到环境时，用新观测更新状态，并让策略直接选动作。循环进行，环境数据也会逐渐覆盖新区域。</p>
+<p>PlaNet 为<strong>眼前这一步</strong>搜索；Dreamer 把很多次试错的成果装进策略参数，下一次见到相似状态就可直接复用。这样摊薄了决策成本，但模型的系统性偏差也可能被策略学会。验证时一定要回原环境，不要用同一个模型同时当训练场和最终裁判。</p>
+<h3 id="unit-5-手算一次回报最后三步之后的价值算不算">手算一次回报：最后三步之后的价值算不算？</h3>
+<p>假设策略想象出三段奖励 1、2、0，折扣 γ=0.9，末尾状态的价值预测为 5。若任务还在继续，三步自举目标为：</p>
+<pre class="text"><code>G₃ = 1 + 0.9×2 + 0.9²×0 + 0.9³×5 = 6.445</code></pre>
+<p>末尾若是真终止，未来拿不到那 5，目标就只剩 2.8。<strong>想象截断不等于环境终止。</strong> 这也是为什么要学继续信号。课堂用固定三步便于手算，DreamerV3 实际组合多种预测长度，使用 λ-return。用简化时序写法，c 为能否继续的信号：</p>
+<pre class="text"><code>Gₜ = rₜ₊₁ + γ cₜ₊₁ [(1−λ) Vₜ₊₁ + λ Gₜ₊₁]</code></pre>
+<p>λ=0 更靠近一步自举；λ 接近 1 时更多采用后续采样奖励。若模型在很远处已把不存在的奖励编出来，增加想象长度反而会把错误加入目标。预印本 v2 <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2301.04104v2#page=21">超参数表</a> 中想象长度为 15，折扣对应的时间尺度约 333；前者是显式展开步数，后者描述远期奖励随时间衰减的尺度，二者并不矛盾。</p>
+<h3 id="unit-5-一个经常被忽略的难点奖励差一千倍怎么办">一个经常被忽略的难点：奖励差一千倍怎么办？</h3>
+<p>把回报约 1 的任务和回报约 1000 的任务都交给同一组训练设置，直接回归大数容易改变梯度量级。对称对数变换 symlog(x)=sign(x)·ln(1+|x|) 会把 1 映到约 0.693，1000 映到约 6.909，负数保留符号。它用于理解作者怎样压缩数值范围。还要区分价值预测的分桶表示与策略更新的回报归一化，不能把整套技术简化成“给环境奖励取一次对数”。</p>
+<h3 id="unit-5-怎样正确读超过-150-项任务">怎样正确读“超过 150 项任务”</h3>
+<p>正式论文报告同一套配置在超过 150 个任务上进行跨领域评估。<strong>统一超参数不等于一个训练好的模型零样本解决全部任务</strong>，也不等于每项任务都压过每个基线。作者项目页展示了从零开始、无人工示范或额外课程安排的采集钻石实验；展示视频的首次采集发生在约 3,000 万环境步。那是一段轨迹中的首次事件，不是跨种子的平均成功率。</p>
+<h3 id="unit-5-两道自测">两道自测</h3>
+<ol type="1">
+<li>上例若第三步终止，Critic 依然输出 5，要把 5 算进去吗？</li>
+<li>想象回报从 10 提到 25，原环境回报从 8 掉到 6，先怀疑什么？</li>
+</ol>
+<p><strong>答案。</strong> ① 不算，终止屏蔽自举。② 检查策略是否偏向模型高估的动作；在真实保留轨迹上按预测长度分段测误差，复核奖励和终止预测，再做短想象与长想象的原环境对照。仅看这两个均值，还不足以断定一定是哪一类误差。</p>
+<h3 id="lambda">截断之后，价值估计怎么参与每一步？</h3>
+<p>先把“世界结束了”和“我只模拟到这里”分开。结束后没有未来；截断时未来还在。想象奖励 1、2、0，折扣 0.9；评论家给后三个状态的价值 V₁=4、V₂=2、V₃=5。只信最近一步就是 1+0.9×4=4.6；把想象走完，末尾仍有未来价值时是 6.445。中间怎么办？从最后一格倒推，每次在评论家的估值和更长的目标之间混合。</p>
+<div class="formula">Gₜ = rₜ + 0.9 × cₜ × [(1−λ)Vₜ₊₁ + λGₜ₊₁]，末端 G₃=V₃</div>
+<p>这里 cₜ 表示走完第 t 个动作后是否继续。最后一步若终止，乘 0 会切掉尾部；不能把终止后的值偷偷算进来。</p><article class="experiment" id="returns"><h3>从右往左算一次回报</h3><div class="choices screenonly"><label>向更长模拟借多少 λ <input id="lam" type="range" min="0" max="100" value="50"><output id="lov"></output></label><label><input id="stop" type="checkbox">第三步后真的终止</label><button data-reset="returns">复原</button></div><div id="returns-table" aria-live="polite"></div><p>λ=0.5，未终止时依次是 4.5、4.925、5.01625。末端值只经多次混合传到前面；λ 越大，远处的错误也越容易传回来。这是简化标量算例，没模拟分布价值头或反向传播。</p></article><div class="chapter-end screenonly"><div class="choices"><a data-flow href="#foundations-2">← PlaNet</a><a data-flow href="#foundations-4">接着读 · MuZero →</a><label><input type="checkbox" data-save="foundations-3">收藏</label></div><details><summary>写下思路或保留一个问题</summary><label>DreamerV3 · 本地自动保存<textarea data-note="foundations-3" maxlength="5000" rows="4"></textarea></label><div class="choices"><button data-ask="foundations-3">整理提问文本</button><a href="#records">查看记录</a></div><textarea aria-label="可手动复制的提问" readonly hidden rows="5"></textarea></details></div><aside class="yc-case" id="yc-depth-foundations-3"><span class="yc-tag">推演室 · 可复算的教学例，不是论文实测</span><h3>想象回报如何把还没拿到的奖励带回来？</h3><p>只演两步，奖励 r0=0、r1=2，末状态价值 V2=4，中间估计 V1=1，折扣 γ=0.5。若只看一步，G0=r0+γV1=0.5。多看一步，G0=r0+γ(r1+γV2)=2。这两者一个太相信当前价值头，一个更依赖动力学和奖励头。λ 回报按 (1−λ)G一步+λG两步折中，此处 λ=0.5 给出 1.25。</p><p>这不是「演员看到了真实未来」。模型里若把末端价值高估 4，二步项传到起点多 γ²×4=1，再乘 λ 才影响此例中的总估计 0.5。改变折扣和展开长度会改变误差来源；请始终分别报告环境回报和模型内回报。例子用未变换的标量，演示回报递推，不是 DreamerV3 全套目标。</p><details><summary>看可运行的 Python 3 与结果</summary><pre><code>for v2 in (4,8):
+    g1=.5*1; g2=.5*(2+.5*v2)
+    print('末值',v2,'一步',g1,'两步',g2,'混合',.5*g1+.5*g2)</code></pre><p>代码从头运行的逐项输出：</p><div class="yc-trace">末值 4 一步 0.5 两步 2.0 混合 1.25
+末值 8 一步 0.5 两步 3.0 混合 1.75</div></details></aside><!--qdepth-embed:8-foundations-3--><details class="qdepth-inline" style="max-width:100%;min-width:0;overflow-wrap:anywhere;margin:1.3rem 0;padding:.7rem;border:1px solid #7ba99c;border-radius:.5rem"><summary><strong>展开完整讲堂：DreamerV3：把一个奖励换单位，策略应该反选吗？</strong></summary><p>这节将先验状态、真实观测校正、潜空间想象、价值训练与动作策略连成一条路，再检查 symlog 和两热编码解决什么、没解决什么。</p><p><a download="p08.html" href="data:text/html;base64,PCFkb2N0eXBlIGh0bWw+PGh0bWwgbGFuZz0iemgtQ04iPjxoZWFkPjxtZXRhIGNoYXJzZXQ9InV0Zi04Ij48bWV0YSBuYW1lPSJ2aWV3cG9ydCIgY29udGVudD0id2lkdGg9ZGV2aWNlLXdpZHRoLGluaXRpYWwtc2NhbGU9MSI+PHRpdGxlPkRyZWFtZXJWM++9nOmAmuadgOWkmuS4qumHj+e6p+eahOWlluWKse+8jOS4uuS7gOS5iOS4jeiDveWPquaKiuWIhuaVsOmZpOS7pTEwMO+8nzwvdGl0bGU+PHN0eWxlPip7Ym94LXNpemluZzpib3JkZXItYm94fWJvZHl7bWFyZ2luOjA7YmFja2dyb3VuZDojZjVmNGVkO2NvbG9yOiMxNzJkMzI7Zm9udDoxN3B4LzEuNzggc3lzdGVtLXVpLHNhbnMtc2VyaWZ9aGVhZGVyLG1haW4sZm9vdGVye21heC13aWR0aDo5MjBweDttYXJnaW46YXV0bztwYWRkaW5nOjE4cHggY2xhbXAoMTZweCw1dncsNjRweCl9aGVhZGVye2JhY2tncm91bmQ6IzEyM2I0MDtjb2xvcjojZjlmYWYzfWhlYWRlciBhe2NvbG9yOiNlN2ZmZTd9aGVhZGVyIHB7Y29sb3I6I2Q4ZThkN31tYWlue2JhY2tncm91bmQ6I2ZmZmVmOX1zZWN0aW9ue3BhZGRpbmc6MTZweCAwO2JvcmRlci1ib3R0b206MXB4IHNvbGlkICNjNmQyY2J9aDEsaDIsaDN7bGluZS1oZWlnaHQ6MS4zNX1oMXtmb250LXNpemU6Y2xhbXAoMjZweCw0dncsNDJweCl9aDJ7Y29sb3I6IzEyNTk0ZTtmb250LXNpemU6MS4zNXJlbX1oM3tmb250LXNpemU6MS4xcmVtfW5hdntkaXNwbGF5OmZsZXg7Z2FwOi42ZW07ZmxleC13cmFwOndyYXB9YXtjb2xvcjojMDc1ODRlO3RleHQtZGVjb3JhdGlvbi10aGlja25lc3M6MXB4O3RleHQtdW5kZXJsaW5lLW9mZnNldDozcHg7b3ZlcmZsb3ctd3JhcDphbnl3aGVyZX1wcmUsY29kZSwubWF0aHtmb250OiAuOTRyZW0vMS42IHVpLW1vbm9zcGFjZSxtb25vc3BhY2U7YmFja2dyb3VuZDojZWRmMmVkO3BhZGRpbmc6MTBweDtib3JkZXItcmFkaXVzOjZweDt3aGl0ZS1zcGFjZTpwcmUtd3JhcDtvdmVyZmxvdy13cmFwOmFueXdoZXJlfWRldGFpbHN7Ym9yZGVyOjFweCBzb2xpZCAjOWZiYWIwO2JvcmRlci1yYWRpdXM6NnB4O21hcmdpbjoxNHB4IDA7cGFkZGluZzo4cHggMTNweH1zdW1tYXJ5e2N1cnNvcjpwb2ludGVyO2ZvbnQtd2VpZ2h0OjcwMH1we21hcmdpbjouNjVlbSAwfS5ub3Rle2ZvbnQtc2l6ZTouODdyZW07Y29sb3I6IzQ5NjI1YX1mb290ZXJ7Zm9udC1zaXplOi44NXJlbX1ibG9ja3F1b3Rle2JvcmRlci1sZWZ0OjNweCBzb2xpZCAjNjhhODlkO3BhZGRpbmctbGVmdDoxNHB4O21hcmdpbi1pbmxpbmU6MH08L3N0eWxlPjwvaGVhZD48Ym9keT48aGVhZGVyPjxuYXY+PGEgaHJlZj0iLi4vdjIvd29ybGQuaHRtbCNkcmVhbWVydjNtYXN0ZXJpbmctZGl2ZXJzZS1kb21haW5zLXRocm91Z2gtd29ybGQtbW9kZWxzIj7ov5Tlm57ljp/orrrmlofor77jgIHlh7rlpITkuI7ml6flhoXlrrk8L2E+IDxhIGhyZWY9Ii4uL2luZGV4Lmh0bWwiPuWbm+e6v+eglOeptummlumhtTwvYT48L25hdj48cD7kuJbnlYzmqKHlnovnsr7orrIgwrcgMDggLyDljp/orrrmlofkuI7ni6znq4vmlZnlrablrp7pqozliIbliJc8L3A+PGgxPkRyZWFtZXJWM++9nOmAmuadgOWkmuS4qumHj+e6p+eahOWlluWKse+8jOS4uuS7gOS5iOS4jeiDveWPquaKiuWIhuaVsOmZpOS7pTEwMO+8nzwvaDE+PHA+RHJlYW1lclYz772cTWFzdGVyaW5nIERpdmVyc2UgRG9tYWlucyB0aHJvdWdoIFdvcmxkIE1vZGVsczwvcD48L2hlYWRlcj48bWFpbj48bmF2PjxhIGhyZWY9IiNwcm9ibGVtIj7otbfngrk8L2E+IDxhIGhyZWY9IiNtZWNoYW5pc20iPuWIu+W6pjwvYT4gPGEgaHJlZj0iI3RyYWNlIj7ml7bluo88L2E+IDxhIGhyZWY9IiNleHBlcmltZW50Ij7or4Hmja48L2E+IDxhIGhyZWY9IiNyZXByb2R1Y2UiPuWkjea8lDwvYT4gPGEgaHJlZj0iI3RyYW5zZmVyIj7ov4Hnp7s8L2E+IDwvbmF2PjxzZWN0aW9uIGlkPSJwcm9ibGVtIj48aDI+6LW354K5772c6Leo5Lu75Yqh5pe277yM5bC65bqm5LiO5L+h5Y+35pys6Lqr5aaC5L2V5YiG5byA77yfPC9oMj48cD7kuIDlsYDlpZblirEy5YiG77yM5Y+m5LiA5bGA57uZ5a6M5YWo55u45ZCM55qE5Yqo5L2cMjAwMOWIhuOAguacgOS8mOWKqOS9nOWPr+iDveS4jeWPmO+8jOW5s+aWueivr+W3ruOAgeair+W6puW5heW6puOAgeiuree7g+i/h+eoi+WNtOS4jeWuiOi/meadoeS4jeWPmOaAp+OAguWPjei/h+adpe+8jOS4gOmhueWHoOS5juaXoOS/oeWPt+eahOS7u+WKoeiLpeaKiuW+iOWwj+azouWKqOmZpOS7peabtOWwj+eahOagh+WHhuW3ru+8jOS5n+WPr+iDvemAoOaIkOW3qOWkp+S8quS8mOWKv+OAgkRyZWFtZXJWM+aDs+eUqOWQjOS4gOWll+iuvue9ruiuree7g+WkmuenjeS7u+WKoe+8jOWkhOeQhuWvueixoeWMheaLrOinhuiniS/mlbDlgLzovpPlhaXjgIHlm57miqXlu7rmqKHjgIHooYzkuLrmm7TmlrDkuI7ooajnpLrnuqbmnZ/jgILkuI3og73miorov5nkupvkuI3lkIzkvY3nva7nmoTlpITnkIbnroDlhpnmiJDigJzlvZLkuIDljJblpZblirHigJ3jgII8L3A+PHA+5oqK57O757uf5ouG5oiQ5Lik5Liq6Zet546v77ya55yf5Lqk5LqS5Lit5b6X5Yiw6KeC5rWL44CB5aWW5Yqx5LiO57uI5q2i77yb6KGo56S65qih5Z6L5a2m5YWI6aqML+WQjumqjOOAgeingua1i+S4juWlluWKseOAguaDs+ixoeS4reeUqOWtpuS5oOWIsOeahOWKqOWKm+WtpuS6p+eUn+WQjue7reeKtuaAge+8jOWlluWKseS4jue7p+e7reWktOe7meiuree7g+S/oeWPt++8jGNyaXRpY+aLn+WQiOW8leWvvOWQjueahOmVv+eoi+WAvO+8jGFjdG9y5Zyo5oOz6LGh6L2o6L+55LiK5pS5562W55Wl44CC5omn6KGM5pe255So55yf5a6e6KeC5rWL5pu05paw54q25oCB6ICM6Z2e5oqK5ZCI5oiQ5Zue5oql5b2T5L2c546w5a6e44CCPC9wPjwvc2VjdGlvbj48c2VjdGlvbiBpZD0ibWVjaGFuaXNtIj48aDI+5Yi75bqm772cc3ltbG9n44CBdHdvaG905LiO6YCG5Y+Y5o2i5LiN5piv5ZCM5LiA5Liq5q2l6aqkPC9oMj48cD5zeW1sb2coeCk9c2lnbih4KWxuKDErfHh8Ke+8jOaJgOS7peKIkjk54oaS4oiSbG4xMDDjgIEw4oaSMOOAgTk54oaSbG4xMDDvvJvotJ/lj7fkuI7pm7bngrnpg73kv53nlZnjgILlroPljovnvKnlpKfmlbDpl7TnmoTot53nprvvvIzkuI3mmK/miormiJDmnKwv5pS255uK6YO95Y+Y5q2j44CCdHdvaG905YiZ5piv5Zyo55u46YK75pSv5oyB54K56Ze05o+S5YC877ya5Zyo5bey5bGV5byA55qE56S65oSP5pSv5oyB54K5MOOAgTPjgIE45LmL6Ze06KGo6L6+55uu5qCHNe+8jOadg+mHjeS4uigwLC42LC40Ke+8jOWboOS4ui42w5czKy40w5c4PTXjgILnvZHnu5zovpPlh7rkuInkuKpsb2dpdOWQjuWBmuWIhuexu+S6pOWPieeGteOAguiLpemihOa1iyguMSwuNiwuMynvvIzmjZ/lpLE94oiSLjZsbi424oiSLjRsbi4z4omILjc4OO+8m+mihOa1i+acn+acmz0uMcOXMCsuNsOXMysuM8OXOD00LjLjgILkuqTlj4nnhrXmmK/mlbTkuKrliIbluIPnmoTmjZ/lpLHvvIzkuI3mmK/miorpooTmtYs15LiO55yf5a6eNeebtOaOpeS9nOWdh+aWueivr+W3ruOAgjwvcD48cD7npLrkvovmlK/mjIHngrnkuLrorrLop6PkurrkuLrmjIflrprvvJvljp/niYjlrp7pmYXlsIbnvZHmoLzluIPlnKjlj5jmjaIv5bGV5byA6L+H55qE5bC65bqm77yM5b+F6aG75qOA5p+l5omA6K+754mI5pys55qE5pSv5oyB54K544CBdHdvaG905o+S5YC85Y+K5pyf5pyb5Zyo5LuA5LmI56m66Ze06K6h566X77yM5LiN6IO95Zyo5bey5bGV5byA55qE56S65oSP572R5qC85LiK5Y+I6YCG5Y+Y5o2i5LiA5qyh44CC5Y2V57qv5bCGcmV3YXJk6Zmk5LulMTAw5peg5rOV5ZCM5pe26Kej5Yaz5bC+6YOo6Led56a76L+H5aSn44CB5YiG57G75YC85YiG5biD44CB6KGM5Li65qKv5bqm5oyv5bmF5ZKM56iA5pyJ5LqL5Lu255qE56iz5a6a5oCn44CCPC9wPjwvc2VjdGlvbj48c2VjdGlvbiBpZD0idHJhY2UiPjxoMj7ml7bluo/vvZzkuLrku4DkuYjljovnvKnlsLrluqblkI7ku43opoHkvLDlgLzlkozljLrliIbnu4jmraLvvJ88L2gyPjxwPuaehOmAoOS4pOatpeaDs+ixoe+8jM6zPS4544CBzrs9LjXvvIzmnKvnirbmgIHku7flgLxW4oKCPTTjgILnrKzkuozmraVy4oKBPTLkuJTnu6fnu63vvIzlm57miqXkuLoyKy45w5c0PTUuNu+8m+esrOS4gOatpXLigoA9MeOAgVbigoE9M++8jOWbnuaKpeS4ujErLjlbKDHiiJIuNSnDlzMrLjXDlzUuNl09NC44N+OAguiLpeesrOS6jOatpeaYr+e7iOatou+8jOW6lOWwhuWFtuacquadpemhueWFs+aOie+8jOesrOS6jOatpeWbnuaKpTLvvIznrKzkuIDmraXku4UzLjI144CC6L+Z5Liq5beu5p2l6Ieq5YGc5q2i5p2h5Lu277yM5LiN5piv6LCD6IqC5pWw5YC85bC65bqm44CC5oqKNC44N+WHj+WOu+agueeahFbigoDmiY3lvpfliLDnm7jlr7nkvJjlir/vvJvlm57miqXkuI3mmK/nrZbnlaXoh6rlt7HpgInnmoTmpoLnjofjgII8L3A+PHA+6Iul5Lu75Yqh5YaF5bmz5ruR5YiG5L2N6Leo5bqmU++8iOmrmOWIhuS9jeWHj+S9juWIhuS9je+8ieS4ujIw77yM5LyY5Yq/NOWPr+e8qeiHsy4y77yb5Y+m5LiA5Lu75Yqh6Leo5bqm5Y+q5pyJLjAy44CB5LyY5Yq/LjA077yM5LiN5bqU5pS+5aSn5oiQMuOAgueUqOWIhuavjW1heCgxLFMp5ZCO5LuN5pivLjA044CC6K6t57uD5Y6f5L2/55So6ZqP5pe26Ze05pu05paw55qE5YiG5L2N5bC65bqm77yb5oiR5Lus5Zu65a6a5pWw5YC85Y+q55yL5YiG5q+N5LiL6ZmQ44CC5Y+m5pyJ6KGo56S65L6nMSBuYXQgZnJlZSBiaXRz5ZKM5bCR6YeP5Z2H5YyA5re35ZCI77ya5L2O5LqO6ZiI5YC85pe2S0zpobnkuI3lho3pqbHkvb/lkI7pqozkuLrov73lhYjpqozogIzkuKLkv6Hmga/vvJvmr4/nsbvliqDlsJHph4/lnYfljIDotKjph4/kuLrmnoHlsI/mpoLnjofnlZnkvZnph4/jgILlroPku6zkuI3og73kv53or4HmqKHlnovlnKjmlrDliIbluIPpooTmtYvlj6/pnaDjgII8L3A+PC9zZWN0aW9uPjxzZWN0aW9uIGlkPSJleHBlcmltZW50Ij48aDI+6K+B5o2u772c5ou/5Yiw6ZK755+z77yM5Yiw5bqV6YeP5LqG5LuA5LmI77yfPC9oMj48YmxvY2txdW90ZT48cD7or4Hmja7kuI7ovrnnlYzjgILlvI8oMikoMynjgIEoNinigJMoMTEp5ZKMIEZpZy42IOWPr+mAkOmhuea1i++8m0ZpZy41IC8gUmVzdWx0cyDooajnpLrlnKjmnKzniYggTWluZVJMIOiuvuWumuS4re+8jOiuree7g+enjeWtkOWcqCAxMDBNIOeOr+Wig+atpeWGhemDveWPkeeOsOmSu+efs++8jFByZXZpb3VzIHdvcmsg5oqlIDEgR1BVIDkg5aSp5pivIE1pbmVjcmFmdCDlhbfkvZPov5DooYzvvIzkuI3mmK/miYDmnInku7vliqHmiJDmnKzjgILmlofkuK3ov5jnlKjkuoblt7LmnIkgYmxvY2stYnJlYWtpbmcg6KGM5Yqo6K6+572u44CB6YeM56iL56KR56iA55aP5aWW5Yqx77yM5LiN5piv5Y6f5aeL6ZSu55uY5o6n5Yi25LiL6Zu25Lq65bel57uT5p6E44CCRmlnLjYg5a656YeP5ZKM5Zue5pS+5q+U5L6L6LaL5Yq/5Y+q5a6e6K+B5ZyoIENyYWZ0ZXIg5LiOIERNTGFiIOagt+S+i+ebuOWFs+WunumqjO+8jOmdnuWFqOmihuWfn+WumuW+i+OAguato+aWhyBwNCDigJzlpZblirEgc3ltbG9nIHNxdWFyZWTigJ0g5qaC6L+w5LiOIHA3IOWlluWKsS9jcml0aWMg55SoIHN5bWV4cCB0d29ob3Qg55qE6K+m57uG5o+P6L+w55So6K+N5LiN5LiA77yb5aSN546w5Lul5YWs5byP5ZKM5a+55bqU5YWs5byA6YWN572u5Li65YeG44CCPC9wPjwvYmxvY2txdW90ZT48cD7lhYjmoLjlt7LlhazlvIDnmoTmlbDmja4v5ri45oiP5o6l5Y+j44CB5oiQ5Yqf5p2h5Lu244CB5aSW6YOo5oyH5a6a55qE6YeM56iL56KR5Y+K546v5aKD5q2l77yM5omN5q+U6L6D5piv5ZCm6YCC55So6L6D5bm/55qE57uT6K6644CC6Iul5LiA6aG55a6e6aqM5oql5ZGK5aSa5Liq56eN5a2Q5Zyo6K6t57uD5pyf6Ze06YO95pu+6L6+5oiQ77yM5LiN6IO96L2s6L+w5Li65q+P5qyh5omn6KGM6YO95oiQ5Yqf77yb6Iul5LiA5Liq5Zu+5Y+q5pS55Lik5Liq5Lu75Yqh55qE5a656YeP77yM5LiN6IO95YGH5a6a5omA5pyJ5Lu75Yqh5Zyo5ZCM5LiA5bC65bqm5LiL5ZCM5bmF5o+Q6auY44CC6KaB5q+U6L6D6Leo5aWW5Yqx6bKB5qOS5oCn77yM5Zu65a6a5ZCM5LiA5bqV5bGC5Lu75Yqh77yM5YiG5Yir5YGaw5cx44CBw5cxMDDjgIHliqDlhaXnqIDmnInlsJbls7DkuInnp43lubLpooTvvIznjq/looPmmK/lkKbnu5nnm7jlkIzmnIDkvJjmlL/nrZbpobvlhYjlhpnmuIXmpZrjgII8L3A+PC9zZWN0aW9uPjxzZWN0aW9uIGlkPSJyZXByb2R1Y2UiPjxoMj7lpI3mvJTvvZznnIvnrKblj7fjgIHmj5LlgLzkuI7lm57miqXlhbHnlKjkuIDmnaHorq3nu4PmoLfmnKw8L2gyPjxoMz7ni6znq4vov5DooYzvvZxQeXRob24gMyDmoIflh4blupM8L2gzPjxwcmU+PGNvZGU+ZnJvbSBtYXRoIGltcG9ydCBsb2csZXhwbTEsbG9nMXAsY29weXNpZ24saXNjbG9zZQpmb3IgeCBpbiAoLTk5LDAsOTkpOgogICAgcz1jb3B5c2lnbihsb2cxcChhYnMoeCkpLHgpO2Fzc2VydCBpc2Nsb3NlKGNvcHlzaWduKGV4cG0xKGFicyhzKSkscykseCkKdz0oMCwuNiwuNCk7ej0oMCwzLDgpO3A9KC4xLC42LC4zKQpwcmludCgmI3gyNzt0YXJnZXQsIHByZWQsIENFJiN4Mjc7LHN1bShpKmogZm9yIGksaiBpbiB6aXAodyx6KSksc3VtKGkqaiBmb3IgaSxqIGluIHppcChwLHopKSxyb3VuZCgtc3VtKGkqbG9nKGopIGZvciBpLGogaW4gemlwKHcscCkpLDQpKQpmb3IgY29udCBpbiAoMSwwKToKICAgIHRhaWw9MisuOSpjb250KjQ7cm9vdD0xKy45KiguNSozKy41KnRhaWwpCiAgICBwcmludCgmI3gyNzt0YWlsIGFuZCByb290JiN4Mjc7LHRhaWwscm91bmQocm9vdCwzKSkKcHJpbnQoJiN4Mjc7c2NhbGVkJiN4Mjc7LDQvbWF4KDEsMjApLC4wNC9tYXgoMSwuMDIpKTwvY29kZT48L3ByZT48ZGV0YWlscz48c3VtbWFyeT7lsZXlvIDlt7Lov5DooYznmoTovpPlh7rkuI7moLjlr7k8L3N1bW1hcnk+PHByZT50YXJnZXQsIHByZWQsIENFIDUuMCA0LjE5OTk5OTk5OTk5OTk5OSAwLjc4ODEKdGFpbCBhbmQgcm9vdCA1LjYgNC44Nwp0YWlsIGFuZCByb290IDIuMCAzLjI1CnNjYWxlZCAwLjIgMC4wNDwvcHJlPjwvZGV0YWlscz48cD7kvp3ku6PnoIHmiornuqbmnZ/mi4blvIDvvJrlhYjnlKjlj5jmjaLnoa7kv53iiJI5OeOAgTDjgIE5OeWPr+adpeWbnuaBouWkje+8m+WGjeWcqOekuuaEj+aUr+aMgeeCueS4iueUsTXmsYJ0d29ob3TmnYPph43vvIzmo4DpqozkuK3pl7Tnm67moIflupTnrYnkuo416ICM6Z2e5pyA6YK76L+R5pSv5oyB54K577yb5pyA5ZCO5LuO5Zue5pS+5pyr56uv5ZCR5YmN6K6h566XzrstcmV0dXJu44CC6Iul6K+v5oqK6aKE5rWL5ZCR6YePKC4xLC42LC4zKeW9k+agh+etvuadg+mHje+8jOS6pOWPieeGteS8muWPjei/h+adpe+8jOWcqOagh+etvumbtuamgueOh+WkhOWHuueOsOaXoOWumuS5ieOAguavj+asoeWunumqjOWPquaUueWPmOS4gOS4quaOp+WItumhue+8jOaOp+WItuWPsOWQjOaXtuiusOW9leaooeWei2xvc3PjgIHnrZbnlaXnhrXjgIHlpJbpg6jlm57miqXlj4rljp/ljZXkvY3lpZblirHjgII8L3A+PGJsb2NrcXVvdGU+PHA+5aSN546w44CC5pys5ZywIENyYWZ0ZXIg5oiWIERNQyBDb250cm9sIOS4pOaho+WlluWKsee8qeaUvu+8iMOXMS/DlzEwMO+8ie+8jDQg5LiqIHNlZWQg5q+U6L6D5Y6f54mI44CB56e76Zmk5b2S5LiA5YyW44CB5Y67IGZyZWUtYml0c++8iOWIhuWIq+WBmu+8ie+8jOiusOW9leWbnuaKpeabsue6v+OAgUtMIHNwaWtl44CB5q+P55m+5LiH546v5aKD5binL+avj+Wwj+aXtuaPkOWNh++8m+WFiOeUqOefreivhOS8sOivgeaYjuiDveWcqCA4IEdCIOi3keeos+OAguWOn+inhOaooSDkvZzogIXku5PlupMg6ZSBIGNvbW1pdCDkuI7lvJXnlKjniYjvvIzlnKjljZUgQTEwMCDpgJDnp43lrZDlpI3liLvlubbmjInln5/nmoTljp/njq/looPpooTnrpflpI3nrpflm74xLzUvNu+8m+ehruiupOmAiSBhclhpdiDov5jmmK8gTmF0dXJlIOeahOeJiOacrO+8jOWLv+aKiuS4pOeJiOS7u+WKoeaVsOOAgem7mOiupOmFjee9ruWSjOWfuue6v+S6kuaKhOOAgjwvcD48L2Jsb2NrcXVvdGU+PC9zZWN0aW9uPjxzZWN0aW9uIGlkPSJ0cmFuc2ZlciI+PGgyPui/geenu++9nOS7gOS5iOaXtuWAmeKAnOe7n+S4gOS4gOWll+i2heWPguKAneW6lOW9k+WkseeBte+8nzwvaDI+PGRldGFpbHM+PHN1bW1hcnk+6Iul5oqK5aWW5Yqx5pW05L2T5LmY5Lul4oiSMe+8jOaMieWIhuS9jei3qOW6pueahOato+WwuuW6puW9kuS4gOiDveWQpuS/neeVmeWOn+acgOS8mOWKqOS9nO+8nzwvc3VtbWFyeT48cD7kuI3ooYzjgILov5nmlLnlj5jkuobliqjkvZznmoTlgY/lpb3pobrluo/vvIznu53pnZ7ku4XmiorliIblgLzlhpnmiJDlj6bkuIDmraPljZXkvY3jgILlvZLkuIDlj6/mjqfliLbmm7TmlrDlpKflsI/vvIzkuI3lupTlj43ovazku7vliqHor63kuYnjgII8L3A+PC9kZXRhaWxzPjxkZXRhaWxzPjxzdW1tYXJ5PuS4gOS4que9leingeW3qOmineWlluWKseWNoOavlOS4jei2szUl77yM5YiG5L2N5bC65bqm5Yeg5LmO55yL5LiN5Yiw5a6D77yM6IO95o2u5q2k5Yig5Y675aWW5Yqx5ZCX77yfPC9zdW1tYXJ5PjxwPuS4jeihjOOAguWIhuS9jei3qOW6puWPquaOp+WItuabtOaWsOWwuuW6pu+8jOebruagh+WbnuaKpeS+neeEtuWMheWQq+S6i+S7tuOAguW6lOajgOmqjOWlluWKseWktOWwvumDqOaLn+WQiOOAgeeogOacieS6i+S7tuaKveagt+WPiuecn+eOr+Wig+aIkOWKn+eOh++8m+eos+WumueahOW9kuS4gOWMluabsue6v+S4jeaYr+aIkOWKn+eOh+absue6v+OAgjwvcD48L2RldGFpbHM+PC9zZWN0aW9uPjwvbWFpbj48Zm9vdGVyPjxwPuiuuuaWh+eJiOacrO+8mjxhIGhyZWY9Imh0dHBzOi8vYXJ4aXYub3JnL3BkZi8yMzAxLjA0MTA0djIiPmh0dHBzOi8vYXJ4aXYub3JnL3BkZi8yMzAxLjA0MTA0djI8L2E+44CC5pys6K6y5Z+65LqO5pen54mI5q2j5paH6ZiF6K+76K6w5b2V5ZKM5pys6L2u6YCQ6IqC5aSN5qC45Y6f6K6y44CB6YeN566X6K++5aCC5a6e6aqM77yb5LiN5oqK5a6D5YaZ5oiQ5YaN5qyh6YCa6K+75YWo56+H5Y+K6ZmE5b2V44CCPC9wPjwvZm9vdGVyPjwvYm9keT48L2h0bWw+">另存本讲完整互动版（无需网络）</a>。即使单独带走本文件，下文和可另存的互动版也都在这里。</p><div style="max-width:100%;overflow-x:auto;text-align:left"><div><h4>起点｜跨任务时，尺度与信号本身如何分开？</h4><p>一局奖励2分，另一局给完全相同的动作2000分。最优动作可能不变，平方误差、梯度幅度、训练过程却不守这条不变性。反过来，一项几乎无信号的任务若把很小波动除以更小的标准差，也可能造成巨大伪优势。DreamerV3想用同一套设置训练多种任务，处理对象包括视觉/数值输入、回报建模、行为更新与表示约束。不能把这些不同位置的处理简写成“归一化奖励”。</p><p>把系统拆成两个闭环：真交互中得到观测、奖励与终止；表示模型学先验/后验、观测与奖励。想象中用学习到的动力学产生后续状态，奖励与继续头给训练信号，critic拟合引导后的长程值，actor在想象轨迹上改策略。执行时用真实观测更新状态而非把合成回报当作现实。</p></div><div><h4>刻度｜symlog、twohot与逆变换不是同一个步骤</h4><p>symlog(x)=sign(x)ln(1+|x|)，所以−99→−ln100、0→0、99→ln100；负号与零点都保留。它压缩大数间的距离，不是把成本/收益都变正。twohot则是在相邻支持点间插值：在已展开的示意支持点0、3、8之间表达目标5，权重为(0,.6,.4)，因为.6×3+.4×8=5。网络输出三个logit后做分类交叉熵。若预测(.1,.6,.3)，损失=−.6ln.6−.4ln.3≈.788；预测期望=.1×0+.6×3+.3×8=4.2。交叉熵是整个分布的损失，不是把预测5与真实5直接作均方误差。</p><p>示例支持点为讲解人为指定；原版实际将网格布在变换/展开过的尺度，必须检查所读版本的支持点、twohot插值及期望在什么空间计算，不能在已展开的示意网格上又逆变换一次。单纯将reward除以100无法同时解决尾部距离过大、分类值分布、行为梯度振幅和稀有事件的稳定性。</p></div><div><h4>时序｜为什么压缩尺度后仍要估值和区分终止？</h4><p>构造两步想象，γ=.9、λ=.5，末状态价值V₂=4。第二步r₁=2且继续，回报为2+.9×4=5.6；第一步r₀=1、V₁=3，回报为1+.9[(1−.5)×3+.5×5.6]=4.87。若第二步是终止，应将其未来项关掉，第二步回报2，第一步仅3.25。这个差来自停止条件，不是调节数值尺度。把4.87减去根的V₀才得到相对优势；回报不是策略自己选的概率。</p><p>若任务内平滑分位跨度S（高分位减低分位）为20，优势4可缩至.2；另一任务跨度只有.02、优势.04，不应放大成2。用分母max(1,S)后仍是.04。训练原使用随时间更新的分位尺度；我们固定数值只看分母下限。另有表示侧1 nat free bits和少量均匀混合：低于阈值时KL项不再驱使后验为追先验而丢信息；每类加少量均匀质量为极小概率留余量。它们不能保证模型在新分布预测可靠。</p></div><div><h4>证据｜拿到钻石，到底量了什么？</h4><blockquote><p>证据与边界。式(2)(3)、(6)–(11)和 Fig.6 可逐项测；Fig.5 / Results 表示在本版 MineRL 设定中，训练种子在 100M 环境步内都发现钻石，Previous work 报 1 GPU 9 天是 Minecraft 具体运行，不是所有任务成本。文中还用了已有 block-breaking 行动设置、里程碑稀疏奖励，不是原始键盘控制下零人工结构。Fig.6 容量和回放比例趋势只实证在 Crafter 与 DMLab 样例相关实验，非全领域定律。正文 p4 “奖励 symlog squared” 概述与 p7 奖励/critic 用 symexp twohot 的详细描述用词不一；复现以公式和对应公开配置为准。</p></blockquote><p>先核已公开的数据/游戏接口、成功条件、外部指定的里程碑及环境步，才比较是否适用较广的结论。若一项实验报告多个种子在训练期间都曾达成，不能转述为每次执行都成功；若一个图只改两个任务的容量，不能假定所有任务在同一尺度下同幅提高。要比较跨奖励鲁棒性，固定同一底层任务，分别做×1、×100、加入稀有尖峰三种干预，环境是否给相同最优政策须先写清楚。</p></div><div><h4>复演｜看符号、插值与回报共用一条训练样本</h4><h5>独立运行｜Python 3 标准库</h5><pre><code>from math import log,expm1,log1p,copysign,isclose
+for x in (-99,0,99):
+    s=copysign(log1p(abs(x)),x);assert isclose(copysign(expm1(abs(s)),s),x)
+w=(0,.6,.4);z=(0,3,8);p=(.1,.6,.3)
+print(&#x27;target, pred, CE&#x27;,sum(i*j for i,j in zip(w,z)),sum(i*j for i,j in zip(p,z)),round(-sum(i*log(j) for i,j in zip(w,p)),4))
+for cont in (1,0):
+    tail=2+.9*cont*4;root=1+.9*(.5*3+.5*tail)
+    print(&#x27;tail and root&#x27;,tail,round(root,3))
+print(&#x27;scaled&#x27;,4/max(1,20),.04/max(1,.02))</code></pre><details><summary>展开已运行的输出与核对</summary><pre>target, pred, CE 5.0 4.199999999999999 0.7881
+tail and root 5.6 4.87
+tail and root 2.0 3.25
+scaled 0.2 0.04</pre></details><p>依代码把约束拆开：先用变换确保−99、0、99可来回恢复；再在示意支持点上由5求twohot权重，检验中间目标应等于5而非最邻近支持点；最后从回放末端向前计算λ-return。若误把预测向量(.1,.6,.3)当标签权重，交叉熵会反过来，在标签零概率处出现无定义。每次实验只改变一个控制项，控制台同时记录模型loss、策略熵、外部回报及原单位奖励。</p><blockquote><p>复现。本地 Crafter 或 DMC Control 两档奖励缩放（×1/×100），4 个 seed 比较原版、移除归一化、去 free-bits（分别做），记录回报曲线、KL spike、每百万环境帧/每小时提升；先用短评估证明能在 8 GB 跑稳。原规模 作者仓库 锁 commit 与引用版，在单 A100 逐种子复刻并按域的原环境预算复算图1/5/6；确认选 arXiv 还是 Nature 的版本，勿把两版任务数、默认配置和基线互抄。</p></blockquote></div><div><h4>迁移｜什么时候“统一一套超参”应当失灵？</h4><details><summary>若把奖励整体乘以−1，按分位跨度的正尺度归一能否保留原最优动作？</summary><p>不行。这改变了动作的偏好顺序，绝非仅把分值写成另一正单位。归一可控制更新大小，不应反转任务语义。</p></details><details><summary>一个罕见巨额奖励占比不足5%，分位尺度几乎看不到它，能据此删去奖励吗？</summary><p>不行。分位跨度只控制更新尺度，目标回报依然包含事件。应检验奖励头尾部拟合、稀有事件抽样及真环境成功率；稳定的归一化曲线不是成功率曲线。</p></details></div></div><h4>回到这门课，怎样用？</h4><p>同一任务A确定得4分，B以一半概率得0、另一半得10。若任务要最大化期望原始回报，选谁？若程序改成最大化每一采样回报的symlog均值，为什么可能反选？</p><details><summary>看完整推理和不成立的条件</summary><p>原始期望A=4、B=5，应取B。示意变换symlog(x)=sign(x)ln(1+|x|)，A变为ln5≈1.609，B平均为ln11/2≈1.199，反而偏好A。变换坐标表示奖励/价值，与另行定义风险厌恶效用不是一回事。因此查从输出表示解码回任务尺度的环节，以及用哪一个回报训练/评价策略；不能把这个反例说成论文选择了A，或认为仅给所有奖励除以常数就实现了原方法。</p></details></details><!--/qdepth-embed:8-foundations-3--></section><section class="book lesson" id="foundations-4"><div class="paper-meta"><span class="labtag">经典决策模型 · 论文精读 04</span><label class="subtle"><input type="checkbox" data-mark="foundations-4"> 标记已读</label></div><h2>MuZero｜不还原下一张图，也能在模型里搜索吗？</h2><p><strong>题名中译</strong>：《通过学习得到的模型进行规划，掌握 Atari、围棋、国际象棋和将棋》。Julian Schrittwieser 等，<a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/1911.08265">2019 年预印本，2020 年修订</a> · <a target="_blank" rel="noopener noreferrer" href="https://www.nature.com/articles/s41586-020-03051-4">Nature 2020 正式论文</a>。本课按问题递进，因此把时间上更早的 MuZero 放在 DreamerV3 后面。</p>
+<h3 id="unit-6-摘要导译把可预测的重点放在决策结果上">摘要导译：把可预测的重点放在决策结果上</h3>
+<p>搜索算法通常要依赖一个能模拟下一步的规则系统。MuZero 改用学出的潜在动力学来展开搜索树，训练时直接监督对规划有用的量：立即奖励、未来价值和动作策略。模型不需要重建完整棋盘或下一帧视频。它要保留的是能让动作比较靠谱的差异。</p>
+<h3 id="unit-6-三个函数分别干什么">三个函数分别干什么？</h3>
+<pre class="text"><code>表示 h：已看到的观测历史 → 搜索根状态 s⁰
+动力学 g：当前隐藏状态 sᵏ 与假设动作 a → 下一隐藏状态 sᵏ⁺¹、预测奖励 r
+预测 f：某个隐藏状态 sᵏ → 动作先验 p、价值 v</code></pre>
+<p>把它类比为校园图书馆：两张桌子颜色不同，但借书步骤和结果相同，“桌子颜色”可以不影响规划；门开着还是锁着会改变可达位置，不能轻易抹掉。模型不需要知道像素如何渲染，只要足够支持任务相关预测。反过来，若以后任务改成按桌子颜色分区，它先前忽略的细节可能突然重要。</p>
+<h3 id="unit-6-顺着搜索树走一条边">顺着搜索树走一条边</h3>
+<ol type="1">
+<li><strong>选择。</strong> 在根节点，根据历史平均回报、动作先验与访问次数，权衡探索和利用。网络给的先验不是最终表决。</li>
+<li><strong>展开与评估。</strong> 到了还没扩展的边，由 g 预测奖励与新隐藏状态，再让 f 估值并给下一批动作先验。无需为叶子生成一张新图。</li>
+<li><strong>回传。</strong> 沿路径把奖励与折扣后的未来价值传回，更新访问次数 N 和平均回报 Q。重复模拟后，用根节点访问统计指导选择和学习。一般会在真实环境执行动作后重新读观察。</li>
+</ol>
+<p><strong>一条路径的手算。</strong> 单人任务 γ=0.9。左分支先得 2，叶子估值 1，回传样本为 2.9；右分支先得 0，叶子估值 4，样本为 3.6。假设右边原来访问 2 次、平均 Q=3.0，更新后 Q=(2×3.0+3.6)/3=3.2。它不是直接把 3.6 覆盖到旧 Q。真正的搜索还会看先验和探索项，所以只凭这两个样本不能反推最终访问次数。</p>
+<h3 id="unit-6-学习目标从哪里来">学习目标从哪里来？</h3>
+<p>回放真实历史时，让模型沿实际动作展开若干步。奖励对齐环境反馈，价值对齐未来回报或自举目标，策略对齐搜索改进后的访问分布。这样，下一次网络给出的策略先验就有机会接近上一次搜索的结果。模型在训练中会展开若干步，执行时搜索的模拟次数是另一维度，别把两者当同一个参数。</p>
+<p>“没给完整规则”也有边界。论文附录说明，搜索根仍利用原环境提供的合法动作信息，内部节点依赖学习模型。不要把这理解成系统从未与环境接口交互。</p>
+<h3 id="unit-6-把预算写在成绩旁边">把预算写在成绩旁边</h3>
+<p><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/1911.08265v2#page=6">预印本 v2 图 2、表 1</a> 对 57 个 Atari 游戏分别计算人类归一化分数。以下是跨游戏中位数，按该版报告，不把后来版本或其他论文的折算值拼进来。</p>
+<div class="tablebox"><table>
+<thead>
+<tr class="header">
+<th>方案</th>
+<th style="text-align: right;">论文列出的环境帧预算</th>
+<th style="text-align: right;">人类归一化中位数</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>MuZero</td>
+<td style="text-align: right;">20.0B，即 200 亿</td>
+<td style="text-align: right;">2041.1%</td>
+</tr>
+<tr class="even">
+<td>MuZero Reanalyze</td>
+<td style="text-align: right;">200M，即 2 亿</td>
+<td style="text-align: right;">731.1%</td>
+</tr>
+</tbody>
+</table></div>
+<p>人类归一化常用 (模型分−随机分)/(人类分−随机分)×100%。若随机 10、人类 30、模型 50，结果为 200%，并不表示“赢了 200% 的局”。两行数据预算相差 100 倍，算法也有区别，不能把分差单独归因于是否重新分析历史经验。论文 Atari 搜索使用 50 次模拟，棋类用 800 次；一次搜索模拟是内部计算，不是一帧真实交互。</p>
+<h3 id="unit-6-四篇连起来看">四篇连起来看</h3>
+<div class="tablebox"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>方法</th>
+<th>最值得记住的预测或表示</th>
+<th>选动作时主要做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>World Models</td>
+<td>从图像编码 z，保留时间记忆 h</td>
+<td>用小控制器读特征</td>
+</tr>
+<tr class="even">
+<td>PlaNet</td>
+<td>递归潜状态，可在其中预测奖励</td>
+<td>运行 CEM，比候选序列后走一步</td>
+</tr>
+<tr class="odd">
+<td>DreamerV3</td>
+<td>在潜在轨迹里预测奖励与继续信号</td>
+<td>用在想象中练过的策略出动作</td>
+</tr>
+<tr class="even">
+<td>MuZero</td>
+<td>在搜索树里预测奖励、价值、先验</td>
+<td>运行树搜索，按访问统计决策</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>收尾自测。</strong> ① 世界模型必须生成清晰视频吗？② 假如线上每步只允许一次轻量策略前向，PlaNet 和 DreamerV3 哪一种决策方式更贴合？③ 一棵搜索树上，先验最高的分支一定最终最常被访问吗？</p>
+<p><strong>答案。</strong> ① 不必须，MuZero 就是反例，但不重建像素也不能保证预测正确。② 更接近 DreamerV3；估计潜状态仍要付计算成本，训练也不免费。③ 不一定，搜索过程会根据回传结果修正偏好。看下一篇视频世界模型时，先问“预测的对象是什么，决策时怎样使用它”，再看画面有多真实。</p>
+<h3 id="search">为什么分数低的分支还会被搜索？</h3><p>搜索既想利用好动作，又怕错过只试过一次的动作。先看教学式分数 Q + cP√N/(1+n)，N 是父节点访问量、n 是该边访问量，P 是策略先验，c 控制探索。左右两边各有 0.5 的先验，总访问 16，左边 Q=0.8、n=15；右边 Q=0.5、n=1。c=1 时，左得 0.925、右得 1.5。试右并不意味着已经认为它更好，而是现在去试更有价值。</p><p>如果右边一直得不到好回报，访问数增加，探索加分会下降。要把价值归一化尺度、树深、模拟次数一起记录，不能把这个教学分数当作论文逐项实现。<b>归纳起点：</b>第一篇把隐状态交给控制器，PlaNet 在线搜索动作，Dreamer 用想象训练策略，MuZero 把预测结果交给搜索树。换掉后端，什么叫“够好的模型”也变了。</p><div class="chapter-end screenonly"><div class="choices"><a data-flow href="#foundations-3">← DreamerV3</a><a data-flow href="#plan">接着读 · 实验 · 规划与偏差 →</a><label><input type="checkbox" data-save="foundations-4">收藏</label></div><details><summary>写下思路或保留一个问题</summary><label>MuZero · 本地自动保存<textarea data-note="foundations-4" maxlength="5000" rows="4"></textarea></label><div class="choices"><button data-ask="foundations-4">整理提问文本</button><a href="#records">查看记录</a></div><textarea aria-label="可手动复制的提问" readonly hidden rows="5"></textarea></details></div><aside class="yc-case" id="yc-depth-foundations-4"><span class="yc-tag">推演室 · 可复算的教学例，不是论文实测</span><h3>不会画图的模型怎样仍能搜索？</h3><p>让树的叶子提供可获得回报估计 V。左支即时奖励 1，叶子 V=2；右支即时奖励 0，叶子 V=5；γ=0.5。向上备份的是 r+γV，所以根会选右（2.5&gt;2）。哪怕两个叶子的墙纸不同，只要对所有后续可用动作的奖励和转移价值一致，单就这个决策无需记住墙纸颜色。</p><p>现在奖励目标换为「到红墙边」，原 V 是在旧目标下学的，不能原封沿用。更隐蔽的是，有两个根动作并不等于树的胜负；上面的单人、同一价值视角推导若搬到轮流出招的零和棋局，且 V 从轮到的一方看，回到上一层要换符号。若把 +5 算成自己的收益，就会主动选对手最喜欢的叶子。</p><details><summary>看可运行的 Python 3 与结果</summary><pre><code>for sign in (1,-1):
+    q=[r+.5*sign*v for r,v in ((1,2),(0,5))]
+    print('价值视角系数',sign,'左右分',q,'选择',('左','右')[q.index(max(q))])</code></pre><p>代码从头运行的逐项输出：</p><div class="yc-trace">价值视角系数 1 左右分 [2.0, 2.5] 选择 右
+价值视角系数 -1 左右分 [0.0, -2.5] 选择 左</div></details></aside><!--qdepth-embed:3-foundations-4--><details class="qdepth-inline" style="max-width:100%;min-width:0;overflow-wrap:anywhere;margin:1.3rem 0;padding:.7rem;border:1px solid #7ba99c;border-radius:.5rem"><summary><strong>展开完整讲堂：MuZero：让搜索、训练和真实观测对上同一个时刻</strong></summary><p>原讲从不重建像素解释价值等价。下面把这一直觉接到搜索：手算树上三次动作选择、扩展、回传，分清哪一项来自真实奖励、哪一项来自叶估计、哪个信号最后用来训练策略。</p><p><a download="p03.html" href="data:text/html;base64,PCFkb2N0eXBlIGh0bWw+PGh0bWwgbGFuZz0iemgtQ04iPjxoZWFkPjxtZXRhIGNoYXJzZXQ9InV0Zi04Ij48bWV0YSBuYW1lPSJ2aWV3cG9ydCIgY29udGVudD0id2lkdGg9ZGV2aWNlLXdpZHRoLGluaXRpYWwtc2NhbGU9MSI+PHRpdGxlPk11WmVyb++9nOWtpuS8muS4i+WTquatpe+8jOmcgOimgeWFiOWtpuS8muaKiuaji+ebmOeUu+WHuuadpeWQl++8nzwvdGl0bGU+PHN0eWxlPip7Ym94LXNpemluZzpib3JkZXItYm94fWJvZHl7bWFyZ2luOjA7YmFja2dyb3VuZDojZjVmNGVkO2NvbG9yOiMxNzJkMzI7Zm9udDoxN3B4LzEuNzggc3lzdGVtLXVpLHNhbnMtc2VyaWZ9aGVhZGVyLG1haW4sZm9vdGVye21heC13aWR0aDo5MjBweDttYXJnaW46YXV0bztwYWRkaW5nOjE4cHggY2xhbXAoMTZweCw1dncsNjRweCl9aGVhZGVye2JhY2tncm91bmQ6IzEyM2I0MDtjb2xvcjojZjlmYWYzfWhlYWRlciBhe2NvbG9yOiNlN2ZmZTd9aGVhZGVyIHB7Y29sb3I6I2Q4ZThkN31tYWlue2JhY2tncm91bmQ6I2ZmZmVmOX1zZWN0aW9ue3BhZGRpbmc6MTZweCAwO2JvcmRlci1ib3R0b206MXB4IHNvbGlkICNjNmQyY2J9aDEsaDIsaDN7bGluZS1oZWlnaHQ6MS4zNX1oMXtmb250LXNpemU6Y2xhbXAoMjZweCw0dncsNDJweCl9aDJ7Y29sb3I6IzEyNTk0ZTtmb250LXNpemU6MS4zNXJlbX1oM3tmb250LXNpemU6MS4xcmVtfW5hdntkaXNwbGF5OmZsZXg7Z2FwOi42ZW07ZmxleC13cmFwOndyYXB9YXtjb2xvcjojMDc1ODRlO3RleHQtZGVjb3JhdGlvbi10aGlja25lc3M6MXB4O3RleHQtdW5kZXJsaW5lLW9mZnNldDozcHg7b3ZlcmZsb3ctd3JhcDphbnl3aGVyZX1wcmUsY29kZSwubWF0aHtmb250OiAuOTRyZW0vMS42IHVpLW1vbm9zcGFjZSxtb25vc3BhY2U7YmFja2dyb3VuZDojZWRmMmVkO3BhZGRpbmc6MTBweDtib3JkZXItcmFkaXVzOjZweDt3aGl0ZS1zcGFjZTpwcmUtd3JhcDtvdmVyZmxvdy13cmFwOmFueXdoZXJlfWRldGFpbHN7Ym9yZGVyOjFweCBzb2xpZCAjOWZiYWIwO2JvcmRlci1yYWRpdXM6NnB4O21hcmdpbjoxNHB4IDA7cGFkZGluZzo4cHggMTNweH1zdW1tYXJ5e2N1cnNvcjpwb2ludGVyO2ZvbnQtd2VpZ2h0OjcwMH1we21hcmdpbjouNjVlbSAwfS5ub3Rle2ZvbnQtc2l6ZTouODdyZW07Y29sb3I6IzQ5NjI1YX1mb290ZXJ7Zm9udC1zaXplOi44NXJlbX1ibG9ja3F1b3Rle2JvcmRlci1sZWZ0OjNweCBzb2xpZCAjNjhhODlkO3BhZGRpbmctbGVmdDoxNHB4O21hcmdpbi1pbmxpbmU6MH08L3N0eWxlPjwvaGVhZD48Ym9keT48aGVhZGVyPjxuYXY+PGEgaHJlZj0iLi4vdjIvd29ybGQuaHRtbCNtdXplcm9tYXN0ZXJpbmctYXRhcmktZ28tY2hlc3MtYW5kLXNob2dpLWJ5LXBsYW5uaW5nLXdpdGgtYS1sZWFybmVkLW1vZGVsIj7ov5Tlm57ljp/orrrmlofor77jgIHlh7rlpITkuI7ml6flhoXlrrk8L2E+IDxhIGhyZWY9Ii4uL2luZGV4Lmh0bWwiPuWbm+e6v+eglOeptummlumhtTwvYT48L25hdj48cD7kuJbnlYzmqKHlnovnsr7orrIgwrcgMDMgLyDljp/orrrmlofkuI7ni6znq4vmlZnlrablrp7pqozliIbliJc8L3A+PGgxPk11WmVyb++9nOWtpuS8muS4i+WTquatpe+8jOmcgOimgeWFiOWtpuS8muaKiuaji+ebmOeUu+WHuuadpeWQl++8nzwvaDE+PHA+TXVaZXJv772cTWFzdGVyaW5nIEF0YXJpLCBHbywgQ2hlc3MgYW5kIFNob2dpIGJ5IFBsYW5uaW5nIHdpdGggYSBMZWFybmVkIE1vZGVsPC9wPjwvaGVhZGVyPjxtYWluPjxuYXY+PGEgaHJlZj0iI3Byb2JsZW0iPui1t+eCuTwvYT4gPGEgaHJlZj0iI21lY2hhbmlzbSI+5bu65qihPC9hPiA8YSBocmVmPSIjdHJhY2UiPuWxleW8gDwvYT4gPGEgaHJlZj0iI2V4cGVyaW1lbnQiPuivgeaNrjwvYT4gPGEgaHJlZj0iI3JlcHJvZHVjZSI+5aSN5ryUPC9hPiA8YSBocmVmPSIjdHJhbnNmZXIiPui/geenuzwvYT4gPC9uYXY+PHNlY3Rpb24gaWQ9InByb2JsZW0iPjxoMj7otbfngrnvvZzkuLrku4DkuYjigJzpooTmtYvmnKrmnaXigJ3kuI3kuIDlrpropoHpooTmtYvlm77lg488L2gyPjxwPuWBh+iuvuS9oOWPquaDs+mAieS4gOadoeW+l+WIhumrmOeahOi3r+e6v++8jOecn+Wunui3r+eJjOaciTIw56eN6aKc6Imy5L2G5LiN5b2x5ZON6KGM5Yqo5ZKM5aWW5Yqx44CC6Iul5oqK5LiA6YOo5YiG566X5Yqb55So5p2l6L+Y5Y6f5q+P56eN6aKc6Imy77yM6L+Z5Y+v6IO95LiN5piv5pyA5pyJ5pWI55qE6K6t57uD5Lu75Yqh44CC5Y+N6L+H5p2l77yM57qi54Gv6Iul5Luj6KGo5q2k6Lev5omj5YiG77yM5b+955Wl6aKc6Imy5bCx5Lya5a+86Ie06ZSZ6K+v44CC5YWz6ZSu6Zeu6aKY5piv5ZOq5Lqb5Yy65Yir5a+55pyq5p2l6KGM5Yqo5pyJ55So77yM6ICM5LiN5piv4oCc5YOP57Sg5LiA5qaC5rKh55So4oCd44CCPC9wPjxwPk11WmVyb+aKiui/h+WOu+inguWvn+WOi+aIkOaguemakOeKtuaAge+8jOWcqOmakOeKtuaAgeS4iuWvueWAmemAieWKqOS9nOWxleW8gOagke+8m+iuree7g+aooeWei+mihOa1i+WlluWKseOAgeS7t+WAvOS4juWKqOS9nOWFiOmqjO+8jOiAjOS4jeimgeaxgueUn+aIkOWOn+Wni+ingua1i+OAgumDqOe9suaXtuWGs+WumuS4i+S4gOatpeWJjeS7jeWBmuagkeaQnOe0ouOAgui/meS4juWFiOWcqOaDs+ixoeS4reiuree7g+S4gOS4quetlueVpeOAgeecn+WunuaJp+ihjOaXtuebtOaOpeiwg+eUqOWug+S4jeWQjO+8jOS5n+S4jeetieS6juiuree7g+aVsOaNruS7juadpeS4jemcgOimgeecn+WunueOr+Wig+OAgjwvcD48L3NlY3Rpb24+PHNlY3Rpb24gaWQ9Im1lY2hhbmlzbSI+PGgyPuW7uuaooe+9nOihqOekuuOAgeWKqOaAgeOAgemihOa1i+S4ieS4quWHveaVsOS4jeiDveS6kuaNojwvaDI+PHAgY2xhc3M9Im1hdGgiPnPigbA9aChv5Y6G5Y+yKe+8myhy4bWPLHPhtY8pPWcoc+G1j+KBu8K5LGHhtY8p77ybKHDhtY8sduG1jyk9Zihz4bWPKeOAgjwvcD48cD5o5Y+q5Zyo5qC55L2/55So55yf5a6e5Y6G5Y+y77yMZ+WPr+ayv+WBh+aDs+WKqOS9nOaOqOWHuuWtkOeKtuaAgeW5tue7memihOiuoeS4gOatpeWlluWKse+8jGblnKjoioLngrnlkYror4nmkJzntKLigJzlk6rkupvliqjkvZzlgLzlvpfkvJjlhYjor5XigJ3lkozigJzoi6Xku47ov5nph4znu6fnu63lj6/lvpflpJrlsJHigJ3jgIJw5piv5pCc57Si5YWI6aqM77yM5LiN5piv5pyA5ZCO5b+F6aG75omn6KGM55qE5Yqo5L2c77ybduaYr+S4gOS4quaIquaWreS8sOiuoe+8jOS4jeaYr+W3sue7j+aLv+WIsOeahOWlluWKseOAgjwvcD48cD7orq3nu4PopoHmiorkuInnp43kv6Hlj7fkuI7mraPnoa7ml7bpl7Tlr7npvZDjgILlj5bmn5DkuKrnnJ/lrp7ml7bliLt05byA5qC577yM5rK/5Zue5pS+5Lit55qE5a6e6ZmF5Yqo5L2c5bGV5byA77yb56ysa+atpemihOa1i+eahHLljrvlr7nnhaflr7nlupTnnJ/lrp7lpZblirHvvIxw5Y675a+554Wn5b2T5Yid5oiW6YeN5paw5pCc57Si5b6X5Yiw55qE6K6/6Zeu5YiG5biDz4DvvIx25Y675a+554WnbuatpeWbnuaKpeaIlue7iOWxgOOAguiLpeacgOWQjuWKqOS9nOW+l+WIsDHliIbvvIzljbTmiorov5nkuKox6LS05Yiw5LqG5q+P5Liq5YGH5oOz5pyq5omn6KGM5Yqo5L2c5LiK77yM57O757uf5Lya5oqK5omA5pyJ6Lev57q/6YO95a2m5oiQ5pyJ5aWW44CC5Y+q5pyJ55yf5a6e6LWw6L+H55qE5Yqo5L2c5pyJ55u05o6l5aWW5Yqx55uR552j77yb5YW25LuW5Yqo5L2c55qE5aSW5o6o6Z2g572R57uc57uT5p6E44CB6KaG55uW5LiO5ZCO57ut5o6i57Si44CCPC9wPjwvc2VjdGlvbj48c2VjdGlvbiBpZD0idHJhY2UiPjxoMj7lsZXlvIDvvZzkuI3lop7liqDkuIDlvKDmlrDlm77niYfvvIzmgI7kuYjmiormoLnliqjkvZzmjpLkuKrmlrDpobrluo/vvJ88L2gyPjxwPuWBmuS4gOajteWNleS6uueOqeWFt+agke+8jOaXoOmhu+WkhOeQhuWvueaJi+inhuinku+8jM6zPS4544CC5qC55aSETeeahOWNs+aXtuWlluS4ujDvvIzlj7bpooTmtYsuOO+8m+WPpuS4gOaenU7nmoTljbPml7blpZYuNOOAgeWPtumihOa1iy4y44CC5rex5bqmMeaIquaWreWbnuaKpeWIhuWIq+aYry43MuS4ji41OO+8jOaagumAiU3jgILlsZXlvIDnrKzkuozmraXlj5HnjrBN5LmL5ZCO5Y2z5pe2MOOAgeWPtuS8sC4177yM5oC75Zue5oqlMCsuOcOXMCsuODHDly41PS40MDXvvJtO5LmL5ZCO5Y2z5pe2LjPjgIHlj7bkvLAuMe+8jOWbnuaKpS40Ky45w5cuMysuODHDly4xPS43NTHjgILkuIDmrKHmm7Tmt7HlsZXlvIDmlLnlj5jmjpLluo/jgILoi6XnrKzkuozmraVn5ZyoTuWIhuaUr+aKii4z6K+v6aKE5rWL5oiQMOS4lOWPtuS5n+mUmeaIkDDvvIxO5Zue6JC95YiwLjTvvIzmt7HmkJzlj43ogIzlj6/og73lgY/lkJFN44CCPC9wPjxwPuecn+ato+eahOagkeS4jeaYr+avj+WbnuWQiOaKiuWFqOmDqOWPtuWtkOWdh+WMgOeul+WujOOAgumAieaLqeWcqOiKgueCueW5s+ihoeW3suS8sOWKqOS9nOS7t+WAvFHjgIHnlLFw5byV5a+855qE5o6i57Si5ZKM5Yqo5L2c6K6/6Zeu5qyh5pWw77yb6K6p6L6D5bCR5ou/5Yiw6K6/6Zeu5L2G5pyJ5YWI6aqM55qE5Yqo5L2c5Lmf5Y+v6IO96KKr6K+V44CC5bGV5byA5Y+25b6X5Yiw5LiA5qyh5Lyw5YC877yM5rK/54i26ZO+5Zue5Lyg5bm25pu05paw5qyh5pWw5Y+K5Yqo5L2c5bmz5Z2H5YC844CC6K6t57uD5qCH562+5Y+v5Y+W5qC56K6/6Zeu5YiG5biD6ICM6Z2e5LiA5qyh6LSq5b+D5Yqo5L2c44CC5oiR5Lus55qE56m35Li+5bCP5qCR5Y+q6ZqU56a74oCc5Zue5LygL+a3seW6puKAnei/meS4quacuuWItu+8jOaXouayoeacieWunueOsOWujOaVtE1DVFPvvIzkuZ/kuI3og73lpI3liLbljp/ooajmiJDnu6njgILlj4zkurrpm7blkozljZrlvIjlm57kvKDpnIDkv53mjIHlkIToioLngrnnmoTnjqnlrrbop4bop5LmiJbmjaLnrKblj7fvvIzljZXkurrkvovkuI3lj6/ljp/moLfnhafmkKzjgII8L3A+PHA+5YaN5Lqy5omL6LWw5LiA5qyh55yf5q2j5bim6K6/6Zeu6K6h5pWw55qE5qCR44CC5LiL6Z2i5rK/55SoTS9O5LiOTuWIhuaUr+WbnuaKpe+8jOS9huWIu+aEj+aKiuaguU3nmoTnrKzkuIDnnLzlj7bkvLDmjaLmiJDiiJIuMu+8jOa1i+ivleKAnOacieWlveWFiOmqjOWNtOmBh+WIsOWdj+ivgeaNruKAneOAguagueWFiOmqjHAoTSk9LjfjgIFwKE4pPS4z77yM5Yid5aeLTuS4jue0r+iuoeWbnuaKpVflnYcw44CC5Y+v5omL566X55qEUFVDVOW8j+ivhOWIhuWPliBRKGEpK3AoYSniiJptYXgoMSzOo04pLygxK04oYSkp77yM5pyq6K6/6ZeuUT0w77yMUT1XL07jgILov5nph4zlm7rlrprmjqLntKLns7vmlbAx44CB5LiN57yp5pS+UeOAgeS4jeWKoOagueWZquWjsO+8m+iuuuaWh+eahOaQnOe0ouW4uOaVsC/lvZLkuIDljJblj4rmuLjmiI/op4bop5LpnIDlj6booYzphY3lm57vvIzmlZnlrabop4TliJnpg73lhpnlnKjlj7DpnaLjgII8L3A+PHA+4pGgIOS4pOmhueWIhuaVsC435LiOLjPvvIzpgIlN77ybZ+WxleW8gOWIsOaWsOiKgueCueOAgemihOa1i+WlluWKsTDvvIxm57uZ5Y+24oiSLjLvvIzlm57kvKDiiJIuMTjjgIJN546w5ZyoTj0x44CBUT3iiJIuMTjjgILikaEg5qC55YiG5pWwTT3iiJIuMTgrLjcvMj0uMTfvvIxOPS4z77yM6YCJTu+8m+Wug+eahOWNs+aXtuWlli4044CB5Y+2LjLvvIzlm57kvKAuNTjvvIzkuo7mmK9O55qE5qyh5pWwMeOAgVE9LjU444CC4pGiIOagueS4pOmhuee6pi4zMTXlkowuNzky77yM5YaN6YCJTuOAgk7lt7Lnu4/lsZXlvIDvvIzmsr/lroPllK/kuIDlj6/ooYzliqjkvZzlsZXlvIDkuIvkuIDoioLngrnvvIzlvpfliLAuM+S4juWPti4x77yM5qC55Zue5LygLjc1MeOAguWboOatpOaguU7orr/pl64y5qyh77yMUT0oLjU4Ky43NTEpLzI9LjY2NTXvvJtN6K6/6ZeuMeasoe+8jFE94oiSLjE444CC5Zyo5rip5bqmMeOAgeaMieasoeaVsOW9kuS4gOWMlueahOS+i+WtkOmHjO+8jOaQnOe0ouagh+etvs+APSgxLzMsMi8zKe+8jOS4jeaYr+WOn+WFiOmihOa1i+eahCguNywuMynjgILkuI3opoHmiorigJzlj6rmnInkuIDmrKHlm57kvKDmj5Dpq5jigJ3or6/or7TmiJDnrZbnlaXmnYPph43lt7Lorq3nu4PjgII8L3A+PHA+546w5Zyo5LuO55yf546v5aKD5Zue5pS+5Lit5a6e6ZmF6LWwTuWPiuWug+eahOWQjue7re+8jOecn+WlluWKsS4044CBLjPvvIzlj6bmnInlhrvnu5PmnKvlgLzlvJXlr7wuMeOAgue7mXTml7bliLvnvJbnoIFo6K6t57uD55qE5qC55Lu35YC86Z225Li6LjQrLjnDly4zKy44McOXLjE9Ljc1Me+8iOS4pOatpeW8leWvvOagh+etvuiAjOmdnuecn+e7iOWxgO+8ie+8m+etlueVpemdtuaYr+WImuaJjeagkeS4iueahOiuv+mXruavlOS+i++8m2flnKjliqjkvZxO5bGV5byA55qE56ys5LiA5q2l5aWW5Yqx6Z225omN5pivLjTjgILoi6XlvZPliY1m5qC56L6T5Ye6KC43LC4zKe+8jOi/meS4pOS4quexu+WIq+eahOetlueVpeS6pOWPieeGtee6pi45MjHvvIzorq3nu4PlgL7lkJHnu5lO5pu06auY5qaC546H44CC5Y2z5L6/55yf5aWW5Yqx56Kw5ben562J5LqO6IqC54K56aKE5rWL77yM5Lmf5LiN6IO955So5qC5UT0uNjY1Neabv+S7o+ecn+WunuWlluWKseebkeedo++8m+Wug+axh+WQiOeahOaYr+S4jeWQjOa3seW6pueahOaQnOe0ouWkh+S7veOAgjwvcD48L3NlY3Rpb24+PHNlY3Rpb24gaWQ9ImV4cGVyaW1lbnQiPjxoMj7or4Hmja7vvZzlop7liqDmkJzntKLpooTnrpflkozorq3nu4Pmm7TlpJrluKfmmK/lkIzkuIDku7bkuovlkJfvvJ88L2gyPjxibG9ja3F1b3RlPjxwPuivgeaNruS4jui+ueeVjOOAgsKnMyDlvI8oMSnlkozlm74x5piv5LiJ6aG555uR552j5LiO6KeE5YiSL+ihjOS4ui/orq3nu4PliIbnprvvvJvCpzQg6KGoMSDljp/niYggQXRhcmkgMjBCIOW4p+S4reS9jSBodW1hbi1ub3JtYWxpemVkIDIwNDEuMSXjgIHlnYflgLw0OTk5LjIl77ybUmVhbmFseXplIOaYr+WPpuS4gOmFjee9ru+8jDIwME0g5bin44CB5Lit5L2NNzMxLjEl77yM5LiN6IO95YaZ5oiQ5ZCM5LiA6K6t57uD6aKE566X44CC5Zu+MyBBdGFyaSDmkJzntKLku44gNTAg5aKe6Iez57qmMTAwIOasoeWQjuaUtuebiui2i+e8k++8jEdvIOWcqOivpeWunumqjOS4reS7jemaj+enkue6p+aAneiAg+aYvuiRl+aUueWWhOOAguS4jeetieS6juWPr+S7juacquingeWKqOS9nOS/neivgeWtpuWIsOato+ehruinhOW+i++8jOS4jeaYr+WvueS4jeWujOWFqOS/oeaBr+aJkeWFi+aIluS7u+aEj+maj+acuueOr+Wig+eahOS/neivgeOAgjwvcD48L2Jsb2NrcXVvdGU+PHA+55So566X5rOV5ZCN55u45ZCM5LiN6IO96Leo5pWw5o2u6YeP5L2c5YWs5bmz5q+U6L6D44CC4oCc6K6t57uD5pe25YaN5YiG5p6Q5pen5pWw5o2u4oCd4oCc5aKe5Yqg5o6o55CG5pe25qih5ouf5qyh5pWw4oCd4oCc5pS55ZaE546v5aKD5qih5Z6L4oCd5YiG5Yir6Iqx5LiN5ZCM55qE6ZKx44CC5pyA5bmy5YeA55qE56ys5LiA5q2l5piv5Ya757uT5ZCM5LiA5Liq5qOA5p+l54K577yM5rWL6K+V55u45ZCM5a+55omLL+WIneaAge+8jOWUr+S4gOaUueWPmOavj+atpeaooeaLn+asoeaVsO+8jOeUu+iDnOeOh+S4juWGs+etluaXtumXtO+8m+WGjeWbuuWumuaQnOe0ouavlOi+g+S4pOS4quaooeWei+eahOWlluWKseS4juS7t+WAvOagoeWHhuOAguiLpeWkmuaQnOayoeaPkOWNh++8jOWPr+iDveW3sumlseWSjO+8jOS5n+WPr+iDveagkeaKiumUmeivr+eahOaooeWei+W9k+ecn+S6huOAgjwvcD48L3NlY3Rpb24+PHNlY3Rpb24gaWQ9InJlcHJvZHVjZSI+PGgyPuWkjea8lO+9nOS7juS4pOWxguWbnuS8oOWIsOWPr+S7peiviuaWreeahOaji+WxgDwvaDI+PGgzPueLrOeri+i/kOihjO+9nFB5dGhvbiAzIOagh+WHhuW6kzwvaDM+PHByZT48Y29kZT5nYW1tYT0uOQpwYXRocz17JiN4Mjc7TSYjeDI3OzooMCwuOCwwLC41KSwmI3gyNztOJiN4Mjc7OiguNCwuMiwuMywuMSl9CmZvciBhLChyLHYscjIsdjIpIGluIHBhdGhzLml0ZW1zKCk6CiAgICBwcmludChhLCYjeDI3O29uZTomI3gyNzsscm91bmQocitnYW1tYSp2LDMpLAogICAgICAgICAgJiN4Mjc7dHdvOiYjeDI3Oyxyb3VuZChyK2dhbW1hKnIyK2dhbW1hKioyKnYyLDMpKQpkZWYgc2NvcmUocixyMix2Mik6IHJldHVybiByb3VuZChyK2dhbW1hKnIyK2dhbW1hKioyKnYyLDMpCmFzc2VydCBzY29yZSgwLDAsLjUpPT0uNDA1IGFuZCBzY29yZSguNCwuMywuMSk9PS43NTEKcHJpbnQoJiN4Mjc7TiBvbmx5IHJld2FyZCBlcnJvcjomI3gyNzssc2NvcmUoLjQsMCwuMSksJiN4Mjc7TiBib3RoIHdyb25nOiYjeDI3OyxzY29yZSguNCwwLDApKQpmcm9tIG1hdGggaW1wb3J0IHNxcnQsbG9nClA9eyYjeDI3O00mI3gyNzs6LjcsJiN4Mjc7TiYjeDI3OzouM307bmc9eyYjeDI3O00mI3gyNzs6MCwmI3gyNztOJiN4Mjc7OjB9O1c9eyYjeDI3O00mI3gyNzs6MC4sJiN4Mjc7TiYjeDI3OzowLn0KZGVmIHNlbGVjdCgpOgogICAgcmV0dXJuIG1heChQLGtleT1sYW1iZGEgYTooV1thXS9uZ1thXSBpZiBuZ1thXSBlbHNlIDApCiAgICAgICAgICAgICAgICAgK1BbYV0qc3FydChtYXgoMSxzdW0obmcudmFsdWVzKCkpKSkvKDErbmdbYV0pKQpmb3IgaSBpbiByYW5nZSgzKToKICAgIGE9c2VsZWN0KCkKICAgIGlmIGk9PTA6IGdyb3NzPTArLjkqKC0uMikgIyBleHBhbmQgTQogICAgZWxpZiBpPT0xOiBncm9zcz0uNCsuOSouMiAjIGV4cGFuZCBOCiAgICBlbHNlOiBncm9zcz0uNCsuOSooLjMrLjkqLjEpICMgTiBoYXMgb25lIGxlZ2FsIGNoaWxkCiAgICBuZ1thXSs9MTtXW2FdKz1ncm9zcwogICAgcHJpbnQoJiN4Mjc7dmlzaXQmI3gyNzssaSsxLGEsJiN4Mjc7TiYjeDI3OyxkaWN0KG5nKSwmI3gyNztRJiN4Mjc7LFsoayxyb3VuZChXW2tdL25nW2tdLDQpKSBmb3IgayBpbiBQIGlmIG5nW2tdXSkKYXNzZXJ0IG5nPT17JiN4Mjc7TSYjeDI3OzoxLCYjeDI3O04mI3gyNzs6Mn0KcHJpbnQoJiN4Mjc7cG9saWN5IENFJiN4Mjc7LHJvdW5kKC1zdW0obmdba10vMypsb2coUFtrXSkgZm9yIGsgaW4gUCksNCkpPC9jb2RlPjwvcHJlPjxkZXRhaWxzPjxzdW1tYXJ5PuWxleW8gOW3sui/kOihjOeahOi+k+WHuuS4juaguOWvuTwvc3VtbWFyeT48cHJlPk0gb25lOiAwLjcyIHR3bzogMC40MDUKTiBvbmU6IDAuNTggdHdvOiAwLjc1MQpOIG9ubHkgcmV3YXJkIGVycm9yOiAwLjQ4MSBOIGJvdGggd3Jvbmc6IDAuNAp2aXNpdCAxIE0gTiB7JiN4Mjc7TSYjeDI3OzogMSwgJiN4Mjc7TiYjeDI3OzogMH0gUSBbKCYjeDI3O00mI3gyNzssIC0wLjE4KV0KdmlzaXQgMiBOIE4geyYjeDI3O00mI3gyNzs6IDEsICYjeDI3O04mI3gyNzs6IDF9IFEgWygmI3gyNztNJiN4Mjc7LCAtMC4xOCksICgmI3gyNztOJiN4Mjc7LCAwLjU4KV0KdmlzaXQgMyBOIE4geyYjeDI3O00mI3gyNzs6IDEsICYjeDI3O04mI3gyNzs6IDJ9IFEgWygmI3gyNztNJiN4Mjc7LCAtMC4xOCksICgmI3gyNztOJiN4Mjc7LCAwLjY2NTUpXQpwb2xpY3kgQ0UgMC45MjE1PC9wcmU+PC9kZXRhaWxzPjxwPuWFiOaKiuS7o+eggeS4reS4pOS4quWPtuS8sOiuoeWbuuWumuaIkOmbtu+8jOeci+WTquS4gOS4quaOkuW6j+mmluWFiOaUueWPmO+8m+WGjeWPquaKik7nrKzkuozmraXlpZblirHmlLnmiJAuMO+8jOeci+aYr+WQpui2s+S7peWPjei9rO+8jOW5tuS4juKAnOi/nuWPtuS5n+mUmeaIkDDigJ3nmoTmg4XlhrXliIblvIDjgILlrozmlbTlsI/pobnnm67nlKjkupXlrZfmo4vop4TliJnnlJ/miJDlr7nlsYDlkozlkIjms5XliqjkvZzvvJvorq3nu4NoL2cvZumihOa1i+S4iui/sOS4ieS4quebruagh+OAgueLrOeri+ijgeWIpOaJjeacieadg+aUueecn+aji+ebmOOAguavlOi+gygxKeWPquaMiWblhYjpqozvvIwoMinlkIzkuIDmo4Dmn6XngrnmqKHmi58xNuS4jjY05qyh77yMKDMp55yf5a6e6KeE5YiZ5qCR5L2c6K+K5pat5Y+C6ICD44CC55yf5a6e6KeE5YiZ5qCR55qE5L+h5oGv5pu05by677yM5LiN5bqU5oqK5a6D5b2T5ZCM6L6T5YWl55qE5a2m5Lmg5qih5Z6L5a+554Wn5p2l5aS45oCn6IO944CCPC9wPjxibG9ja3F1b3RlPjxwPuWkjeeOsOOAguacrOWcsOS6leWtl+aji+aIluWwj+WeiyBDb25uZWN0IEZvdXLvvJrlhYjkurrlt6XlhpnnnJ/op4TliJnkvZzkuLrlj6rnlKjkuo7mlbDmja7kuI7oo4HliKTnmoTnjq/looPvvIzlho3lgZrlrabkuaDmqKHlnosgaC9nL2bvvJvnm7TmjqXnrZbnlaXjgIHlm7rlrpogMTYvNjQg5qyh5qih5Z6L5pCc57Si44CB55yf6KeE5YiZ5pCc57Si5LiK55WM55So5ZCM5om556eN5a2Q5a+55bGA44CC6aqM5pS25Yqo5L2c5Lu35YC85qCh5YeG44CB5a+55ZCM5Zu65a6a5a+55omL6IOc5bmz6LSf5ZKM5o6S5ZCN5oiQ5pys77yM5piO56Gu54us56uL5YiH5YiG5qOL5bGA77yb5pCc57Si5LiN6KaB6LCD55So6KOB5Yik5qih5ouf5Zmo44CC5Y6f6KeE5qih5oyJ6ZmE5b2VIELigJNJIOeahOWKqOS9nOmHjeWkjeOAgXVucm9sbD0144CB5qOL57G7ODAwL0F0YXJpNTDmqKHmi5/jgIExMDDkuIforq3nu4PmibnmiafooYzvvIzlhYjnlKjorrrmlofkvKrku6PnoIEv5a6Y5pa56KGl5YWF54S25ZCO6L+96Liq5a6e546w5beu5byC77yM5Y6f5paH6KGoMeWQnuWQkOS4jeiDveW5s+enu+WIsCA0MDYw44CCPC9wPjwvYmxvY2txdW90ZT48L3NlY3Rpb24+PHNlY3Rpb24gaWQ9InRyYW5zZmVyIj48aDI+6L+B56e7772c5Lik5Liq6ZqQ54q25oCB5a6M5YWo55u45ZCM77yM5piv5Y6L57yp5oiQ5Yqf6L+Y5piv5Lii5aSx5L+h5oGv77yfPC9oMj48ZGV0YWlscz48c3VtbWFyeT7lnKjkuKTluYXlm77lg4/kuK3lvpfliIbkuI7lvZPliY3mnIDkvJjliqjkvZzpg73kuIDmoLfvvIzkvYblj6rmnInkuIDluYXlm77lnKjkuKTmraXlkI7lj6/ku6XotbDmjbflvoTjgILmiorlroPku6zljovmiJDlkIzkuIDnirbmgIHlr7nnrZbnlaXmnInlrrPlkJfvvJ88L3N1bW1hcnk+PHA+5Y+W6YCa5ZCR5o235b6E55qE6YKj5Liy5Yqo5L2c44CC6Iul5ZCM5LiA6ZqQ54q25oCB5ZKM5Yqo5L2c5Lqn55Sf5ZCM5LiA6aKE5rWL6L2o6L+577yM5a6D5peg5rOV5ZCM5pe26KGo6L6+5Lik56eN55yf5a6e5Zue5oql44CC55+t5pyf5b2T5YmN5Yqo5L2c55u45ZCM5LiN6Laz5Lul5L+d6K+B5Zyo5paw562W55Wl44CB5paw5aWW5Yqx5oiW5pu05rex5pCc57Si5LiL562J5Lu344CC55So6IO95Yiw6L6+5beu5byC55qE5Yqo5L2c5bqP5YiX5p2l5Y+N5L6L5qOA6aqM44CCPC9wPjwvZGV0YWlscz48ZGV0YWlscz48c3VtbWFyeT7kvaDotaLlvpfmm7TlpJrvvIzkvYbmkJzntKLosIPnlKjlop7liqA05YCN77yM6K+l5oCO5LmI5oql5ZGK77yfPC9zdW1tYXJ5PjxwPuWIhuS4pOmXru+8muWbuuWumuavj+atpeaXtuW7ti/mqKHlnovosIPnlKjml7bkvJjlir/ov5jlnKjlkJfvvJvlnKjlhYHorrjlpJrnrpfml7blpZblirHlop7liqDnmoTku6Pku7flpJrlpKfjgILlsIbmjqLntKIv5Yqo5L2c5ZCI5rOV5oCnL+WvueaJi+S4jumaj+acuuenjeWtkOWbuuWumuOAguaPkOWNh+iLpeWPquWcqOWkp+mihOeul+WHuueOsO+8jOWPr+S7peaYr+WQiOeQhueahOaQnOe0ouaViOaenO+8jOS4jeiDveWjsOensOaooeWei+acrOi6q+aPkOmrmOS6huWQjOagt+W5heW6puOAgjwvcD48L2RldGFpbHM+PC9zZWN0aW9uPjwvbWFpbj48Zm9vdGVyPjxwPuiuuuaWh+eJiOacrO+8mjxhIGhyZWY9Imh0dHBzOi8vYXJ4aXYub3JnL3BkZi8xOTExLjA4MjY1djIiPmh0dHBzOi8vYXJ4aXYub3JnL3BkZi8xOTExLjA4MjY1djI8L2E+44CC5pys6K6y5Z+65LqO5pen54mI5q2j5paH6ZiF6K+76K6w5b2V5ZKM5pys6L2u6YCQ6IqC5aSN5qC45Y6f6K6y44CB6YeN566X6K++5aCC5a6e6aqM77yb5LiN5oqK5a6D5YaZ5oiQ5YaN5qyh6YCa6K+75YWo56+H5Y+K6ZmE5b2V44CCPC9wPjwvZm9vdGVyPjwvYm9keT48L2h0bWw+">另存本讲完整互动版（无需网络）</a>。即使单独带走本文件，下文和可另存的互动版也都在这里。</p><div style="max-width:100%;overflow-x:auto;text-align:left"><div><h4>起点｜为什么“预测未来”不一定要预测图像</h4><p>假设你只想选一条得分高的路线，真实路牌有20种颜色但不影响行动和奖励。若把一部分算力用来还原每种颜色，这可能不是最有效的训练任务。反过来，红灯若代表此路扣分，忽略颜色就会导致错误。关键问题是哪些区别对未来行动有用，而不是“像素一概没用”。</p><p>MuZero把过去观察压成根隐状态，在隐状态上对候选动作展开树；训练模型预测奖励、价值与动作先验，而不要求生成原始观测。部署时决定下一步前仍做树搜索。这与先在想象中训练一个策略、真实执行时直接调用它不同，也不等于训练数据从来不需要真实环境。</p></div><div><h4>建模｜表示、动态、预测三个函数不能互换</h4><p>s⁰=h(o历史)；(rᵏ,sᵏ)=g(sᵏ⁻¹,aᵏ)；(pᵏ,vᵏ)=f(sᵏ)。</p><p>h只在根使用真实历史，g可沿假想动作推出子状态并给预计一步奖励，f在节点告诉搜索“哪些动作值得优先试”和“若从这里继续可得多少”。p是搜索先验，不是最后必须执行的动作；v是一个截断估计，不是已经拿到的奖励。</p><p>训练要把三种信号与正确时间对齐。取某个真实时刻t开根，沿回放中的实际动作展开；第k步预测的r去对照对应真实奖励，p去对照当初或重新搜索得到的访问分布π，v去对照n步回报或终局。若最后动作得到1分，却把这个1贴到了每个假想未执行动作上，系统会把所有路线都学成有奖。只有真实走过的动作有直接奖励监督；其他动作的外推靠网络结构、覆盖与后续探索。</p></div><div><h4>展开｜不增加一张新图片，怎么把根动作排个新顺序？</h4><p>做一棵单人玩具树，无须处理对手视角，γ=.9。根处M的即时奖为0，叶预测.8；另一枝N的即时奖.4、叶预测.2。深度1截断回报分别是.72与.58，暂选M。展开第二步发现M之后即时0、叶估.5，总回报0+.9×0+.81×.5=.405；N之后即时.3、叶估.1，回报.4+.9×.3+.81×.1=.751。一次更深展开改变排序。若第二步g在N分支把.3误预测成0且叶也错成0，N回落到.4，深搜反而可能偏向M。</p><p>真正的树不是每回合把全部叶子均匀算完。选择在节点平衡已估动作价值Q、由p引导的探索和动作访问次数；让较少拿到访问但有先验的动作也可能被试。展开叶得到一次估值，沿父链回传并更新次数及动作平均值。训练标签可取根访问分布而非一次贪心动作。我们的穷举小树只隔离“回传/深度”这个机制，既没有实现完整MCTS，也不能复制原表成绩。双人零和博弈回传需保持各节点的玩家视角或换符号，单人例不可原样照搬。</p><p>再亲手走一次真正带访问计数的树。下面沿用M/N与N分支回报，但刻意把根M的第一眼叶估换成−.2，测试“有好先验却遇到坏证据”。根先验p(M)=.7、p(N)=.3，初始N与累计回报W均0。可手算的PUCT式评分取 Q(a)+p(a)√max(1,ΣN)/(1+N(a))，未访问Q=0，Q=W/N。这里固定探索系数1、不缩放Q、不加根噪声；论文的搜索常数/归一化及游戏视角需另行配回，教学规则都写在台面。</p><p>① 两项分数.7与.3，选M；g展开到新节点、预测奖励0，f给叶−.2，回传−.18。M现在N=1、Q=−.18。② 根分数M=−.18+.7/2=.17，N=.3，选N；它的即时奖.4、叶.2，回传.58，于是N的次数1、Q=.58。③ 根两项约.315和.792，再选N。N已经展开，沿它唯一可行动作展开下一节点，得到.3与叶.1，根回传.751。因此根N访问2次，Q=(.58+.751)/2=.6655；M访问1次，Q=−.18。在温度1、按次数归一化的例子里，搜索标签π=(1/3,2/3)，不是原先预测的(.7,.3)。不要把“只有一次回传提高”误说成策略权重已训练。</p><p>现在从真环境回放中实际走N及它的后续，真奖励.4、.3，另有冻结末值引导.1。给t时刻编码h训练的根价值靶为.4+.9×.3+.81×.1=.751（两步引导标签而非真终局）；策略靶是刚才树上的访问比例；g在动作N展开的第一步奖励靶才是.4。若当前f根输出(.7,.3)，这两个类别的策略交叉熵约.921，训练倾向给N更高概率。即便真奖励碰巧等于节点预测，也不能用根Q=.6655替代真实奖励监督；它汇合的是不同深度的搜索备份。</p></div><div><h4>证据｜增加搜索预算和训练更多帧是同一件事吗？</h4><blockquote><p>证据与边界。§3 式(1)和图1是三项监督与规划/行为/训练分离；§4 表1 原版 Atari 20B 帧中位 human-normalized 2041.1%、均值4999.2%；Reanalyze 是另一配置，200M 帧、中位731.1%，不能写成同一训练预算。图3 Atari 搜索从 50 增至约100 次后收益趋缓，Go 在该实验中仍随秒级思考显著改善。不等于可从未见动作保证学到正确规律，不是对不完全信息扑克或任意随机环境的保证。</p></blockquote><p>用算法名相同不能跨数据量作公平比较。“训练时再分析旧数据”“增加推理时模拟次数”“改善环境模型”分别花不同的钱。最干净的第一步是冻结同一个检查点，测试相同对手/初态，唯一改变每步模拟次数，画胜率与决策时间；再固定搜索比较两个模型的奖励与价值校准。若多搜没提升，可能已饱和，也可能树把错误的模型当真了。</p></div><div><h4>复演｜从两层回传到可以诊断的棋局</h4><h5>独立运行｜Python 3 标准库</h5><pre><code>gamma=.9
+paths={&#x27;M&#x27;:(0,.8,0,.5),&#x27;N&#x27;:(.4,.2,.3,.1)}
+for a,(r,v,r2,v2) in paths.items():
+    print(a,&#x27;one:&#x27;,round(r+gamma*v,3),
+          &#x27;two:&#x27;,round(r+gamma*r2+gamma**2*v2,3))
+def score(r,r2,v2): return round(r+gamma*r2+gamma**2*v2,3)
+assert score(0,0,.5)==.405 and score(.4,.3,.1)==.751
+print(&#x27;N only reward error:&#x27;,score(.4,0,.1),&#x27;N both wrong:&#x27;,score(.4,0,0))
+from math import sqrt,log
+P={&#x27;M&#x27;:.7,&#x27;N&#x27;:.3};ng={&#x27;M&#x27;:0,&#x27;N&#x27;:0};W={&#x27;M&#x27;:0.,&#x27;N&#x27;:0.}
+def select():
+    return max(P,key=lambda a:(W[a]/ng[a] if ng[a] else 0)
+                 +P[a]*sqrt(max(1,sum(ng.values())))/(1+ng[a]))
+for i in range(3):
+    a=select()
+    if i==0: gross=0+.9*(-.2) # expand M
+    elif i==1: gross=.4+.9*.2 # expand N
+    else: gross=.4+.9*(.3+.9*.1) # N has one legal child
+    ng[a]+=1;W[a]+=gross
+    print(&#x27;visit&#x27;,i+1,a,&#x27;N&#x27;,dict(ng),&#x27;Q&#x27;,[(k,round(W[k]/ng[k],4)) for k in P if ng[k]])
+assert ng=={&#x27;M&#x27;:1,&#x27;N&#x27;:2}
+print(&#x27;policy CE&#x27;,round(-sum(ng[k]/3*log(P[k]) for k in P),4))</code></pre><details><summary>展开已运行的输出与核对</summary><pre>M one: 0.72 two: 0.405
+N one: 0.58 two: 0.751
+N only reward error: 0.481 N both wrong: 0.4
+visit 1 M N {&#x27;M&#x27;: 1, &#x27;N&#x27;: 0} Q [(&#x27;M&#x27;, -0.18)]
+visit 2 N N {&#x27;M&#x27;: 1, &#x27;N&#x27;: 1} Q [(&#x27;M&#x27;, -0.18), (&#x27;N&#x27;, 0.58)]
+visit 3 N N {&#x27;M&#x27;: 1, &#x27;N&#x27;: 2} Q [(&#x27;M&#x27;, -0.18), (&#x27;N&#x27;, 0.6655)]
+policy CE 0.9215</pre></details><p>先把代码中两个叶估计固定成零，看哪一个排序首先改变；再只把N第二步奖励改成.0，看是否足以反转，并与“连叶也错成0”的情况分开。完整小项目用井字棋规则生成对局和合法动作；训练h/g/f预测上述三个目标。独立裁判才有权改真棋盘。比较(1)只按f先验，(2)同一检查点模拟16与64次，(3)真实规则树作诊断参考。真实规则树的信息更强，不应把它当同输入的学习模型对照来夸性能。</p><blockquote><p>复现。本地井字棋或小型 Connect Four：先人工写真规则作为只用于数据与裁判的环境，再做学习模型 h/g/f；直接策略、固定 16/64 次模型搜索、真规则搜索上界用同批种子对局。验收动作价值校准、对同固定对手胜平负和排名成本，明确独立切分棋局；搜索不要调用裁判模拟器。原规模按附录 B–I 的动作重复、unroll=5、棋类800/Atari50模拟、100万训练批执行，先用论文伪代码/官方补充然后追踪实现差异，原文表1吞吐不能平移到 4060。</p></blockquote></div><div><h4>迁移｜两个隐状态完全相同，是压缩成功还是丢失信息？</h4><details><summary>在两幅图像中得分与当前最优动作都一样，但只有一幅图在两步后可以走捷径。把它们压成同一状态对策略有害吗？</summary><p>取通向捷径的那串动作。若同一隐状态和动作产生同一预测轨迹，它无法同时表达两种真实回报。短期当前动作相同不足以保证在新策略、新奖励或更深搜索下等价。用能到达差异的动作序列来反例检验。</p></details><details><summary>你赢得更多，但搜索调用增加4倍，该怎么报告？</summary><p>分两问：固定每步时延/模型调用时优势还在吗；在允许多算时奖励增加的代价多大。将探索/动作合法性/对手与随机种子固定。提升若只在大预算出现，可以是合理的搜索效果，不能声称模型本身提高了同样幅度。</p></details></div></div><h4>回到这门课，怎样用？</h4><p>两条动作的先验与搜索后访问次数结论相反：A 先验0.7、B先验0.3，真实采样搜索访问A四次、B六次，温度1。真环境刚执行B，得到即时奖励−1。哪项监督策略，哪项监督动力学奖励头？仅凭这一步能就地判定B价值头为−1吗？</p><details><summary>看完整推理和不成立的条件</summary><p>访问次数归一化给目标π=(0.4,0.6)，不是把先验(.7,.3)照抄进交叉熵，也不是把选择的一次动作当整条分布。真实环境B上的−1监督对应展开步的奖励预测。价值目标还要明确时间点、视角、未来真实回报、是否终止以及是否用搜索值bootstrap；非终止状态不能仅凭即时奖励−1裁定整段价值为−1。把相同节点换成对方行动时先在固定视角与轮到谁行动的视角之间作一致转换，再作带折扣的回传。</p></details></details><!--/qdepth-embed:3-foundations-4--></section><section class="lab" id="plan"><div class="labtag">实验 2 · 想象未来与滚动规划</div><h2>看得更远就一定选得更好吗？</h2><p>当前在第 1 格、目标是第 4 格。每步从 −1、0、+1 选；每步得分是负的目标距离。模型可以错误地相信「原地等」有 +3 额外奖励。调整规划长度，看模拟最优动作是否能骗过规划器。</p><div class="screenonly"><div class="controls">
+<label>计划长度 <b id="pLabel"></b><input id="horizon" type="range" min="1" max="5" value="2"></label><label>模型类型<select id="bias"><option value="0">准确奖励</option><option value="3">误把等待当奖励</option></select></label>
+</div><p id="pResult" class="read" aria-live="polite"></p></div><p><b>想一想：</b>准确模型选向目标走；错误模型可能一直等。真实回报由独立环境来算。这里枚举长度 H 的全部序列作为教学演示，H 增大会增加搜索预算，不是公平的性能消融。实际实验需固定预算。</p><div class="chapter-end screenonly"><div class="choices"><a data-flow href="#foundations-4">← MuZero</a><a data-flow href="#errors">接着读 · 多步误差传播 →</a><label><input type="checkbox" data-mark="plan">标记已读</label><label><input type="checkbox" data-save="plan">收藏</label></div><details><summary>写下思路或保留一个问题</summary><label>实验 · 规划与偏差 · 本地自动保存<textarea data-note="plan" maxlength="5000" rows="4"></textarea></label><div class="choices"><button data-ask="plan">整理提问文本</button><a href="#records">查看记录</a></div><textarea aria-label="可手动复制的提问" readonly hidden rows="5"></textarea></details></div></section><section class="book" id="errors"><div class="labtag">模型误差　/　数值与控制</div><h2>一步只错一厘米，走十步会错多少？</h2>
+<p>把上一节模型的两种错误分开。等待多得 3 分，是奖励函数错了，即使每次位置都算准，规划器也会拼命找“刷分”的路。本节反过来，奖励完全正确，位置却每步多报一点。训练时总喂真实出发点，连续使用时却要吃自己的输出。这两个考试不一样。</p>
+<div class="formula">真环境 x′=Lx+a　　模型 x̂′=Lx̂+a+ε<br>相减得 e′=Le+ε，e₀=0<br>e₁=ε，e₂=(1+L)ε，e₃=(1+L+L²)ε</div>
+<p>先固定动作序列，L 表示上一次位置差会传多远，ε 是每步同方向的系统偏差。L=1 时线性累加；L=0.5 时整数步误差逐渐接近 2ε；L=2 时十步达到 1023ε。不是步数本身造成指数增长，而是每一步又把旧差异放大了。</p><article class="experiment" id="drift"><h3>中途重新看一眼，有多大用？</h3>
+<div class="choices screenonly"><label>传递系数 L<select id="gain"><option>0.5</option><option selected>1</option><option>1.2</option><option>2</option></select></label><label>每步偏差（厘米）<input type="range" id="eps" min="0" max="10" value="1"><output id="ep"></output></label><label>几步后校准<select id="refresh"><option>1</option><option selected>3</option><option>5</option><option>10</option></select></label><button data-reset="drift">复原</button></div>
+<div id="graph"></div><p class="read" id="drift-out" aria-live="polite"></p><p>蓝色是不校准，橙色是收到精确观测后从真值重新出发。图上记录每次校准之前的预测误差。纵轴随最大值缩放，比较曲线时读数值。默认十步分别为 10 和 1 厘米，而校准组全过程最大误差为 3 厘米。重新观察能消掉起点偏差，不能治好每一步的 ε。</p></article>
+<h3>能把这个结果搬到神经网络吗？</h3><p>假设同一个动作下，真动力学对位置变化的放大倍数不超过 L，且在想象访问的每个位置上，模型的一步最大误差不超过 ε。插入中间项 f(x̂,a) 并用三角不等式，得到 |e′| ≤ ε + L|e|。这次是上界，不是预测曲线。只有测试集的平均 MSE 时不满足“每个位置”的前提；两个闭环选择不同动作时也不能不加条件地套这个式子。</p>
+<p>实际 MPC 不会等走错十步才纠正：从最新观察重算一整段计划，只执行第一步。即使第一步可行，下次把新的末端约束放进来也未必还有解。比如只看到前面一格有路，走过去却来不及刹车。缩短想象、给末端估值、限定可回到安全区的终点，是三种不同的干预。</p><details><summary>选练：误差正负完全独立且均值为零，L=1，标准差都是 1 厘米，十步还是 10 厘米吗？</summary><p>独立噪声求和的方差是 10 平方厘米，均方根误差 √10≈3.16 厘米，期望带符号误差为 0。若同一批传感器整体偏正，独立零均值假设就不成立。</p></details><div class="chapter-end screenonly"><div class="choices"><a data-flow href="#plan">← 实验 · 规划与偏差</a><a data-flow href="#actions">接着读 · 从相关到干预 →</a><label><input type="checkbox" data-mark="errors">标记已读</label><label><input type="checkbox" data-save="errors">收藏</label></div><details><summary>写下思路或保留一个问题</summary><label>多步误差传播 · 本地自动保存<textarea data-note="errors" maxlength="5000" rows="4"></textarea></label><div class="choices"><button data-ask="errors">整理提问文本</button><a href="#records">查看记录</a></div><textarea aria-label="可手动复制的提问" readonly hidden rows="5"></textarea></details></div></section><section class="book" id="actions"><div class="labtag">反事实　/　从看见到干预</div><h2>一段录像里，刹车总和事故一起出现</h2>
+<p>用公开视频训练动作模型，会遇到一种比模糊更棘手的错误：对观察数据的预测完全正确，却给出错误的行动建议。假设 100 段路况里有 20 次危险。危险时有 18 次刹车、2 次没刹；安全时有 8 次刹车、72 次没刹。危险在刹车之前就存在。</p>
+<figure><svg viewBox="0 0 420 146" role="img" aria-label="危险程度同时影响司机是否刹车和事故概率，刹车本身也可能影响事故概率"><defs><marker id="arr" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3 0 6" fill="#28565d"/></marker></defs><g fill="#e2f3ed" stroke="#73a999"><rect x="147" y="6" width="126" height="41" rx="10"/><rect x="12" y="98" width="126" height="41" rx="10"/><rect x="282" y="98" width="126" height="41" rx="10"/></g><g font-size="16" text-anchor="middle" fill="#15404a"><text x="210" y="33">危险程度</text><text x="75" y="124">是否刹车</text><text x="345" y="124">是否出事故</text></g><path d="M166 49L86 95M254 49L334 95M142 119H278" fill="none" stroke="#28565d" stroke-width="2" marker-end="url(#arr)"/></svg><figcaption>顺着下方箭头才是你想问的效应。绕经上方的路径也会产生相关性。</figcaption></figure>
+<p>为了把逻辑看清，给一个假想机制：遇险不刹，事故率 80%；遇险刹车，降到 40%；安全时两者都是 1%。统计录像中的刹车组，事故期望为 (18×0.4+8×0.01)/26 = 28%；不刹车组只有 (2×0.8+72×0.01)/74 ≈ 3.14%。难道刹车让事故更多？</p><article class="experiment" id="confound"><h3>只改司机习惯，不改物理机制</h3>
+<div class="choices screenonly"><label>遇险刹车概率 <input id="danger" type="range" min="0" max="100" value="90"><output id="dang"></output></label><label>安全刹车概率 <input id="safe" type="range" min="0" max="100" value="10"><output id="saf"></output></label><button data-reset="confound">复原</button></div>
+<div id="confound-out" aria-live="polite"></div><p>把两个滑杆调到同一个非极端概率。各组路况占比相同，观察和干预才重合。若固定同一批 20% 危险的路况，全部刹车的事故率为 0.2×0.4+0.8×0.01=8.8%，全部不刹则为 16.8%。这两个值来自设定的机制，不是从未覆盖的录像里凭空算出。</p></article>
+<p><b>借这个例子读接下来的论文：</b>无人标注视频中的“动作”可能编码了镜头、下坡或司机的选择习惯。要检验按钮真能控制什么，可在安全模拟器中复制同一状态，固定随机性，只改一个动作，再看哪个对象发生了可预测的变化。单纯把动作符号喂给网络，不等于因果效应已被识别。</p><details><summary>如果司机只在危险时刹车，可不可以在两个路况组里各算一次差？</summary><p>不行。危险组没有不刹的对照，安全组也没有刹车样本。这叫缺乏重叠。除非另有安全干预数据或额外可信的结构假设，不能宣称从录像估出了两种动作的效果。</p></details><div class="chapter-end screenonly"><div class="choices"><a data-flow href="#errors">← 多步误差传播</a><a data-flow href="#vision-1">接着读 · V-JEPA 2 →</a><label><input type="checkbox" data-mark="actions">标记已读</label><label><input type="checkbox" data-save="actions">收藏</label></div><details><summary>写下思路或保留一个问题</summary><label>从相关到干预 · 本地自动保存<textarea data-note="actions" maxlength="5000" rows="4"></textarea></label><div class="choices"><button data-ask="actions">整理提问文本</button><a href="#records">查看记录</a></div><textarea aria-label="可手动复制的提问" readonly hidden rows="5"></textarea></details></div></section><section class="book lesson" id="vision-1"><div class="paper-meta"><span class="labtag">视觉与控制 · 论文精读 05</span><label class="subtle"><input type="checkbox" data-mark="vision-1"> 标记已读</label></div><h2>V-JEPA 2｜不用把未来画出来，也能选对动作吗？</h2><p><strong>题名中译</strong>　《V-JEPA 2：用自监督视频模型实现理解、预测与规划》。Assran 等，2025。<a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2506.09985">论文主页</a> · <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/html/2506.09985v1">原文：图 2、图 6–7、表 2–3</a></p>
+<h3 id="unit-7-从一张桌子的照片入手">从一张桌子的照片入手</h3>
+<p>给你一张桌面的照片、一只红杯，以及一张目标照片：红杯现在在左边，目标是把它放到右边的杯垫上。候选动作有两套。A 把杯子移到了杯垫上，但阳光投下的影子变了；B 几乎复刻了原来的光照，却把杯子留在原处。<strong>按整张图的像素误差选，可能选到 B。</strong> 这不是像素有错，而是这个距离未必符合你的任务。</p>
+<p>用一个故意简化的例子算一下。图像分为 100 个格子，每格值 0 到 1。A 的阴影让 80 格各差 0.1，杯子位置全对，平均绝对误差是 8/100=0.08；B 只错 4 个关键格，每格差 1，误差却只有 0.04。换成只记录「杯子位置、是否稳放」的理想特征，排序可能反过来。<strong>真实编码器并不知道你心里那两个变量</strong>，它是否保留了必要细节必须检验。</p>
+<h3 id="unit-7-摘要导译">摘要导译</h3>
+<p>作者先用含超过 100 万小时网络视频的图像与视频数据预训练表征模型，不提供执行动作；再用不足 62 小时的 DROID 机器人交互视频及配套状态、动作信息训练一个动作条件预测器。前者用于理解和预测视频中的信息，后者用于评估候选动作会怎样改变场景。作者在两个新实验室里用目标图像规划机械臂动作，不依赖这些实验室的任务专门训练。这里的「零样本」指向新部署环境和任务，不等于训练过程从未接触机器人数据。</p>
+<h3 id="unit-7-第一层用被遮住的部分教模型学特征">第一层：用被遮住的部分教模型学特征</h3>
+<p>读原文公式 1，先认清左边是谁预测，右边是谁给目标。</p>
+<pre class="text"><code>视频的一部分可见 → 在线编码器 E → 预测器 P + 缺失位置 → 预测特征
+完整视频         → 目标编码器 E&#39;                    → 目标特征
+                                   在遮挡位置计算 L1 差异</code></pre>
+<p>目标编码器的参数由在线编码器做指数移动平均更新，计算目标特征时不让梯度从目标分支反传。两者配合，缓解网络只学到常数表征的风险。遮挡的位置不必都在最后，因此这一步的「填补缺失」和严格按时间预测未来是两种训练任务。</p>
+<p>原文将视频切成大小为 2×16×16 的小块，三个轴依次为时间、高和宽。举例：16 帧、224×224 的片段，不计额外标记和遮挡时有 8×14×14=1568 个时空位置。预测器要补的是相应位置的特征向量，而非逐一输出 RGB 值。<strong>向量也可能很大，预测特征不自动保证压缩率更高。</strong></p>
+<h3 id="unit-7-第二层从会看走到能比较两个动作">第二层：从「会看」走到「能比较两个动作」</h3>
+<p>V-JEPA 2-AC 冻结视觉编码器，额外训练带动作的时序预测器。它读取视觉特征、机械臂末端状态和动作，不让当前预测看见后续帧。训练时有两种练法：</p>
+<ul>
+<li><strong>Teacher forcing（教师强制）</strong>：每一步都给真实观测编码，练好局部的下一步预测。</li>
+<li><strong>Rollout（滚动展开）</strong>：把上一步预测送回模型，训练它在自己造成的偏差上继续推演。第一步差一点，后面可能差很多，所以这不只是重复练习。</li>
+</ul>
+<p>规划时，算法用交叉熵法（CEM）采样多套动作序列，按预测终点与目标特征的 L1 距离筛选，保留较好的样本重新估计采样分布。得到方案后只执行第一个动作，读回新观测再规划。这里的 CEM 是优化候选动作的搜索方法，不是分类器的交叉熵训练损失。</p>
+<p><strong>手算一次。</strong> 设目标特征为 (0.8, 0.1)，方案 A 的预测终点是 (0.7, 0.3)，方案 B 是 (0.6, 0.0)。距离都是 0.3。此时规划目标根本无法区分 A、B。若再提供「接触稳定度」维度，目标为 1，A、B 各预测 0.9、0.2，则等权 L1 变成 0.4 和 1.1。示例只演示表征如何改变决策，论文没有人工指定这三个维度。</p>
+<h3 id="unit-7-看表-2-时盯住最容易误读的一组数">看表 2 时，盯住最容易误读的一组数</h3>
+<div class="tablebox"><table>
+<thead>
+<tr class="header">
+<th>V-JEPA 2-AC</th>
+<th style="text-align: right;">抵达目标位置</th>
+<th style="text-align: right;">抓起盒子</th>
+<th style="text-align: right;">把盒子拿起并放到指定处</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>实验室 1</td>
+<td style="text-align: right;">10/10</td>
+<td style="text-align: right;">3/10</td>
+<td style="text-align: right;">8/10</td>
+</tr>
+<tr class="even">
+<td>实验室 2</td>
+<td style="text-align: right;">10/10</td>
+<td style="text-align: right;">2/10</td>
+<td style="text-align: right;">5/10</td>
+</tr>
+</tbody>
+</table></div>
+<p>为什么「拿起再放下」看上去反而好于「抓起」？两列是分开运行的任务。拿放任务除了终点照片还给了两张中间目标照片，按预定步数切换；不能把最后一列当成第二列成功样本的子集。每项仅 10 次，一次成败就是 10 个百分点。表 3 的另一项对比在一张 RTX 4090 上给出这套模型每次规划约 16 秒；这是特定搜索预算下的一次决策，不是视频帧率，也不表示已经能实时控制。</p>
+<h3 id="unit-7-自测与解析">自测与解析</h3>
+<ol type="1">
+<li>把视频动作分类 Top-1 的 77.3% 说成机器人控制成功率，错在哪里？</li>
+<li>若生成图像很糊，但特征目标距离能正确排序所有候选，能断言模型已经学全物理规律吗？</li>
+</ol>
+<p><strong>答案。</strong> ① 77.3% 来自 Something-Something v2 的视频识别评测，统计的是分类结果；机械臂任务用独立环境中的执行结果判分。② 不能。它只表明该候选集上排序好；漏掉的接触、遮挡或物体状态在另一批任务里可能很重要。反过来，若只评价像素，也可能错杀适合规划的模型。</p>
+<h3 id="collapse">让特征彼此接近，会不会全变成一个数？</h3><p>若预测端和目标端都能随意改变，输出一个常向量就能让特征差消失，却没法区分目标杯和桌面。目标分支停止反向传播、随在线编码器缓慢更新，改变了学习动力学，但不是数学上的免疫证明。诊断时既要看不同片段的特征方差，又要比较对动作有意义的邻近关系：同一只杯子换灯光应少变，换成空桌应多变。方差不为零也可能只是在编码背景。</p><div class="chapter-end screenonly"><div class="choices"><a data-flow href="#actions">← 从相关到干预</a><a data-flow href="#vision-2">接着读 · Genie →</a><label><input type="checkbox" data-save="vision-1">收藏</label></div><details><summary>写下思路或保留一个问题</summary><label>V-JEPA 2 · 本地自动保存<textarea data-note="vision-1" maxlength="5000" rows="4"></textarea></label><div class="choices"><button data-ask="vision-1">整理提问文本</button><a href="#records">查看记录</a></div><textarea aria-label="可手动复制的提问" readonly hidden rows="5"></textarea></details></div><aside class="yc-case" id="yc-depth-vision-1"><span class="yc-tag">推演室 · 可复算的教学例，不是论文实测</span><h3>特征距离变小，为什么动作却选错？</h3><p>目标状态是门开、背景为暗。把观察压成二维特征 (门态,亮度)。动作甲到 (1,1)，动作乙到 (0,0)，目标为 (1,0)。甲真正开门却改变了灯，乙只让灯保持暗。若距离 d²=w门·Δ门²+w灯·Δ灯²，两个权重决定模型到底在优化什么；不是所有特征空间的「近」都等于任务成功。</p><p>权重为 (4,1) 时，甲代价1、乙4；换成 (1,4) 就反选。用随机视频训练的好特征要拿动作条件实验再校准：保持起点，分别执行两种动作，记录门锁而非仅记录全图平均像素。特征预测准确、动作能改变预测、学到的距离对任务有意义，是三件不同的证据。本例检验代价选择，不代替对特定机器人论文成绩的复现。</p><details><summary>看可运行的 Python 3 与结果</summary><pre><code>for wd,wl in [(4,1),(1,4)]:
+    costs=[wd*(o-1)**2+wl*b**2 for o,b in ((1,1),(0,0))]
+    print('代价',costs,'挑选',('开门','不开门')[costs.index(min(costs))])</code></pre><p>代码从头运行的逐项输出：</p><div class="yc-trace">代价 [1, 4] 挑选 开门
+代价 [4, 1] 挑选 不开门</div></details></aside><!--qdepth-embed:12-vision-1--><details class="qdepth-inline" style="max-width:100%;min-width:0;overflow-wrap:anywhere;margin:1.3rem 0;padding:.7rem;border:1px solid #7ba99c;border-radius:.5rem"><summary><strong>展开完整讲堂：V-JEPA 2：表征接近目标，究竟是物体对齐还是背景对齐？</strong></summary><p>原课把目标从像素误差换成表征距离，现在把“能比较两个末态”升级为有动作条件的滚动规划和真实观测更新。</p><p><a download="p12.html" href="data:text/html;base64,PCFkb2N0eXBlIGh0bWw+PGh0bWwgbGFuZz0iemgtQ04iPjxoZWFkPjxtZXRhIGNoYXJzZXQ9InV0Zi04Ij48bWV0YSBuYW1lPSJ2aWV3cG9ydCIgY29udGVudD0id2lkdGg9ZGV2aWNlLXdpZHRoLGluaXRpYWwtc2NhbGU9MSI+PHRpdGxlPlYtSkVQQSAy772c5oqK55yL6L+H5aSn6YeP6KeG6aKR55qE57yW56CB5Zmo5o6l5Yiw5Y+v6YCJ5Yqo5L2c55qE6KeE5YiS5ZmoPC90aXRsZT48c3R5bGU+Kntib3gtc2l6aW5nOmJvcmRlci1ib3h9Ym9keXttYXJnaW46MDtiYWNrZ3JvdW5kOiNmNWY0ZWQ7Y29sb3I6IzE3MmQzMjtmb250OjE3cHgvMS43OCBzeXN0ZW0tdWksc2Fucy1zZXJpZn1oZWFkZXIsbWFpbixmb290ZXJ7bWF4LXdpZHRoOjkyMHB4O21hcmdpbjphdXRvO3BhZGRpbmc6MThweCBjbGFtcCgxNnB4LDV2dyw2NHB4KX1oZWFkZXJ7YmFja2dyb3VuZDojMTIzYjQwO2NvbG9yOiNmOWZhZjN9aGVhZGVyIGF7Y29sb3I6I2U3ZmZlN31oZWFkZXIgcHtjb2xvcjojZDhlOGQ3fW1haW57YmFja2dyb3VuZDojZmZmZWY5fXNlY3Rpb257cGFkZGluZzoxNnB4IDA7Ym9yZGVyLWJvdHRvbToxcHggc29saWQgI2M2ZDJjYn1oMSxoMixoM3tsaW5lLWhlaWdodDoxLjM1fWgxe2ZvbnQtc2l6ZTpjbGFtcCgyNnB4LDR2dyw0MnB4KX1oMntjb2xvcjojMTI1OTRlO2ZvbnQtc2l6ZToxLjM1cmVtfWgze2ZvbnQtc2l6ZToxLjFyZW19bmF2e2Rpc3BsYXk6ZmxleDtnYXA6LjZlbTtmbGV4LXdyYXA6d3JhcH1he2NvbG9yOiMwNzU4NGU7dGV4dC1kZWNvcmF0aW9uLXRoaWNrbmVzczoxcHg7dGV4dC11bmRlcmxpbmUtb2Zmc2V0OjNweDtvdmVyZmxvdy13cmFwOmFueXdoZXJlfXByZSxjb2RlLC5tYXRoe2ZvbnQ6IC45NHJlbS8xLjYgdWktbW9ub3NwYWNlLG1vbm9zcGFjZTtiYWNrZ3JvdW5kOiNlZGYyZWQ7cGFkZGluZzoxMHB4O2JvcmRlci1yYWRpdXM6NnB4O3doaXRlLXNwYWNlOnByZS13cmFwO292ZXJmbG93LXdyYXA6YW55d2hlcmV9ZGV0YWlsc3tib3JkZXI6MXB4IHNvbGlkICM5ZmJhYjA7Ym9yZGVyLXJhZGl1czo2cHg7bWFyZ2luOjE0cHggMDtwYWRkaW5nOjhweCAxM3B4fXN1bW1hcnl7Y3Vyc29yOnBvaW50ZXI7Zm9udC13ZWlnaHQ6NzAwfXB7bWFyZ2luOi42NWVtIDB9Lm5vdGV7Zm9udC1zaXplOi44N3JlbTtjb2xvcjojNDk2MjVhfWZvb3Rlcntmb250LXNpemU6Ljg1cmVtfWJsb2NrcXVvdGV7Ym9yZGVyLWxlZnQ6M3B4IHNvbGlkICM2OGE4OWQ7cGFkZGluZy1sZWZ0OjE0cHg7bWFyZ2luLWlubGluZTowfTwvc3R5bGU+PC9oZWFkPjxib2R5PjxoZWFkZXI+PG5hdj48YSBocmVmPSIuLi92Mi93b3JsZC5odG1sI3YtamVwYS0yc2VsZi1zdXBlcnZpc2VkLXZpZGVvLW1vZGVscy1lbmFibGUtdW5kZXJzdGFuZGluZy1wcmVkaWN0aW9uLWFuZC1wbGFubmluZyI+6L+U5Zue5Y6f6K665paH6K++44CB5Ye65aSE5LiO5pen5YaF5a65PC9hPiA8YSBocmVmPSIuLi9pbmRleC5odG1sIj7lm5vnur/noJTnqbbpppbpobU8L2E+PC9uYXY+PHA+5LiW55WM5qih5Z6L57K+6K6yIMK3IDEyIC8g5Y6f6K665paH5LiO54us56uL5pWZ5a2m5a6e6aqM5YiG5YiXPC9wPjxoMT5WLUpFUEEgMu+9nOaKiueci+i/h+Wkp+mHj+inhumikeeahOe8lueggeWZqOaOpeWIsOWPr+mAieWKqOS9nOeahOinhOWIkuWZqDwvaDE+PHA+Vi1KRVBBIDLvvZxTZWxmLVN1cGVydmlzZWQgVmlkZW8gTW9kZWxzIEVuYWJsZSBVbmRlcnN0YW5kaW5nLCBQcmVkaWN0aW9uIGFuZCBQbGFubmluZzwvcD48L2hlYWRlcj48bWFpbj48bmF2PjxhIGhyZWY9IiNwcm9ibGVtIj7kuLrkvZXnnIvnmoTotorlpJrkuZ/mnKrlv4Xnn6XpgZPmjInpkq7or6XmjInlk6rovrk8L2E+IDxhIGhyZWY9IiNtZWNoYW5pc20iPuS4pOmYtuauteeahOaOpeWPozwvYT4gPGEgaHJlZj0iI3RyYWNlIj7lt7LmnInpooTmtYvlmajlpoLkvZXpgInliqjkvZw8L2E+IDxhIGhyZWY9IiNleHBlcmltZW50Ij7lrp7pmYXor4Hmja7pl67kuobkuInkuKrkuI3lkIzpl67popg8L2E+IDxhIGhyZWY9IiNyZXByb2R1Y2UiPuaKiuaVtOS4quWbnui3r+WcqOacrOWcsOi/kOihjDwvYT4gPGEgaHJlZj0iI3RyYW5zZmVyIj7mjaLkuIDkuKrmkYTlg4/lpLQ8L2E+IDwvbmF2PjxzZWN0aW9uIGlkPSJwcm9ibGVtIj48aDI+5Li65L2V55yL55qE6LaK5aSa5Lmf5pyq5b+F55+l6YGT5oyJ6ZKu6K+l5oyJ5ZOq6L65PC9oMj48cD7lkIzkuIDlvKDmoYzkuIrmu5HlnZfnhafniYd4PTDvvIzkurrlnKjkuI3lkIzor5XmrKHmjInlt6bjgIHlj7PplK7vvIzkuIvkuIDlvKDnhafniYfnmoTkvY3nva7liIbliKvkuLriiJIx44CBKzHjgILmsqHmnInplK7nmoTkv6Hmga/ml7bvvIzmnIDkvJjlnYfmlrnpooTmtYvkuLow77yM6K+v5beuMe+8m+aooeWei+WGjeWkp+S5n+S4jeiDveWHreepuuivu+WHuuS6uuaJi+mHjOeahOmAieaLqeOAguaciemUruS4lOaWueWQkeWumuS5ieW3suWvuem9kO+8jOWHveaVsEYoMCxhKT1h5Zyo546p5YW35pWw5o2u5LiK5rKh5pyJ6L+Z5Liq5q2n5LmJ44CC6L+Z5q2j5piv4oCc6KKr5Yqo55yL6KeG6aKR4oCd5LiO4oCc5Zyo5ZCM5LiA5bGA6Z2i5o2i5Yqo5L2c5Lya5oCO5qC34oCd55qE5Yy65Yir44CC5aSn6KeE5qih5peg5qCH5rOo6KeG6aKR5YWI5pWZ5Lq655yL5Ye656m66Ze057uT5p6E77yM5YaN55So5bCR6YeP5a+56b2Q55qE5Yqo5L2c5pWw5o2u5a2m5o6l5Y+j77yb5ZCO6ICF5LiN6IO955yB55Wl5Li65LiA5Y+l4oCY6Zu25qC35pys4oCZ44CCPC9wPjwvc2VjdGlvbj48c2VjdGlvbiBpZD0ibWVjaGFuaXNtIj48aDI+5Lik6Zi25q6155qE5o6l5Y+j772c5YWI5a2m54m55b6B77yM5YaN6K6p5Yqo5L2c5pS55Y+Y54m55b6BPC9oMj48cD7nrKzkuIDpmLbmrrXku47op4bpopHpga7lnZflrabooajnpLrvvJrnm67moIfnvJbnoIHlmajop4HlrozmlbTmoLfmnKzvvIzlrabnlJ/nlKjmnKrpga7pg6jliIbpooTmtYvnm67moIfooajnpLrjgILnkIbop6Pnq6/lj6/lnKjlhrvnu5PnibnlvoHkuIrlgZror4bliKvnrYnkuI3lkIzor7vlh7rjgILnrKzkuozpmLbmrrXlm7rlrprop4bop4nnvJbnoIHlmajvvIzorqnliqjkvZzmnaHku7bpooTmtYvlmajor7vljoblj7LnibnlvoHjgIHlj6/op4LmtYvkvY3lp7/lkozliqjkvZznrYnvvIzpooTmtYvkuIvkuIDmraXop4bop4nnibnlvoHjgILliqjkvZzmmK/ov57nu63lkJHph4/vvIzkuI3mmK/nu5nlhajop4bpopHotLTkuKrigJzmjqjigJ3moIfnrb7jgILnm7jpgrvml7bliLvkvY3lp7/lt67kuI7luKflv4Xpobvlr7npvZDvvJvoi6Xmiorml6XlkI7nnJ/lrp7liqjkvZzmiJbluKfor6/loZ7lhaXop4TliJLovpPlhaXvvIzkvJrpgKDmiJDnprvnur/nnIvkvLzlroznvo7jgIHlnKjnur/kuI3og73ov5DooYzjgII8L3A+PHAgY2xhc3M9Im1hdGgiPuaVmeWtpueugOWMliBGX3coeixhKT16K3dh44CC5Y2V5q2l55yf6L2o6L+5IHo9MCxhPTHihpJ6JiN4Mjc7PTHvvJpMPSh34oiSMSnCsuOAgnc9LjXml7bmoq/luqbiiJIx77yM5a2m5Lmg546HLjI15pu05paw6IezLjc144CCPC9wPjxwPuesrOS6jOatpeiLpeaKiuecn+WunuS4remXtOeKtuaAgTHlloLov5vljrvvvIzpooTmtYsxKy43NT0xLjc177yb6Iul5LuO5LiK5LiA5q2l6Ieq5bex5Lqn55Sf55qELjc15ZaC5Zue77yM56ys5LqM5q2l5pivMS4144CC57uI54K555yf5YC8Mu+8muWJjeiAheivr+W3ruW5s+aWuS4wNjI177yM5ZCO6ICFLjI144CC5LiN5piv5ZCM5LiA5Liq5o2f5aSx77yM5LiU6K6t57uD6ICF6Iul5Y+q55yL5YmN6ICF5Lya5L2O5Lyw5rua5Yqo6K+v5beu44CC5Y6f5paH57uT5ZCI5Y2V5q2l5pWZ5biI5by65Yi25ZKM6aKd5aSW5Lik5q2l5rua5Yqo77yb6L+Z5Liq5LiA57u05L6L5Yi75oSP5Y675o6J6KeG6KeJ5bmy5omw5Lul5pq06Zyy6K+v5beu5p2l6Ieq5L2V5aSE44CCPC9wPjwvc2VjdGlvbj48c2VjdGlvbiBpZD0idHJhY2UiPjxoMj7lt7LmnInpooTmtYvlmajlpoLkvZXpgInliqjkvZzvvZzku47lvZPliY3mgIHkuIDnm7TnrpfliLDkuIvkuIDmrKHlhrPnrZY8L2gyPjxwPuebruagh+WbvueahOe8lueggXoqPTHvvIzlvZPliY16PTDjgILkuLrkuobmiYvnrpfvvIznlKjmnInpmZDluo/liJfmnprkuL7ku6Pmm7/ljp/mlofov57nu63lgJnpgInnmoRDRU3vvJvlgJnpgInmr4/mraVh4oiIezAsMX3vvIzlnLDlubPnur8y77yM6KeE5a6a5pWZ5a2m5Luj5Lu3Sj0o5pyr5L2N572u4oiSMSnCsisuMDjCtyjnrKzkuIDmraXkuLow5LiU56ys5LqM5q2l5Li6MSnjgILmnKvpobnmmK/mnKzkvovnmoTlu7bov5/mg6nnvZrvvIzkuI3mmK/orrrmlofmjZ/lpLHjgILnlKh3PS43Ne+8jDAw5Luj5Lu3Me+8jDAx5Li6LjE0MjXvvIwxMOS4ui4wNjI177yMMTHkuLouMjXvvJvpgIkxMO+8jOS9huWPquaJp+ihjOesrOS4gOmhuTHjgILoi6XnnJ/lrp7miafooYzlkI7mu5HlnZflm6DljaHmp73lj6rliLAuMu+8jOaKiuaWsOeFp+eJh+mHjeaWsOe8lueggeabv+aNouWOn+mihOaDs+eahC43Ne+8jOi/meaXtjAw44CBMDHjgIExMOOAgTEx5L6d5qyh5Li6LjY044CBLjA4MjXjgIEuMDAyNeOAgS40Oe+8m+S7jeimgeWGjeaOqOS4gOatpeiAjOS4jeaYr+eFp+WOn+iEmuacrOWBnOS4i+OAguiLpeWunumZheWIsOS6hjHvvIwwMOWImeato+WlveS4ujDvvIzns7vnu5/miY3lupTlgZzmraLjgII8L3A+PHA+6L+Z6YeM5omA5rGC5piv4oCc5Zyo5bey5a2m5bqm6YeP5LiL5Yiw6L6+55uu5qCH4oCd55qE5bqP5YiX77yM5LiN5piv5q+U6L6D5ZOq5byg5Zu+6IKJ55y85ryC5Lqu44CC55uu5qCH55qE6aKc6Imy44CB6KeG6KeS56iN5o2i5Y+v6IO96K6p54m55b6B6Led56a75Y+Y5YyW5aSn5LqO54mp5L2T55yf5L2N56e777yb5pWF6aG75Zyo54us56uL546v5aKD5qOA5p+l55yf5a6e5oiQ5Yqf6ICM5LiN5piv5Y+q5rGH5oql6aKE5rWL5Zmo57uZ6Ieq5bex55qE5YiG5pWw44CCPC9wPjwvc2VjdGlvbj48c2VjdGlvbiBpZD0iZXhwZXJpbWVudCI+PGgyPuWunumZheivgeaNrumXruS6huS4ieS4quS4jeWQjOmXrumimO+9nOWIq+aKiuW7tui/n+OAgeivhuWIq+eOh+WSjOeJqeS9k+aIkOWKn+eOh+ebuOWKoDwvaDI+PGJsb2NrcXVvdGU+PHA+6K+B5o2u5LiO6L6555WM44CC5Zu+MuOAgeWbvjYvN+OAgeW8jygyKeKAkyg1KeWumuS9jeS4pOautea1geeoi+OAguihqDQgU1N2MuacgOmrmDc3LjPvvJvooag1IEVLMTAwIEFjdGlvbiBtZWFuLWNsYXNzIHJlY2FsbEA1IDM5LjfjgILooagz5Lit5Y2VIFJUWCA0MDkw44CB55u45ZCMIGhvcml6b249MeOAgTEw5qyh6L+t5Luj77yM5L2G5YCZ6YCJ5LiN5ZCM77yIODAvODAw77yJ77ya6K+l5a6e6aqM5pyJIDQg5YiG6ZKfL+WKqOS9nCB2cyAxNiDnp5Iv5Yqo5L2c77yM5LiN5piv5Lil5qC8562J5YCZ6YCJ6aKE566X5q+U44CC6KGoMuS4pOS4quWunumqjOWupOOAgeavj+S7u+WKoTEw5qyh77yM5p2v5a2Q5oqT5Y+W5bmz5Z2HNjUl44CB55uS5a2QMjUl77yM5pGG5pS+ODAlLzY1JeOAgnplcm8tc2hvdCDkuI3ooajnpLrmsqHmnInmnLrlmajkurrliqjkvZzmlbDmja7vvIzlkI7orq3nu4PnlKjkuobkuI3liLA2MuWwj+aXtiBEUk9JRO+8jOS7u+WKoeeahOinhuinieWtkOebruagh+WSjOWuieWFqOWKqOS9nOiMg+WbtOW3suacie+8jOaRhOWDj+acuuaRhuS9jemcgOS6uuW3peaRuOe0ouOAgjwvcD48L2Jsb2NrcXVvdGU+PHA+6KGoMueahOWwj+agt+acrOWIhuavjeaEj+WRs+edgOS4gOS4quivleasoeWwseiDveaUueWPmOWNleagvOeahOeZvuWIhuavlO+8m+adr+WtkOS4juebkuWtkOS4jeW6lOWPquaKpeacgOWuueaYk+eahOmCo+mhueOAguihqDPkuI3og73miorkuI3lkIzlgJnpgInmlbDlvZPkuKXmoLznrpflipvljLnphY3nmoTns7vnu5/liqDpgJ/or4Hmja7jgILkuIDkuKrlpJbpg6jmhJ/nn6Xmtojono3lj6/ku6Xlm7rlrprlkIzkuIDop4TliJLlmajlkoznm7jlkIznnJ/lrp7liqjkvZzvvIzlsIblhrvnu5PnibnlvoHmjaLmjonvvJvkuIDkuKrmjqfliLbmtojono3liJnlm7rlrprnibnlvoHmiZPkubHliqjkvZzphY3lr7njgILkuKTogIXliIbliKvpl67igJznnIvkuI3nnIvlvpfop4HigJ3lkozigJzog73kuI3og73pooTmtYvoh6rlt7HpgKDmiJDnmoTlj5jljJbigJ3jgII8L3A+PC9zZWN0aW9uPjxzZWN0aW9uIGlkPSJyZXByb2R1Y2UiPjxoMj7miormlbTkuKrlm57ot6/lnKjmnKzlnLDov5DooYzvvZzku4DkuYjmiY3mmK/nnJ/lrp7nmoTlj43ppojvvJ88L2gyPjxoMz7ni6znq4vov5DooYzvvZxQeXRob24gMyDmoIflh4blupM8L2gzPjxwcmU+PGNvZGU+ZnJvbSBpdGVydG9vbHMgaW1wb3J0IHByb2R1Y3QKdz0uNS0uMjUqKDIqKC41LTEpKTsgYXNzZXJ0IHc9PS43NQpwcmludCgmcXVvdDt0ZWFjaGVyLWZvcmNlZCB2cyByb2xsb3V0LCBNU0UmcXVvdDssKDErdy0yKSoqMiwoMip3LTIpKioyKQpkZWYgcmFua3Moeik6CiAgICByZXR1cm4gWyhwLHJvdW5kKCh6K3cqc3VtKHApLTEpKioyKy4wOCoocD09KDAsMSkpLDQpKSBmb3IgcCBpbiBwcm9kdWN0KFswLDFdLHJlcGVhdD0yKV0KZm9yIHogaW4gWzAsLjIsMV06CiAgICByPXJhbmtzKHopO3ByaW50KCZxdW90O29ic2VydmVkJnF1b3Q7LHosciwmcXVvdDtiZXN0JnF1b3Q7LG1pbihyLGtleT1sYW1iZGEgeDp4WzFdKVswXSkKYXNzZXJ0IFttaW4ocmFua3Moeiksa2V5PWxhbWJkYSB4OnhbMV0pWzBdIGZvciB6IGluIFswLC4yLDFdXT09WygxLDApLCgxLDApLCgwLDApXTwvY29kZT48L3ByZT48ZGV0YWlscz48c3VtbWFyeT7lsZXlvIDlt7Lov5DooYznmoTovpPlh7rkuI7moLjlr7k8L3N1bW1hcnk+PHByZT50ZWFjaGVyLWZvcmNlZCB2cyByb2xsb3V0LCBNU0UgMC4wNjI1IDAuMjUKb2JzZXJ2ZWQgMCBbKCgwLCAwKSwgMS4wKSwgKCgwLCAxKSwgMC4xNDI1KSwgKCgxLCAwKSwgMC4wNjI1KSwgKCgxLCAxKSwgMC4yNSldIGJlc3QgKDEsIDApCm9ic2VydmVkIDAuMiBbKCgwLCAwKSwgMC42NCksICgoMCwgMSksIDAuMDgyNSksICgoMSwgMCksIDAuMDAyNSksICgoMSwgMSksIDAuNDkpXSBiZXN0ICgxLCAwKQpvYnNlcnZlZCAxIFsoKDAsIDApLCAwLjApLCAoKDAsIDEpLCAwLjY0MjUpLCAoKDEsIDApLCAwLjU2MjUpLCAoKDEsIDEpLCAyLjI1KV0gYmVzdCAoMCwgMCk8L3ByZT48L2RldGFpbHM+PHA+56ys5LiA6L2u5Y+q5qih5oufRu+8jOS4jeWHhuivu+ecn+WunuacquadpeOAguWPquacieesrOS4gOatpeaJp+ihjOWQju+8jOa1i+ivleeOr+Wig+aJjeWbnuS8oC4y5oiWMei/meS4gOingua1i+OAguiLpeeoi+W6j+aKiuS4i+S4gOasoeeKtuaAgeiuvuS4uuaooeWei+iHquW3semihOa1i+eahC43Ne+8jOmCo+S7jeaYr+W8gOeOr++8m+Wwhui/meS4ieenjeaDheWGteWQjOaXtuiusOWFpeaXpeW/l++8jOiDveaJvuWHuuKAnOaIkeaYjuaYjuWGmeS6huW+queOr+WNtOayoeacieWPjemmiOKAneeahOmUmeivr+OAgui/geenu+WIsOe8k+WtmOWbvuWDj+aXtu+8jOWIhue7hOeVmeWHuuaVtOWll+W4g+WxgO+8jOiusOW9leWKqOS9nOagh+etvuWvuem9kOOAgeebruagh+Wbvue8lueggeOAgeWAmemAieW+l+WIhuOAgeaJgOaJp+ihjOWKqOS9nOWSjOaJp+ihjOWQjuaWsOeFp+eJh+OAgjwvcD48L3NlY3Rpb24+PHNlY3Rpb24gaWQ9InRyYW5zZmVyIj48aDI+5o2i5LiA5Liq5pGE5YOP5aS0772c5a+56Led56a75aW955yL5L2G5rKh5Yiw55uu5qCH55qE6K+K5patPC9oMj48ZGV0YWlscz48c3VtbWFyeT7lr7nlkIzkuIDnm67moIfvvIzmr4/kuKrliqjkvZzluo/liJfmqKHlnovpg73or7TmjqXov5HvvJvku47lj6bkuIDnm7jmnLrnnIvvvIzmu5HlnZfov5jlt67kuKTmoLzjgILlpoLkvZXlrprkvY3vvJ88L3N1bW1hcnk+PHA+5YWI57uZ5Lik5Liq55u45py655yL5ZCM5LiA5Liq6Z2Z5q2i5L2N572u5LiO5Lik5Liq5LiN5ZCM55yf5a6e5L2N572u77yM5qOA5p+l55uu5qCH54m55b6B6IO95ZCm5Yy65Yir5L2N572u5Y+I5a655b+N6KeG6KeS77yb6Iul5LiN6IO977yM5YWI5L+u5bqm6YeP44CC6Iul6IO977yM5Zu65a6a6KeG6KeJ57yW56CB77yM5q+U6L6D5LiA57uE55yf5a6e5LiO6aKE5rWL5Y2V5q2l5L2N572u5Lul5Y+K5ZCM5LiA5Y6G5Y+y5LiL55u45Y+N5Yqo5L2c55qE5pa55ZCR77yb5pa55ZCR6ZSZ5p+l5Yqo5L2c5Z2Q5qCHL+aXtuW6j++8jOWNleatpeWvueS9huS4pOatpea8guafpeWPjemmiOWSjOa7muWKqOiuree7g+OAguacgOWQjueUqOayoeiwg+WPgueahOW4g+WxgOWSjOeLrOeri+ecn+WAvOaxh+aKpeaIkOWKn+eOh++8jOS4jeWwhuacrOS+i+aJi+eul+W9k+acuuWZqOS6uuecn+WunumqjOivgeOAgjwvcD48L2RldGFpbHM+PC9zZWN0aW9uPjwvbWFpbj48Zm9vdGVyPjxwPuiuuuaWh+eJiOacrO+8mjxhIGhyZWY9Imh0dHBzOi8vYXJ4aXYub3JnL3BkZi8yNTA2LjA5OTg1djEiPmh0dHBzOi8vYXJ4aXYub3JnL3BkZi8yNTA2LjA5OTg1djE8L2E+44CC5pys6K6y5Z+65LqO5pen54mI5q2j5paH6ZiF6K+76K6w5b2V5ZKM5pys6L2u6YCQ6IqC5aSN5qC45Y6f6K6y44CB6YeN566X6K++5aCC5a6e6aqM77yb5LiN5oqK5a6D5YaZ5oiQ5YaN5qyh6YCa6K+75YWo56+H5Y+K6ZmE5b2V44CCPC9wPjwvZm9vdGVyPjwvYm9keT48L2h0bWw+">另存本讲完整互动版（无需网络）</a>。即使单独带走本文件，下文和可另存的互动版也都在这里。</p><div style="max-width:100%;overflow-x:auto;text-align:left"><div><h4>为何看的越多也未必知道按钮该按哪边</h4><p>同一张桌上滑块照片x=0，人在不同试次按左、右键，下一张照片的位置分别为−1、+1。没有键的信息时，最优均方预测为0，误差1；模型再大也不能凭空读出人手里的选择。有键且方向定义已对齐，函数F(0,a)=a在玩具数据上没有这个歧义。这正是“被动看视频”与“在同一局面换动作会怎样”的区别。大规模无标注视频先教人看出空间结构，再用少量对齐的动作数据学接口；后者不能省略为一句‘零样本’。</p></div><div><h4>两阶段的接口｜先学特征，再让动作改变特征</h4><p>第一阶段从视频遮块学表示：目标编码器见完整样本，学生用未遮部分预测目标表示。理解端可在冻结特征上做识别等不同读出。第二阶段固定视觉编码器，让动作条件预测器读历史特征、可观测位姿和动作等，预测下一步视觉特征。动作是连续向量，不是给全视频贴个“推”标签。相邻时刻位姿差与帧必须对齐；若把日后真实动作或帧误塞入规划输入，会造成离线看似完美、在线不能运行。</p><p>教学简化 F_w(z,a)=z+wa。单步真轨迹 z=0,a=1→z&#x27;=1：L=(w−1)²。w=.5时梯度−1，学习率.25更新至.75。</p><p>第二步若把真实中间状态1喂进去，预测1+.75=1.75；若从上一步自己产生的.75喂回，第二步是1.5。终点真值2：前者误差平方.0625，后者.25。不是同一个损失，且训练者若只看前者会低估滚动误差。原文结合单步教师强制和额外两步滚动；这个一维例刻意去掉视觉干扰以暴露误差来自何处。</p></div><div><h4>已有预测器如何选动作｜从当前态一直算到下一次决策</h4><p>目标图的编码z*=1，当前z=0。为了手算，用有限序列枚举代替原文连续候选的CEM；候选每步a∈{0,1}，地平线2，规定教学代价J=(末位置−1)²+.08·(第一步为0且第二步为1)。末项是本例的延迟惩罚，不是论文损失。用w=.75，00代价1，01为.1425，10为.0625，11为.25；选10，但只执行第一项1。若真实执行后滑块因卡槽只到.2，把新照片重新编码替换原预想的.75，这时00、01、10、11依次为.64、.0825、.0025、.49；仍要再推一步而不是照原脚本停下。若实际到了1，00则正好为0，系统才应停止。</p><p>这里所求是“在已学度量下到达目标”的序列，不是比较哪张图肉眼漂亮。目标的颜色、视角稍换可能让特征距离变化大于物体真位移；故须在独立环境检查真实成功而不是只汇报预测器给自己的分数。</p></div><div><h4>实际证据问了三个不同问题｜别把延迟、识别率和物体成功率相加</h4><blockquote><p>证据与边界。图2、图6/7、式(2)–(5)定位两段流程。表4 SSv2最高77.3；表5 EK100 Action mean-class recall@5 39.7。表3中单 RTX 4090、相同 horizon=1、10次迭代，但候选不同（80/800）：该实验有 4 分钟/动作 vs 16 秒/动作，不是严格等候选预算比。表2两个实验室、每任务10次，杯子抓取平均65%、盒子25%，摆放80%/65%。zero-shot 不表示没有机器人动作数据，后训练用了不到62小时 DROID，任务的视觉子目标和安全动作范围已有，摄像机摆位需人工摸索。</p></blockquote><p>表2的小样本分母意味着一个试次就能改变单格的百分比；杯子与盒子不应只报最容易的那项。表3不能把不同候选数当严格算力匹配的系统加速证据。一个外部感知消融可以固定同一规划器和相同真实动作，将冻结特征换掉；一个控制消融则固定特征打乱动作配对。两者分别问“看不看得见”和“能不能预测自己造成的变化”。</p></div><div><h4>把整个回路在本地运行｜什么才是真实的反馈？</h4><h5>独立运行｜Python 3 标准库</h5><pre><code>from itertools import product
+w=.5-.25*(2*(.5-1)); assert w==.75
+print(&quot;teacher-forced vs rollout, MSE&quot;,(1+w-2)**2,(2*w-2)**2)
+def ranks(z):
+    return [(p,round((z+w*sum(p)-1)**2+.08*(p==(0,1)),4)) for p in product([0,1],repeat=2)]
+for z in [0,.2,1]:
+    r=ranks(z);print(&quot;observed&quot;,z,r,&quot;best&quot;,min(r,key=lambda x:x[1])[0])
+assert [min(ranks(z),key=lambda x:x[1])[0] for z in [0,.2,1]]==[(1,0),(1,0),(0,0)]</code></pre><details><summary>展开已运行的输出与核对</summary><pre>teacher-forced vs rollout, MSE 0.0625 0.25
+observed 0 [((0, 0), 1.0), ((0, 1), 0.1425), ((1, 0), 0.0625), ((1, 1), 0.25)] best (1, 0)
+observed 0.2 [((0, 0), 0.64), ((0, 1), 0.0825), ((1, 0), 0.0025), ((1, 1), 0.49)] best (1, 0)
+observed 1 [((0, 0), 0.0), ((0, 1), 0.6425), ((1, 0), 0.5625), ((1, 1), 2.25)] best (0, 0)</pre></details><p>第一轮只模拟F，不准读真实未来。只有第一步执行后，测试环境才回传.2或1这一观测。若程序把下一次状态设为模型自己预测的.75，那仍是开环；将这三种情况同时记入日志，能找出“我明明写了循环却没有反馈”的错误。迁移到缓存图像时，分组留出整套布局，记录动作标签对齐、目标图编码、候选得分、所执行动作和执行后新照片。</p></div><div><h4>换一个摄像头｜对距离好看但没到目标的诊断</h4><details><summary>对同一目标，每个动作序列模型都说接近；从另一相机看，滑块还差两格。如何定位？</summary><p>先给两个相机看同一个静止位置与两个不同真实位置，检查目标特征能否区别位置又容忍视角；若不能，先修度量。若能，固定视觉编码，比较一组真实与预测单步位置以及同一历史下相反动作的方向；方向错查动作坐标/时序，单步对但两步漂查反馈和滚动训练。最后用没调参的布局和独立真值汇报成功率，不将本例手算当机器人真实验证。</p></details></div></div><h4>回到这门课，怎样用？</h4><p>给二维目标（物体位置1，背景0）。候选动作A让物体到1而背景到1，B让物体停0而背景到0。若编码器把背景坐标乘3，平方距离如何误选？换哪一条证据判断是动力学错还是目标表示错？</p><details><summary>看完整推理和不成立的条件</summary><p>目标编码(1,0)；A预测(1,3)，距离平方9；B预测(0,0)，距离1，规划器挑B，尽管A物体达到目标。先在真实、已执行且留出的动作序列上比较预测和实际的末态编码；若两动作末态编码都准确，仍错选，应再做固定物体换背景的表征不变性对照和独立的物体成功判据。若预测编码与实际编码不符则另有动力学误差。只观测到表征低损或一次成功不能区分两种机制。</p></details></details><!--/qdepth-embed:12-vision-1--></section><section class="book lesson" id="vision-2"><div class="paper-meta"><span class="labtag">视觉与控制 · 论文精读 06</span><label class="subtle"><input type="checkbox" data-mark="vision-2"> 标记已读</label></div><h2>Genie｜只看录屏，没有按键日志，动作从哪里来？</h2><p><strong>题名中译</strong>　《Genie：生成式交互环境》。Bruce 等，2024。这里读的是首篇 Genie，不把后续产品演示混到这篇论文的指标里。<a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2402.15391">论文主页</a> · <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/html/2402.15391v1">原文：图 4、表 2、图 14</a></p>
+<h3 id="unit-8-摘要导译">摘要导译</h3>
+<p>作者从没有按键标签的网络视频里，学习一个能接受逐帧输入的虚拟环境。系统同时需要压缩视频、从相邻画面中推断少数离散变化模式、根据历史和选中的变化模式生成下一帧。作者也测试了这些模式能否用于模仿未见过的环境中的行为。该方法让人能影响生成过程，但学到的动作编号并没有天然的键盘说明书。</p>
+<h3 id="unit-8-先把两套词表分清">先把两套「词表」分清</h3>
+<p>你看一段录屏，某个小圆点从格子 3 移到格子 4。你能判断它在画面中向右移动，却不知道是玩家按了右键、地面在传送，还是相机移动。Genie 并不会神奇地恢复唯一真相。它向模型施加一个限制：<strong>只许用少量动作编号，解释历史画面无法预测的变化。</strong></p>
+<div class="tablebox"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>模块</th>
+<th>训练时看到什么</th>
+<th>负责输出什么</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>时空视频分词器</td>
+<td>一段图像</td>
+<td>视觉代码：大致描述画面内容，原文视觉码本有 1024 个代码</td>
+</tr>
+<tr class="even">
+<td>潜在动作模型 LAM</td>
+<td>包含相邻帧变化的原始视频</td>
+<td>动作代码：每次从 8 个编号中选一个，帮助重建后续画面</td>
+</tr>
+<tr class="odd">
+<td>动力学模型</td>
+<td>过去的视觉代码、动作代码等条件</td>
+<td>下一帧的视觉代码，再由解码器还原画面</td>
+</tr>
+</tbody>
+</table></div>
+<p>8 种离散编号只能携带至多 log₂8=3 比特的动作选择信息。它们不是 8 个已知方向，更不是 8 位二进制数。训练时 LAM 可以回看变化来推断动作；交互时没有未来帧，用户选编号代替它。若评测时偷用真实未来反推的动作再称为「自主决策」，这就改变了任务。</p>
+<h3 id="unit-8-做个能识别相机混淆的纸上实验">做个能识别相机混淆的纸上实验</h3>
+<p>在一维玩具画面里，屏幕坐标 = 物体世界坐标 − 相机坐标。起初物体在 5，相机在 2，屏幕看到 3。</p>
+<div class="tablebox"><table>
+<thead>
+<tr class="header">
+<th>真正的变化</th>
+<th style="text-align: right;">物体</th>
+<th style="text-align: right;">相机</th>
+<th style="text-align: right;">屏幕坐标</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>物体右移一格</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="even">
+<td>相机左移一格</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">4</td>
+</tr>
+</tbody>
+</table></div>
+<p>两段录屏都出现了 3→4。只靠这个点，无法判断是哪种变化。加一个固定在世界坐标 9 的背景标志：第一种情况下它仍位于屏幕 7，第二种变成 8。现在有证据区分「物体在走」和「整个画面在平移」。这也是为什么只盯生成主角的位移来评价动作容易出错。</p>
+<h3 id="unit-8-表-2好看和听指令能不能分别测">表 2：好看和听指令能不能分别测？</h3>
+<p>作者用 FVD 衡量生成视频与真实视频在特征分布上的差异，通常越低越好；另外用第 4 步的 ΔPSNR 衡量换动作的影响。让模型从相同历史出发，一次使用真实视频反推出的潜动作，一次换成随机动作。分别与真实帧计算峰值信噪比，前者减后者。正差越大，说明参考动作提供的信息越有用。</p>
+<div class="tablebox"><table>
+<thead>
+<tr class="header">
+<th>Platformers 消融</th>
+<th style="text-align: right;">参数规模</th>
+<th style="text-align: right;">FVD ↓</th>
+<th style="text-align: right;">第 4 步 ΔPSNR ↑</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>LAM 读视觉代码</td>
+<td style="text-align: right;">2.3B</td>
+<td style="text-align: right;">38.8</td>
+<td style="text-align: right;">1.33</td>
+</tr>
+<tr class="even">
+<td>LAM 读原始像素</td>
+<td style="text-align: right;">2.5B</td>
+<td style="text-align: right;">40.1</td>
+<td style="text-align: right;">1.91</td>
+</tr>
+</tbody>
+</table></div>
+<p>若只看 FVD，会选第一行；若关心动作改变后是否更接近参考轨迹，第二行占优。这两行的模型规模还不完全相同，所以不要把差值全归给输入。论文同表在 Robotics 上有同为 1B 的一组：改读像素，FVD 从 257.8 降到 136.4，ΔPSNR 从 1.65 升到 2.07。两项都变好，但这仍不是操作真实机械臂的任务成功率。</p>
+<p>进一步读图 14：在 CoinRun 的模仿实验，作者用少量带专家真实动作的样本将潜动作映射回环境动作。不要把「最初训练没有按键」延伸为「迁移到真实动作接口全程不需要标注」。此外，表 2 是小规模消融，不能把结果写成约 110 亿参数主模型的分数。</p>
+<h3 id="unit-8-自测与解析">自测与解析</h3>
+<ol type="1">
+<li>教学数据：参考潜动作得到 24.3 dB，随机动作得到 22.1 dB，ΔPSNR 是多少？是否能证明 2 号动作永远表示向右？</li>
+<li>模型换了动作后背景颜色变化很大，物体不动。如何判断它是否学会了物体移动？</li>
+</ol>
+<p><strong>答案。</strong> ① 2.2 dB。该差值只说明两组生成的参考帧匹配程度有差异，不标注动作语义。② 固定初始布局和随机条件，逐一改变动作，测物体相对固定地标的位移，再重复多个初始布局；另测背景漂移。不能把整帧差异直接算作任务成功。</p>
+<h3 id="permutation">把「左」从编号 2 改成编号 7，模型会察觉吗？</h3><p>若同时交换编码器与解码器中 2、7 的对应关系，重建与预测可以一模一样。因而潜动作编号本身没有跨运行固定的物理意义。先在一组固定初始画面上遍历各编号，记录人物位移与镜头位移，再用另一组初始画面复验。若编号只在某一背景上有效，不能把它命名为通用的“向左走”。</p><div class="chapter-end screenonly"><div class="choices"><a data-flow href="#vision-1">← V-JEPA 2</a><a data-flow href="#vision-3">接着读 · GAIA-1 →</a><label><input type="checkbox" data-save="vision-2">收藏</label></div><details><summary>写下思路或保留一个问题</summary><label>Genie · 本地自动保存<textarea data-note="vision-2" maxlength="5000" rows="4"></textarea></label><div class="choices"><button data-ask="vision-2">整理提问文本</button><a href="#records">查看记录</a></div><textarea aria-label="可手动复制的提问" readonly hidden rows="5"></textarea></details></div><aside class="yc-case" id="yc-depth-vision-2"><span class="yc-tag">推演室 · 可复算的教学例，不是论文实测</span><h3>看懂录像动作，不等于知道键盘上的键名</h3><p>两段视频里横坐标分别从4变3、从4变5。设隐动作编号为 0 和 1，解码器的表可以是 [−1,+1]。把动作编号全部互换、解码器也互换，两段预测坐标一模一样。由视频重建损失无法决定哪个编号叫「向左」：这是同一机制的两种参数化，不是模型多练几轮就自然消失的误差。</p><p>有一段已知按了右键的校准录像，可以在这个两动作一一对应的玩具里消除置换歧义。但如果同一键在地面/空中效果不同，或相机自身在横移，一次校准还不够。将背景静止与镜头平移分层重测，比展示一段好看的生成视频更能检查「可控」。</p><details><summary>看可运行的 Python 3 与结果</summary><pre><code>for ids,table in [((0,1),(-1,1)),((1,0),(1,-1))]:
+    print('编号',ids,'解码结果',[4+table[i] for i in ids])</code></pre><p>代码从头运行的逐项输出：</p><div class="yc-trace">编号 (0, 1) 解码结果 [3, 5]
+编号 (1, 0) 解码结果 [3, 5]</div></details></aside><aside id="wm-cell-vision-2" aria-label="没有按键记录时，怎样教生成器学到可控的改变" style="border-left:4px solid #187361;padding:.7rem 1rem;margin:1rem 0;overflow-wrap:anywhere"><p><small>完整讲堂 · 原创推演</small></p><h3>没有按键记录时，怎样教生成器学到可控的改变</h3><p>在同一段观测里跟踪三个阶段：从前后帧归纳潜动作、由潜动作控制预测、用少量外部按键校准语义；对比相机运动与物体运动，判断何时编号无法唯一解释。</p><details><summary>逐段读原理、手算、原文证据和实现</summary><div id="wm-paper-13-problem"><h4>一种看似荒唐的实验｜把手柄日志拿走</h4><p>屏幕上方块从x=2到了x=3。可能是人按了一次右，也可能方块没动、镜头左移了一格。只有前后两帧，并不存在唯一的“真按键”。如果直接学习无条件下一帧分布，只能随机播出一种后续，而玩家希望在同一帧选择一种后续。Genie从未标注的视频中，为可重复的变化建立小电子词典；按键先只是选某个码，不自动意味着任何一种真实人类动作。</p><p>为何要限制字典？如果一段未来图像都可以藏进“动作”，模型解码照抄就赢，学不到可重复的控制。如果只有一个码，所有动作又合并。有限离散容量使模型有动力把背景等可借历史预测的部分另放，但没有定理保证留下来的就是玩家在操控的量。</p></div><div id="wm-paper-13-mechanism"><h4>三套职责分开｜训练时可以偷看的信息，玩时不能出现</h4><p>视频分词器把画面压成视觉码。另一个潜动作模型在训练时看包含下一帧的片段，为相邻帧变化取动作码；它需让解码器从过去与有限码重构后续，将频繁出现的可解释变化聚在一起。动力学模型从过去视觉词元与动作码预测下一帧的视觉词元，再由解码器还原图像。训练阶段有未来才能推断动作；游玩时，未来还不存在，人直接选择动作码，动力学模型才创建未来。这两个循环的箭头方向不能混写。</p><p class="math">训练：历史x≤t 和 x[t+1] → 推断码 u；历史视觉码、u → 预测x[t+1]。游玩：历史+人选u → 新画面 → 加入历史。座位号u可整体置换而不改变训练损失。</p></div><div id="wm-paper-13-trace"><h4>亲手训一个码本｜找到两种控制，还不等于知道谁叫左</h4><p>桌面游戏视频中从没记录按键，训练者只标出帧中质心。相邻位移 d=[−1.2,−.8,.8,1.2]，两个原型初值−.6,+.6。按最近距离指派[0,0,1,1]，固定分组令平方重建误差最小的中心是各组均值−1,+1。反复直到码不变。此处用一维聚类替代论文高维VQ网络来显式演算；它没有偷偷用了左右标签。反过来给当前x=2和码1，表给位移+1，下一帧质心应到3。把整个码本和按键映射一同调换，视频重建损失原封不变。</p><p>真实视觉词元不止一个。下帧如果是四格地板，目前只知道第一格；课堂演示一次并行补码：四格对“空、物体”的最高置信分别.99、.85、.6、.95，先锁最确信的第1、第4格，另外两格保留mask，让第二轮结合新上下文再预测。原作使用MaskGIT式多轮生成，不是从左到右把未来帧一次性当已知。最终应检查：按两个不同码，局部画面是否稳定地出现不同位移，而不是只差一片草的颜色。</p></div><div id="wm-paper-13-experiment"><h4>两把尺子｜能控制，和单看视频很逼真不是同件事</h4><blockquote><p>证据与边界。图3、图8是训练/推理信号。表2平台类中用原像素推行动码，相比 token 输入 Δ₄PSNR 1.91 vs1.33、但 FVD 40.1 vs38.8；好看的视频和动作敏感性可反向变化。图15在 CoinRun 用约200 expert samples适配达到 oracle BC 相近成绩，5 seed与95%区间。最终10.7B约942B token、256 TPU v5p（动力学10.1B），约1FPS、16帧记忆、未发布原权重/训练集，不是实时通用物理引擎。</p></blockquote><p>想理解Δ₄PSNR一类比较，可以固定同一过去，用推断匹配的动作序列和另一个动作序列分别预测未来，再比较对真实后续的重建表现：若换动作完全不改变未来，这种差异不会替控制性作证。高差异也不足以断言操控了物体，摄像机可被码控制。配合固定关卡的位移方向、背景运动和跨关卡一致性，分辨控制的是什么。行为克隆需要把无名码映成真实接口，这正是CoinRun额外样本的意义。</p></div><div id="wm-paper-13-reproduce"><h4>运行码本再故意骗它｜镜头运动比按键更显眼</h4><h5>独立运行｜Python 3 标准库</h5><pre><code>d=[-1.2,-.8,.8,1.2]; c=[-.6,.6]
+def assign(d,c):return [min(range(len(c)),key=lambda k:abs(x-c[k])) for x in d]
+k=assign(d,c); c=[sum(x for x,g in zip(d,k) if g==i)/k.count(i) for i in range(2)]
+print(&quot;code,center&quot;,k,c,&quot;next&quot;,2+c[1]); assert c==[-1.,1.]
+import itertools
+s=list(itertools.product([-1,1],[-4,4]))
+acc=sum((a-h&gt;0)==(a&gt;0) for a,h in s)/len(s)
+print(&quot;camera confound&quot;,[(a,h,a-h) for a,h in s],acc);assert acc==.5</code></pre><details><summary>展开已运行的输出与核对</summary><pre>code,center [0, 0, 1, 1] [-1.0, 1.0] next 3.0
+camera confound [(-1, -4, 3), (-1, 4, -5), (1, -4, 5), (1, 4, -3)] 0.5</pre></details><p>本程序不使用人类控制标签做拟合；最后揭开“真动作/相机偏移”两列，只用于检查。若世界位移±1，而相机移动±4，观测位移=世界位移−相机位移，最近符号码能把大视移分开，却对物体真实左右只有一半正确。交换两个码的命名也仅一半。想改进，可从多物体共同变化估计全局相机位移，再编码相对运动；保留原始镜头不动/镜头动两组，测试摄像机改变时的符号码是否稳定。不能为了好看在最终测试关上训练。</p></div><div id="wm-paper-13-transfer"><h4>新游戏里多了暂停键｜两个动作码还够吗？</h4><details><summary>已对齐“左/右”，新关卡很多帧完全静止。还用原两码会怎样？</summary><p>对零位移到−1与+1同距，任择其一就会预测不该有的移动。如果过去能辨识‘强制暂停’可用历史解释；若是玩家独立选择停，就需要有容量表达第三结果并用受控验证对齐。即使建立了第三码，也应验证它不代表镜头停、而真是物体停。</p></details></div></details><h4>换一个场景再走一次</h4><p>在训练和测试中潜码都能准确预测“像素向右偏移”，它就等于“角色向右走”吗？若从固定镜头模式改成横向跟拍模式，怎样只增加最少对照？</p><details><summary>解法、诊断与不成立的条件</summary><p>一维相对位置 u=x物−x镜。三组输入：(Δ物,Δ镜)=(1,0)、(0,−1)、(1,1)，分别得 Δu=1、1、0。第一和第二的视觉运动完全一样，但只有第一有角色动作；第三角色移动却没有图像横移。可增加已知背景静物或相机轨迹，恢复镜头分量，并在交换摄像模式的留出片段检验。把潜码重新编号不会自动给出行动语义；固定镜头上的成功只支持该接口。</p></details></aside></section><section class="book lesson" id="vision-3"><div class="paper-meta"><span class="labtag">视觉与控制 · 论文精读 07</span><label class="subtle"><input type="checkbox" data-mark="vision-3"> 标记已读</label></div><h2>GAIA-1｜把一段视频写成序列，预测的究竟是什么？</h2><p><strong>题名中译</strong>　《GAIA-1：面向自动驾驶的生成式世界模型》。Hu 等，Wayve，2023 年技术报告。<a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2309.17080">论文主页</a> · <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/html/2309.17080v1">原文：公式 1、图 8、11、13</a></p>
+<h3 id="unit-9-摘要导译">摘要导译</h3>
+<p>作者把视频、文本和记录下来的运动信息拼成一个序列，训练 Transformer 逐个预测图像代码，再用视频解码器生成连贯画面。这样可以基于同一段过去生成多种后续情景，也能改变文字或运动条件观察生成的变化。本文最值得带走的是世界模型如何接收不同条件，以及为什么漂亮的反事实样例仍缺少独立的正确性验证。</p>
+<h3 id="unit-9-action-1像读语言模型一样检查-token-排列">Action 1｜像读语言模型一样，检查 token 排列</h3>
+<pre class="text"><code>时刻 1：[文本 c1] [画面 z1] [运动 a1]
+时刻 2：[文本 c2] [画面 z2] [运动 a2]
+时刻 3：[文本 c3] [画面 z3] [运动 a3] …</code></pre>
+<p>GAIA-1 用速度和曲率两个标量表示运动条件，分别投影成向量。这与 Genie 从视频反推的潜动作不同，也与底层执行器命令不同。读公式 1 时，注意右边的索引：生成时刻 t 的某个视觉代码，可以看此前各帧、当前帧已经生成的代码、直到 t 的文字，以及 <strong>t 之前</strong>的运动条件。当前时刻的运动信息排在当前帧后面，影响后续预测。</p>
+<p>为什么特别指出这一点？设你正在检验「给已知历史，预测下一帧」。若数据预处理时将从下一帧计算出来的变量偷放进前面，模型可能在测试时非常准，却无法在真正预测时拿到这个变量。条件生成允许预先指定一条未来的运动序列，但报告里要写明给了什么，不能称为模型自己预测了整套未来。</p>
+<h3 id="unit-9-action-2亲手算一下为什么要压缩时空">Action 2｜亲手算一下，为什么要压缩时空</h3>
+<p>每帧分辨率为 288×512，两个空间方向各缩小 16 倍，故一帧是 18×32=576 个视觉代码。码本大小 8192，表示单个位置可选 8192 个值，<strong>不是每帧占 8192 个位置</strong>。每时刻另有 32 个文本位置和 2 个运动位置，一共 610 个位置。模型按 6.25 Hz 读入 26 个时刻，首尾相隔 25/6.25=4 秒，序列长度 26×610=15,860。</p>
+<p>接回上一套算子课：若一层中单个头朴素地显式存下完整的 FP16 注意力分数方阵，需 15,860²×2=503,079,200 字节，约 480 MiB。这是给你算量级的假设，并非论文实测显存。论文 §4.2 恰好使用了 FlashAttention v2：通过分块减少大量中间量的显存读写，但标准稠密注意力的两两交互并没有消失。</p>
+<p>世界模型以较低频率建模图像代码，另一个视频扩散解码器可以恢复到 25 Hz。<strong>重建画面更密，不代表模型每秒获得了 25 次新的真实观测</strong>，也不等于每秒能即时计算 25 帧。作者在结尾明确说明该版自回归生成尚未实时。</p>
+<h3 id="unit-9-action-3量化证据和定性演示分别能证明什么">Action 3｜量化证据和定性演示分别能证明什么？</h3>
+<p>报告使用约 4700 小时伦敦道路训练数据和不同采集行程的 400 小时验证数据，对地理范围还做了划分。图 8 关注验证交叉熵，比较模型给保留数据里的真实视觉代码分配了多高概率；图 11 展示给定同一历史时的多种后续，图 13 给出改动运动条件的示例。三者没有哪一项直接等于真实闭环任务成功率。验证行程不同，甚至道路不同，也不能单独证明换国家、规则或传感器仍有效。</p>
+<p><strong>手算交叉熵。</strong> 假设一段玩具序列中，两个真实视觉代码分别被模型赋予概率 0.5 和 0.25。按自然对数，平均负对数似然为 (0.693+1.386)/2≈1.040 nat。若改成 0.5 和 0.5，变为 0.693 nat。它说明平均而言真实代码更受模型支持，不告诉你画面中的小物件在遮挡后是否仍留在原处。</p>
+<h3 id="unit-9-自测与解析">自测与解析</h3>
+<ol type="1">
+<li>把视觉代码改成每帧 144 个，仍有 32 个文本和 2 个运动位置，26 个时刻总长是多少？若显式存方形注意力矩阵，存储量变成原来的多少？</li>
+<li>同一画面配两个条件生成了两种流畅视频，能否直接认定模型已经学到了真实因果效应？</li>
+</ol>
+<p><strong>答案。</strong> ① 26×178=4628，完整方阵大小约为 (178/610)²≈8.51%。这不是整网加速比；压缩还可能损失小物件等关键信号。② 不能。模型可能利用场景相关性，也可能只改变镜头。要在可复位的受控环境里保留真实状态，固定初始条件并干预动作，核对对应的客观结果，再考察多步执行。</p>
+<h3 id="unit-9-三篇合起来读拿什么当控制成功">三篇合起来读：拿什么当「控制成功」？</h3>
+<div class="tablebox"><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>论文</th>
+<th>输入了什么条件</th>
+<th>最值得核对的证据</th>
+<th>不能由此直接推出</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>V-JEPA 2-AC</td>
+<td>已记录的交互动作、状态与视觉历史</td>
+<td>新环境里对目标图像做闭环规划的执行结果</td>
+<td>通用实时控制、任意长程任务都能成功</td>
+</tr>
+<tr class="even">
+<td>Genie</td>
+<td>从视频学到、交互时可选择的潜动作</td>
+<td>改动作后的视频差异，以及动作映射迁移</td>
+<td>每个编号就是一个物理指令</td>
+</tr>
+<tr class="odd">
+<td>GAIA-1</td>
+<td>文字和速度、曲率等运动条件</td>
+<td>保留数据的预测损失与条件生成样例</td>
+<td>自动选出了正确动作、验证了全部物理规律</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>我的阅读建议：</strong> 先把论文中「动作由谁给」「模型预测哪种量」「最后在哪个环境验收」这三句话写全，再看演示视频。你会发现，一个模型可能擅长让人看清未来，另一个擅长比较方案；这两种能力有交集，但评价它们要用不同的尺子。</p>
+<h3 id="masking">训练时什么时候会偷看答案？</h3><p>预测下一帧时，若把下一帧才由检测器识别出的“行人已经过街”写进当前文本，模型可以省下动力学推理。测试时真正的车拿不到这个提示。把帧、动作、文本的时间戳放到同一条线上，按预测发生时能拿到什么重新构造输入。再单独把未来提示移除，保持场景切分不变重测。此处是数据审计方法，不是对原论文的错误指控。</p><div class="chapter-end screenonly"><div class="choices"><a data-flow href="#vision-2">← Genie</a><a data-flow href="#feature">接着读 · 实验 · 任务与像素 →</a><label><input type="checkbox" data-save="vision-3">收藏</label></div><details><summary>写下思路或保留一个问题</summary><label>GAIA-1 · 本地自动保存<textarea data-note="vision-3" maxlength="5000" rows="4"></textarea></label><div class="choices"><button data-ask="vision-3">整理提问文本</button><a href="#records">查看记录</a></div><textarea aria-label="可手动复制的提问" readonly hidden rows="5"></textarea></details></div><aside class="yc-case" id="yc-depth-vision-3"><span class="yc-tag">推演室 · 可复算的教学例，不是论文实测</span><h3>一帧切成 token 后，一条轨迹有多少处可以出错？</h3><p>每帧先简化成左右两块，用二元编号表示占用。要顺序生成整段，链式法则给 P(z1,z2,z3|起点)=P(z1|起点)P(z2|起点,z1)P(z3|起点,z1,z2)。若在真实前缀上分别赋正确码概率 .9、.8、.7，那条指定路径的概率不是平均值 .8，而是 .504。这一乘法只问具体路径，不是说其余49.6%全是不物理的未来。</p><p>外部动作若只作文字装饰，模型也可能靠路面纹理预测后两格。取同一起始状态分别输入转向左/右，固定噪声，观察轨迹分布是否有方向性变化；再用多个噪声种子复核。把成功率只按帧边缘清晰度打分，会漏掉动作被无视的问题。</p><details><summary>看可运行的 Python 3 与结果</summary><pre><code>import math
+p=[.9,.8,.7]
+print('指定路径概率',math.prod(p),'每码平均负对数似然',round(-sum(map(math.log,p))/len(p),4))</code></pre><p>代码从头运行的逐项输出：</p><div class="yc-trace">指定路径概率 0.504 每码平均负对数似然 0.2284</div></details></aside><aside id="wm-cell-vision-3" aria-label="从视频代码的概率到闭环可信度，还隔着什么" style="border-left:4px solid #187361;padding:.7rem 1rem;margin:1rem 0;overflow-wrap:anywhere"><p><small>完整讲堂 · 原创推演</small></p><h3>从视频代码的概率到闭环可信度，还隔着什么</h3><p>先看 token 的时间顺序，再从同一分布抽取两条后续，最后比较给定动作的条件生成与真正控制后果的区别。</p><details><summary>逐段读原理、手算、原文证据和实现</summary><div id="wm-paper-22-problem"><h4>把连续街景写成句子｜好处与代价</h4><p>在一个虚拟校园里，一辆观光模型车沿两条路分叉。要问“向左与向右之后的景象分别会是什么”，并不要求先确定每棵树上每片叶子的纹理。把高层动力学和高频画质分开，可让有限的自回归网络专注较稀的视觉描述、速度/曲率和文字条件；但如果稀疏的词元把路口方向一道丢掉，后面再大解码器也只能画出漂亮而不忠实的路。本课只从离线录像和合成校园例子讲生成预测，不将在真实道路决策当作实验目标。</p></div><div id="wm-paper-22-mechanism"><h4>三个模块做的事不同｜不要让解码器“领走”预测器的功劳</h4><p>首先图像分词器将每帧压成空间代码图，用RGB重建及语义相关监督平衡细节与结构。其次因果Transformer在按时间排列的图像词元、动作与文字条件上建模后续视觉词元；真动作/文字作为已知条件，而非模型为世界自动选择的控制指令。最后视频扩散解码器依据生成的视觉码还原和上采样到更密的视频。把6.25Hz的高层序列插入高帧率输出，是增加显示采样点，不意味着生成器计算速度已经实时。</p><p class="math">序列概率用乘法链展开：p(z₁,z₂|旧画面,a,text)=p(z₁|旧画面,a,text)·p(z₂|旧画面,a,text,z₁)。训练中的第二项可输入真z₁；生成要输入刚刚采出的z₁，所以第一个词错会改变后一个的条件。</p></div><div id="wm-paper-22-trace"><h4>亲手生成一次缩微画面｜算似然，再实际采样</h4><p>我们把576个词缩成两词：第一词是短片中路线L/R，第二词是路边地标T/P。左转条件下p(L)=.8，p(R)=.2；p(T|L)=.9，p(T|R)=.1。真实小片[L,T]的联合概率.72，逐词平均负对数似然−log(.72)/2≈.1643 nats；若动作调换后p(L)仅.2，别的表不变，真序列概率变.18，逐词损失约.8574。概率会随动作改变是条件敏感性；若现实中左转总在树林拍，不能凭此证明模型学到了因果规律，必须对同一起点换动作且保留独立真值。</p><p>固定均匀数u₁=.85，用累积区间采样：首词选R。此时P(T|R)=.1，再抽u₂=.5得到P，因此输出[R,P]。一律argmax则为[L,T]，失掉合法但少见的另一条路。若词典还含第三个极低概率的无效码，top-k丢掉尾部再归一化可以减少奇异画面，也可能删掉真正罕见的分支；给候选开关前应量化多样性与错误率两边。假设解码器把[R,P]补成25Hz的高质量录像，不能把看起来连续当作分支R真实存在的证据。</p></div><div id="wm-paper-22-experiment"><h4>训练曲线为何不是道路安全证书｜指标和覆盖范围</h4><blockquote><p>证据与边界。图2、式(1)及§5对应三段机制；图8在留出伦敦地理区域统计 token cross-entropy 的规模关系，不是闭环自动驾驶安全性。§3训练4700小时伦敦专有数据、400小时验证，图11/13“不同动作/未来”是定性展示；是否学到因果规则仍需要成对干预和真值评估；§9承认非实时，不能把插值25Hz当作实时推理。</p></blockquote><p>留出地理位置的token预测损失，可以支撑同类型数据上的泛化比较；训练城市之外的路况、真实干预以及闭环策略安全，需要完全不同的证据。形容“文本改为傍晚时画面变暗”时，这是对条件提示的定性展示，不是气象物理建模能力的定量测试。</p></div><div id="wm-paper-22-reproduce"><h4>从一个小实验扩充到一项公平复演｜分别扰动每个接口</h4><h5>独立运行｜Python 3 标准库</h5><pre><code>from math import log
+for pl in [.8,.2]:
+ prob=pl*.9
+ print(&quot;sequence L,T probability&quot;,round(prob,3),&quot;per-token nats&quot;,round(-log(prob)/2,5))
+pl=.8;y1=&quot;L&quot; if .85&lt;pl else &quot;R&quot;
+pt=.9 if y1==&quot;L&quot; else .1;y2=&quot;T&quot; if .5&lt;pt else &quot;P&quot;
+print(&quot;sample&quot;,y1,y2,&quot;argmax&quot;,(&quot;L&quot;,&quot;T&quot;));assert (y1,y2)==(&quot;R&quot;,&quot;P&quot;)</code></pre><details><summary>展开已运行的输出与核对</summary><pre>sequence L,T probability 0.72 per-token nats 0.16425
+sequence L,T probability 0.18 per-token nats 0.8574
+sample R P argmax (&#x27;L&#x27;, &#x27;T&#x27;)</pre></details><p>构造同一路口同一时刻、左/右各一段合规合成影片，冻结分词器后测原动作/交换动作的held-out NLL；然后固定真视觉词元，只看解码器能否恢复路线标志，区分分词器缺信息和动力学错猜。最后固定样本预算扫top-k，报告条件分支频率与真值分布的距离和稀有错误码频率。全程按模拟地图而非随机帧划分，不把两帧来自同路口的泄漏当成功。</p></div><div id="wm-paper-22-transfer"><h4>改画质与改因果之间｜一项反直觉的故障定位</h4><details><summary>新解码器让图像更清晰，但现在所有路口都长得几乎一样。先应该换动力学模型吗？</summary><p>先用真视觉码过旧/新解码器。若新解码器在真码条件下也忽略分支符号，先修解码器条件利用；若真码都正常但预测码里分支熵已近0，再查动力学与采样。若分词后两条不同道路连真实码都相同，瓶颈是码本。在同一分支标签、同一地理留出协议上做这三组，才能把改进作对地方。</p></details></div></details><h4>换一个场景再走一次</h4><p>假设一段录像预测两个视觉码都恰巧给真码 .8 的条件概率。在其他条件不变时，用新字典把每个旧码拆为两个确定性组成部分：第一部分仍需以 .8 预测，第二部分一旦给出第一部分概率就是1。新模型的“每个 token 的损失”下降说明对原视频更准确吗？</p><details><summary>解法、诊断与不成立的条件</summary><p>旧两码的总负对数似然为 −2ln(.8)≈.4463 nat，每码.2231。新四码的总值相同，每码却为.1116，下降全来自分母。仅在新旧表示可无损一一还原、数据及条件相同的这个反例中，按原始帧/秒对齐总对数似然才公平；一般有损分词还需评价解码的信息损失。另在同一已知光照与固定输入下比较真实/模型行动排序，不能由 token 平均损失推出控制安全。</p></details></aside></section><section class="lab" id="feature"><div class="labtag">实验 3 · 像素与表示</div><h2>哪种预测对「找红盒子」更有用？</h2><p>参考画面分成 100 个简化区域：99 个背景、1 个盒子。候选 A 弄错若干背景块，但盒子正确；候选 B 背景全对，却把盒子放错。每个错块的像素代价设为 1；找盒子任务只看盒子。指示：这是教学代理指标，不等同于 JEPA 的真实损失。</p>
+<div class="screenonly"><div class="controls"><label>A 的背景错块 <b id="bgLabel"></b><input id="bg" type="range" min="0" max="99" value="40"></label></div><p class="read" id="fResult" aria-live="polite"></p></div>
+<p><b>默认值：</b>A 像素代理误差为 0.40，B 为 0.01；但盒子任务应该选 A。若任务改为检查背景，任务相关表示也得跟着改。</p><div class="chapter-end screenonly"><div class="choices"><a data-flow href="#vision-3">← GAIA-1</a><a data-flow href="#frontier-1">接着读 · PlayWorld →</a><a data-flow href="#project">跳过前沿，直接做项目</a><label><input type="checkbox" data-mark="feature">标记已读</label><label><input type="checkbox" data-save="feature">收藏</label></div><details><summary>写下思路或保留一个问题</summary><label>实验 · 任务与像素 · 本地自动保存<textarea data-note="feature" maxlength="5000" rows="4"></textarea></label><div class="choices"><button data-ask="feature">整理提问文本</button><a href="#records">查看记录</a></div><textarea aria-label="可手动复制的提问" readonly hidden rows="5"></textarea></details></div></section><section class="book lesson" id="frontier-1"><div class="paper-meta"><span class="labtag">2026 前沿 · 论文精读 08</span><label class="subtle"><input type="checkbox" data-mark="frontier-1"> 标记已读</label></div><h2>PlayWorld｜镜头能转回来，世界就没变吗？</h2><p><strong>题名中译</strong>：《PlayWorld：用智能体玩家按长程目标评测世界模型》。Ding 等，2026 年 8 月 13 日，预印本 v1。<a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2608.13552">原文</a> · <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/html/2608.13552v1#S3">第 3 节与表 2、3</a>。</p>
+<h3 id="unit-10-摘要导译同一目标不一定要按同样的键">摘要导译：同一目标不一定要按同样的键</h3>
+<p>给两个视频世界同一段输入：向右转三秒。第一个刚好回到原处，第二个只转了半圈。直接比较最后一帧，第二个模型即使完美保留了场景，也会因为朝向不同而吃亏。作者让同一个智能体看着生成画面调整动作，争取在不同接口下完成相同目标，再检查世界在这段过程中是否自洽。171 个场景、9 个模型的实验显示，能响应短时控制，并不保证能连续维护物体身份、位置和状态。</p>
+<h3 id="unit-10-action-1把控制到位和物体演化拆开">Action 1｜把「控制到位」和「物体演化」拆开</h3>
+<p>想象一个虚拟咖啡馆。咖啡机正在往一只蓝杯里注水。任务是把镜头转走，过一会儿再转回。按下表设计测验，每次只问一个问题。</p>
+<div class="tablebox"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>原文维度</th>
+<th>要看的证据</th>
+<th>一个容易被高画质掩盖的错误</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>几何一致性</td>
+<td>视角回来后，窗、桌、机器的相对位置</td>
+<td>桌子从窗左侧挪到右侧</td>
+</tr>
+<tr class="even">
+<td>交互保真度</td>
+<td>推动按钮后是否有相应变化</td>
+<td>按钮浮在手前，机器提前出水</td>
+</tr>
+<tr class="odd">
+<td>离开视野后的演化</td>
+<td>杯子离开画面又重现，水位是否随时间变化</td>
+<td>蓝杯还在，水位却永远停在原处</td>
+</tr>
+<tr class="even">
+<td>持续可见的演化</td>
+<td>镜头固定，看完整段过程</td>
+<td>全程流着水，杯中却重复播放同一秒</td>
+</tr>
+</tbody>
+</table></div>
+<p>前三类有一个共同的前提：得先走完要测试的路径，或者确实触及交互对象。比如摄像机只微微晃了一下，蓝杯全程可见，这条视频根本没有测到遮挡后的记忆。原文让判分器先做相应的轨迹或可达性检查；不过关的这一维给最低分 1。第四类是原文的 <em>Insight Evolution</em>，在这里按其定义理解成「持续看着目标演化」，而非考察模型的“洞察力”。</p>
+<h3 id="unit-10-action-2读表时分清三种数字">Action 2｜读表时分清三种数字</h3>
+<ol type="1">
+<li><strong>样本量</strong>。171 个初始场景不是 171 次独立人工打分，也不等于每个模型有 171 道遮挡题。论文报告 50 类动作模式、1400 多段交互视频；一段视频有多项视觉问答（VQA）检查。预设参考动作由智能体按画面修正，步数预算是 40，视频通常 10 至 60 秒。</li>
+<li><strong>轨迹合格率</strong>。表 3 中，Genie 3 的三个主动维度分别为 77.1%、93.5%、90.7%，等权平均 87.1%。这只表示测验前提成立的频率。固定镜头的第四类不进入这个平均数。</li>
+<li><strong>任务质量分</strong>。表 2 的四维得分为 2.74、2.40、1.51、1.81；按原表顺序，最后一项是离开视野后的演化。四项简单平均为 2.115，表中列为 2.12。这个 1 至 5 的量表包含未通过轨迹门槛的惩罚，不能把 2.12 除以 5 就称为成功率。特别值得对照的是最后一项：90.7% 的有效轨迹，只对应 1.81 分的该维总体表现。</li>
+</ol>
+<h3 id="unit-10-action-3手算为什么要同时报告两个数">Action 3｜手算：为什么要同时报告两个数？</h3>
+<p>自己设 10 个重访案例，其中 8 个合格，合格视频的均分是 3.5，另外 2 个都给 1。总平均为 (8×3.5+2×1)/10=3.0。另一个系统让 10 个全部通过，但合格视频均分只有 3.0，总分仍是 3.0。若你只看总分，就看不出第一个需要改相机控制，第二个更值得检查生成细节。这里的分数是假设值，不是论文测量。</p>
+<p>若用 p 表示通过比例、q 表示通过后均分，同样本权重下总体平均就是 1+p(q−1)。p 很小时，只改 q 的收益会受到限制；反过来，若 q 接近 1，只改善轨迹也救不了总体分。</p>
+<p><strong>练习 1</strong>：p=0.75，总分 3.25，q 是多少？<strong>解</strong>：q=1+(3.25−1)/0.75=4。若 p=0，不能从总分反推 q，因为没有通过的样本。</p>
+<p><strong>练习 2</strong>：同一智能体控制所有模型，是否就排除了所有混杂因素？<strong>解</strong>：没有。可用动作、交互延迟、原生转向粒度、智能体对某类画面的理解和视觉裁判误差仍会影响结果。更稳妥的研究设计是保留原始轨迹，抽取失败样例复核，换一个玩家再看排名是否稳定。这篇文章评测的是给定接口和评测协议下的表现，不能据此宣布某模型有或没有通用物理理解。</p>
+<h3 id="compare">高质量却低通过率，谁更好？</h3><p>设两种模型 A、B 分别通过 60、90 个场景，A 通过后的均分更高。先看通过集合：若 A 专过简单场景，条件均分不再可比。除各自总体分外，再报共同通过集合上的配对差，并把 A 独过、B 独过、都失败的场景单列。交集不是全样本，缺失的难题不应被悄悄抹去。</p><div class="chapter-end screenonly"><div class="choices"><a data-flow href="#feature">← 实验 · 任务与像素</a><a data-flow href="#frontier-2">接着读 · World-P³ →</a><label><input type="checkbox" data-save="frontier-1">收藏</label></div><details><summary>写下思路或保留一个问题</summary><label>PlayWorld · 本地自动保存<textarea data-note="frontier-1" maxlength="5000" rows="4"></textarea></label><div class="choices"><button data-ask="frontier-1">整理提问文本</button><a href="#records">查看记录</a></div><textarea aria-label="可手动复制的提问" readonly hidden rows="5"></textarea></details></div><aside class="yc-case" id="yc-depth-frontier-1"><span class="yc-tag">推演室 · 可复算的教学例，不是论文实测</span><h3>回到同一视角，应该比较哪些格？</h3><p>相机左移后再返回起点，四个可比较格子中，三块是静态背景，一块是可以移动的杯子。起始 [2,2,2,7]，回来 [2,2,2,0] 表明模型忘了杯子。若只报告整体匹配率，分数有75%；若实体保持是任务，杯子的分数是0。全图准确率会奖励占面积最大的东西，不等于模型理解持久性。</p><p>但是观察到杯子不同不总是错误：途中有人合法搬走它，要求末帧完全相同反而奖励忽视动作。审计时应分「无干预回访」「显式移动后回访」，记录遮挡、同一视角配准与对象身份；本实验用整齐格子避免把相机几何误差当忘记。</p><details><summary>看可运行的 Python 3 与结果</summary><pre><code>start=[2,2,2,7]; returned=[2,2,2,0]
+print('逐格', [a==b for a,b in zip(start,returned)])
+print('全图一致率',sum(a==b for a,b in zip(start,returned))/4,'杯子一致',start[-1]==returned[-1])</code></pre><p>代码从头运行的逐项输出：</p><div class="yc-trace">逐格 [True, True, True, False]
+全图一致率 0.75 杯子一致 False</div></details></aside><aside id="wm-cell-frontier-1" aria-label="两台模拟器的总分相同，怎样找出玩家失手还是世界忘了？" style="border-left:4px solid #187361;padding:.7rem 1rem;margin:1rem 0;overflow-wrap:anywhere"><p><small>完整讲堂 · 原创推演</small></p><h3>两台模拟器的总分相同，怎样找出玩家失手还是世界忘了？</h3><p>一个潜在陷阱是“只要公平地取相同合格率就能比较记忆”。设玩家在两个平台均有一半机会完成绕路，但更可能在哪些房间成功却不同。为便于跟做，设简单、困难房间各10个。M 与 N 在完全相同房间、玩家预算和评分规则下各测一次；绕路失败视作1分，成功时评分1–5。</p>
+<h4>跟着一份分层记录走到底</h4><p>M 的简单房间10/10成功、合格均分4；困难0/10成功。其整体均分 (10×4+10×1)/20=2.50，合格样本均分4。N 两组各5/10成功，简单合格均分4、困难2，整体 (5×4+5×1+5×2+5×1)/20=2，合格均分3。只比较合格样本，M 看似高1分；但两平台在简单房间一样，在困难房间 M 没有可比较观测。没有证据说 M 的离屏记忆比 N 强，能确认的是这次端到端玩家与世界组合分数不同。</p>
+<p>把两种房间的目标分布固定为各半。若问题是“绕路成功时的记忆质量”，M 困难层未知，量表范围1–5给 M 总体潜在质量均值的上下界 (4+1)/2=2.5 到 (4+5)/2=4.5；N 两层观测均值为3。注意这还假设同一层成功者可代表该层，层内若也存在选择偏差，区间还要放宽。盲目用0填空与删去困难层都有问题。若问题是“用户实际玩起来怎样”，预先约定失败记1，则组合端到端均分有意义，不能把它叫纯记忆成绩。</p>
+<h4>把判别实验变成能执行的记录</h4><p>为每一条尝试存房间ID、离开前物体、动作序列、是否离场、是否按预定朝向重返、返回时距、人工/自动裁判的观测。若模型 M 很难绕回，另设允许相机回放已记录位姿的实验，别偷偷把这组并入原主动玩家总分。分别报告①达成轨迹前提的比例，②在匹配房间/时距下的质量，③将失败计入后的端到端结果；在未比较到的房间注明空白。上面所有数字是本课换条件的小试，不是论文表里的原数。</p><details><summary>用 Python 3 重走计算（仅标准库）</summary><pre style="white-space:pre-wrap">m=[(10,10,4),(10,0,None)]
+n=[(10,5,4),(10,5,2)]
+for rows in (m,n):
+    k=sum(z for a,z,v in rows); pts=sum(z*(v or 0) for a,z,v in rows)
+    a=sum(a for a,_,_ in rows)
+    print(&#x27;门槛/合格均分/含失败均分&#x27;,k/a,pts/k,(pts+a-k)/a)</pre><p>这段教学程序实际输出：</p><pre>门槛/合格均分/含失败均分 0.5 4.0 2.5
+门槛/合格均分/含失败均分 0.5 3.0 2.0</pre></details></aside></section><section class="book lesson" id="frontier-2"><div class="paper-meta"><span class="labtag">2026 前沿 · 论文精读 09</span><label class="subtle"><input type="checkbox" data-mark="frontier-2"> 标记已读</label></div><h2>World-P³｜画面之外，怎样让同一个角色走到对的地方？</h2><p><strong>题名中译</strong>：《World-P³：通过规划、放置和提示，让视频世界中的实体保持一致》。Gu 等，2026 年 12 月 5 日，预印本 v1。<a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2612.08479">原文</a> · <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/html/2612.08479v1#S3">方法与公式 2</a> · <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/html/2612.08479v1#S4">表 1、2 和实验设置</a>。</p>
+<h3 id="unit-11-摘要导译记住外观只解决了问题的一部分">摘要导译：记住外观，只解决了问题的一部分</h3>
+<p>一个穿黄外套的角色走向长椅。镜头转到树上，再转回来时，可能出现三种错误：人没走到长椅、长椅边多了一个分身、到的是另一个人。作者观察到，生成器在局部动作上可能很自然，却未必能独自承担全局路线和身份管理。于是他们在生成前显式准备位置、身份和重访时的动作描述，让原有视频系统按这些条件生成，不再训练其权重。</p>
+<h3 id="unit-11-action-1隐状态不一定只能装进神经网络">Action 1｜隐状态不一定只能装进神经网络</h3>
+<p>如果直接把上一帧交给下一步，目标消失很久后，模型只能从其他历史线索推断它在哪。这里换一个思路：把少量绝不能丢的事实放到显式状态里。教学上，可用一条记录表示：</p>
+<pre class="text"><code>实体 E01：初始外观 = 黄外套；目标 = 长椅旁；
+世界位置 = p(t)；可见性 = visible(t)；阶段 = 走向 / 已到达。</code></pre>
+<p>这不是原文代码。它的价值在于把「世界中存在」和「画面里看得见」解耦。若 visible(t)=否，渲染器不应画出这个人，但世界坐标仍能变化。镜头重新对准它时，坐标和阶段要一起更新。</p>
+<div class="tablebox"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>模块</th>
+<th>输入与输出</th>
+<th>为什么不能只靠另外两个模块</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Plan 规划</td>
+<td>初始图、深度和脚本；把地标定位到三维空间，预先计算路线</td>
+<td>文字说“到长椅旁”不能唯一确定三维位置</td>
+</tr>
+<tr class="even">
+<td>Place 放置</td>
+<td>把局部姿态放到规划路径上，保留初始身份参考并修复残缺形状</td>
+<td>位置对，不代表回来的是同一个人</td>
+</tr>
+<tr class="odd">
+<td>Prompt 提示</td>
+<td>对预计重新入画的轮次，给出更新后的动作描述</td>
+<td>稀疏几何点未必表示得出“已经坐下”的语义</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="unit-11-action-2把论文公式-2-化成一维算出停在哪">Action 2｜把论文公式 2 化成一维，算出停在哪</h3>
+<p>设人在水平线上从 x=2 向 x=10 的地标靠近。地标半径 0.7，角色半径 0.3。若把人放在地标中心，两者会重叠。按论文公式中 1.1 倍的间隔，目标中心到地标中心应相距 1.1×(0.7+0.3)=1.1。来的方向在地标左侧，因此停在 x=10−1.1=8.9。若从右侧来，才是 x=11.1。</p>
+<p>再假设路程匀速完成一半，当前 x=(2+8.9)/2=5.45。哪怕此时镜头完全看不见人，系统仍有可查询的位置。真正的论文在三维中处理水平投影；此处匀速插值是为了手算，不是对人体动力学的声明。</p>
+<h3 id="unit-11-action-3结果读法不是所有指标都提高了">Action 3｜结果读法：不是所有指标都提高了</h3>
+<p>作者说明原版 LiveBench 的场景和评测代码未公开，因此按生成流程<strong>重建</strong>了 100 个场景。每个场景 4 条相机轨迹，每条有 2 次重访，所以有 100×4×2=800 次重访。它们共享场景，不能当作 800 个互不相关的世界。地标题还会排除开场就在目标边的情况；自然动作按轮次评，不要给每列都套 800 这个分母。</p>
+<p>表 1 只看相同的 Qwen3-VL-8B 裁判一列，便可发现取舍：</p>
+<div class="tablebox"><table>
+<thead>
+<tr class="header">
+<th>项目</th>
+<th style="text-align: right;">同文 LiveWorld 对照</th>
+<th style="text-align: right;">World-P³</th>
+<th>解读</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>身份一致 ↑</td>
+<td style="text-align: right;">65.7</td>
+<td style="text-align: right;">92.1</td>
+<td>回来的更可能是同一实体</td>
+</tr>
+<tr class="even">
+<td>到达地标 ↑</td>
+<td style="text-align: right;">16.8</td>
+<td style="text-align: right;">47.4</td>
+<td>改善明显，仍非每次抵达</td>
+</tr>
+<tr class="odd">
+<td>重复实体 ↓</td>
+<td style="text-align: right;">28.2</td>
+<td style="text-align: right;">14.5</td>
+<td>越低越好</td>
+</tr>
+<tr class="even">
+<td>动作自然 ↑</td>
+<td style="text-align: right;">78.2</td>
+<td style="text-align: right;">72.8</td>
+<td>该裁判下反而下降 5.4 点</td>
+</tr>
+</tbody>
+</table></div>
+<p>另两个裁判对自然动作的变化一正一负。不要把某一裁判下的最大增益当作所有指标的平均提升。表 2 还将原 LiveWorld 自行报告的旧结果标灰，它与重建场景不直接可比。</p>
+<p><strong>练习 1</strong>：若模型把每次重访都做成首帧复制，哪项可能虚高？<strong>解</strong>：重访外观相似度很高，但运动、到达和事件进度会暴露错误。验证记忆时，应该同时测「不该变的保持」和「该变的确实变化」。</p>
+<p><strong>练习 2</strong>：脚本预先知道“走向长椅”，能否据此说模型学会了从零决定目的地？<strong>解</strong>：不能。任务是把给定的剧本和相机路径执行得更一致，目标并非在线发现。复杂多实体交互、临时改目标、未给定的受力和因果变化，还需额外测试。我的判断是，这篇论文最值得迁移的是状态分工，而非把它当成通用物理模拟器。</p>
+<h3 id="traces">两种错法，不能只用同一张截图查</h3><p>把红盒子换成外观相同的蓝盒子，并设置颜色在弱光中不可辨。只比回访背景可以漏掉身份交换；只比身份又可能漏掉瞬移。保存“实例 ID、最后可见时刻、当时位置、离屏事件、重访位置”五列。先拿没有离屏干预的轨迹测保持，再用明确发生移动的轨迹测试更新，否则永远冻结场景也能伪装成优秀的记忆。</p><div class="chapter-end screenonly"><div class="choices"><a data-flow href="#frontier-1">← PlayWorld</a><a data-flow href="#frontier-3">接着读 · LinearEWM →</a><label><input type="checkbox" data-save="frontier-2">收藏</label></div><details><summary>写下思路或保留一个问题</summary><label>World-P³ · 本地自动保存<textarea data-note="frontier-2" maxlength="5000" rows="4"></textarea></label><div class="choices"><button data-ask="frontier-2">整理提问文本</button><a href="#records">查看记录</a></div><textarea aria-label="可手动复制的提问" readonly hidden rows="5"></textarea></details></div><aside class="yc-case" id="yc-depth-frontier-2"><span class="yc-tag">推演室 · 可复算的教学例，不是论文实测</span><h3>两人交错走过：图像对了，身份也可能错</h3><p>两名演员分别从 x=0、4 出发，下一拍走到 1、3，再各自继续走到 3、1。每帧仅记录排序后的坐标，真走过对方与碰头后各自折返，都表现为 [1,3]。用最近位置匹配身份，会在最后一拍偏爱折返解释，即便最终点集一模一样。</p><p>若任务要求红衣人抵达右边，必须在表示或约束里提供身份、外观或运动连续性，并在被遮挡的时间段积累不确定性。算例把身份已知时的误差和不看身份时的误差分开：最后一拍交换标签，逐身份平均位移误差为2，而集合误差为0。别把这个反例说成某篇论文的实际错误。</p><details><summary>看可运行的 Python 3 与结果</summary><pre><code>expected=[3,1]; swapped=[1,3]
+def mae(a,b): return sum(abs(x-y) for x,y in zip(a,b))/len(a)
+print('按身份',mae(expected,swapped),'只按点集',mae(sorted(expected),sorted(swapped)))</code></pre><p>代码从头运行的逐项输出：</p><div class="yc-trace">按身份 2.0 只按点集 0.0</div></details></aside><aside id="wm-cell-frontier-2" aria-label="从一句“走向椅子”到下次重访：位置对也可能画错人" style="border-left:4px solid #187361;padding:.7rem 1rem;margin:1rem 0;overflow-wrap:anywhere"><p><small>完整讲堂 · 原创推演</small></p><h3>从一句“走向椅子”到下次重访：位置对也可能画错人</h3><p>脚本要求“甲走到长椅，乙继续等”。显式几何负责在哪里，不会自动回答谁到了、又在做什么。做一个二维纸面布景来区分 Plan、Place、Prompt。用米作单位，把甲的起点记作 A=(0,0)，椅子中心 L=(3,4)，安全间距取 1 米（由物体半径及裕量决定）。一条从 A 朝 L 的直路线，其单位方向 e=(L−A)/‖L−A‖=(.6,.8)。人物中心停在 G=L−1e=(2.4,3.2)，不是直接与椅子重合。假定匀速1米/秒，路程4米，t=0,2,4,6 的世界位置分别为 (0,0)、(1.2,1.6)、(2.4,3.2)、(2.4,3.2)。这是无障碍平面的自建模型；有墙时直线路径根本不可用。</p>
+<p>放置阶段保存角色ID和外观，把局部动作施加在世界坐标上，渲染时才转进相机坐标。若相机在 t=2,4,6 的位置依次为 (0,0)、(10,0)、(1,0)，且视窗只保留 |相对x|≤3，甲 t=4 在视野外但不是不存在；t=6 重返时相对位置=(1.4,3.2)，脚本给的阶段应该是“已到”，而不是又“正在走向”。若角色有转向，真实相机还须应用旋转和投影；这里只保留平移以便手算。</p>
+<p>验收不能只测一次相似度。对同一路径故意制造三个坏版本：①坐标按时更新，却在重访把甲乙身份互换；②外观恒正确，却把世界位置冻结在离开点；③两者都正确，但重访提示把“已到”改回“刚出发”。保存身份配对、世界位置误差和动作阶段三列，分别只能抓住对应故障。若两人外貌相同又无可区分的服饰，图像中身份交换本身不可检出，应标“不确定”，而非用内部角色编号假充外部验证。没有对照的高几何得分不能证明意图规划成立。本课检验的是显式控制可表达什么，不代表实际影片生成效果。</p><details><summary>用 Python 3 重走计算（仅标准库）</summary><pre style="white-space:pre-wrap">from math import hypot
+A=(0,0);L=(3,4);e=(.6,.8)
+for t,cam in [(0,0),(2,0),(4,10),(6,1)]:
+    d=min(t,hypot(*L)-1)
+    x,y=d*e[0],d*e[1]
+    print(t,(round(x,2),round(y,2)),round(x-cam,2),abs(x-cam)&lt;=3,&#x27;到达&#x27; if d==4 else &#x27;行走&#x27;)</pre><p>这段教学程序实际输出：</p><pre>0 (0.0, 0.0) 0.0 True 行走
+2 (1.2, 1.6) 1.2 True 行走
+4 (2.4, 3.2) -7.6 False 到达
+6 (2.4, 3.2) 1.4 True 到达</pre></details></aside></section><section class="book lesson" id="frontier-3"><div class="paper-meta"><span class="labtag">2026 前沿 · 论文精读 10</span><label class="subtle"><input type="checkbox" data-mark="frontier-3"> 标记已读</label></div><h2>LinearEWM｜在预测的世界里练出来，换个环境还能成功吗？</h2><p><strong>题名中译</strong>：《LinearEWM：以线性时间动作条件具身世界模型作为机器人模拟器》。Yan 等，2026 年 12 月 7 日，预印本 v1。<a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2612.10559">原文</a> · <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/html/2612.10559v1#S4">实验设计与表 1 至 5</a>。题名中的“线性时间”需要结合正文的复杂度边界阅读。</p>
+<h3 id="unit-12-摘要导译让策略从多视角反馈中学习">摘要导译：让策略从多视角反馈中学习</h3>
+<p>作者研究的是一种视觉模拟器。给定初始观察和一段动作，模型预测场景相机与左右腕部相机各自将看到的内容。策略再根据新观察给出动作，如此循环。模型在动作中引入相机几何信息，力求让三路视频描述同一件事。除了检查画质，作者还拿生成经验训练策略，随后到独立的测试环境验收。两个分数分别回答「画得像不像」和「学到的行为有没有用」。</p>
+<h3 id="unit-12-action-1为什么生成三段都好看的视频仍可能失败">Action 1｜为什么生成三段都好看的视频仍可能失败？</h3>
+<p>想象模拟桌面上有一只蓝杯。全景中杯子还留在桌面，左腕视角却已经把杯子拿起来；右腕视角显示杯子是红色。三段视频各自连续，但无法由<strong>同一份桌面状态</strong>解释。做世界模型需要保证局部观测之间可以相互印证。</p>
+<p>一个无旋转、无透视的教学简化：桌面上一只杯子位于 x=6。两台相机分别在 x=1 和 x=8，坐标轴都朝右，它们看到的相对坐标应是 +5 和 −2。若左相机向右平移 2，杯子不动，左相机相对坐标变为 +3，右相机仍是 −2。<strong>图像中目标动了，可能是观察者自己动了。</strong> 没有相机运动信息，把两者混在一起预测就容易出错。</p>
+<h3 id="unit-12-action-2动作编码如何帮助对应同一状态">Action 2｜动作编码如何帮助对应同一状态？</h3>
+<ul>
+<li><strong>RPE</strong>：把手腕位姿同腕部相机的几何关系联系起来。粗略理解为：同一块图像在不同动作下对应空间中不同的方向。</li>
+<li><strong>多视角 Plücker 射线</strong>：为多台相机的图像位置提供几何线索。数学上的直线可由方向 d 和矩 m=o×d 表示，o 是射线上一点。若把 o 换成 o+λd，叉积仍是 o×d，因为 d×d 为零。它表达的是空间中的直线几何，不是只给图像贴一个「左手」标签。论文还需结合相机定义和方向使用这些表示。</li>
+<li><strong>时间尺度</strong>：主版本保留首帧作为场景锚点，结合最近 8 帧预测后续 40 帧。首帧帮助记住布局，最近的历史帮助判断动作进度。生成误差也可能被下一轮策略当成真实观察，因此越长的交互越要检查漂移。</li>
+</ul>
+<p><strong>接上算子课</strong>：假设视频 token 数从 N 增到 2N，固定宽度下逐 token 几何变换的工作量约翻倍；两两比较的注意力项则约变成四倍。论文 §4.1 指出 RPE 分支仍有二次的注意力计算。因此不能仅凭题名，声称整个网络严格 O(N)，更不能保证实际延迟恰好翻倍。</p>
+<h3 id="unit-12-action-3训练轨迹测试轮数和视频指标是不同分母">Action 3｜训练轨迹、测试轮数和视频指标是不同分母</h3>
+<p>表 1 的 RoboTwin 对照只列了两项模拟任务：调整瓶子、按铃。各生成方法每个任务提供 25 条合成训练轨迹；策略在每个任务的 100 次清洁条件测试中评估。参考结果来自早先 BWM 研究。下表是论文报告的成功率，非自行复现。</p>
+<div class="tablebox"><table>
+<thead>
+<tr class="header">
+<th>训练来源</th>
+<th style="text-align: right;">调整瓶子</th>
+<th style="text-align: right;">按铃</th>
+<th style="text-align: right;">两任务均值</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>真实示范对照</td>
+<td style="text-align: right;">77%</td>
+<td style="text-align: right;">66%</td>
+<td style="text-align: right;">71.5%</td>
+</tr>
+<tr class="even">
+<td>BWM 生成数据</td>
+<td style="text-align: right;">98%</td>
+<td style="text-align: right;">91%</td>
+<td style="text-align: right;">94.5%</td>
+</tr>
+<tr class="odd">
+<td>LinearEWM 生成数据</td>
+<td style="text-align: right;">99%</td>
+<td style="text-align: right;">97%</td>
+<td style="text-align: right;">98.0%</td>
+</tr>
+</tbody>
+</table></div>
+<p>两项试验数都为 100，所以 98% 也能写成 (99+97)/200。对真实示范对照增加 26.5 <strong>个百分点</strong>，对更强的 BWM 仅增加 3.5 个百分点。前者如果用相对增幅表示，是 26.5/71.5≈37.1%。三个数字都可能算对，但回答的是不同问题。</p>
+<p>再翻到表 2：TriWorldBench 评的是视频生成，公共测试为 500 个回合，消融实验在另一个 100 回合验证集上做。拿验证集结果减去测试集结果，不能当作消融收益。最后看表 5 的三个真实设备任务：LinearEWM DAgger+ 和 Human DAgger 的平均成功率在该协议下都是 48%。<strong>模拟双任务的 98% 并不是现实环境的成功率</strong>，真实任务和训练流程不同，两者也不能直接作差来量化迁移损失。</p>
+<h3 id="unit-12-action-4一个不需要大模型的研究练习">Action 4｜一个不需要大模型的研究练习</h3>
+<p>做一个带两个观察窗口的二维桌面模拟器，每段记录杯子位置、相机位置和动作。模型 A 只看最近两帧；模型 B 额外接收相机位移；模型 C 再添加首帧参考。把相机位移范围分成见过和未见过两组，按整条轨迹切分，不能让相邻帧分散到训练与测试两边。分别报告一步坐标误差、连续 20 步误差、两视角还原出的世界坐标差，以及按预测挑选观察动作后能否找到目标。这里要验证的假设是：提供位移能够减少把相机运动误认成物体运动的错误，而不是预设 C 一定更好。</p>
+<p><strong>练习 1</strong>：如果相机 1 在 3、相机 2 在 8，预测相对坐标分别为 +3 和 −1，两相机一致吗？<strong>解</strong>：还原位置是 6 和 7，相差 1；单帧都可能像真的，但不能同时正确。</p>
+<p><strong>练习 2</strong>：用同一个生成器既训练又验收，最大的问题是什么？<strong>解</strong>：策略可能学会利用生成器稳定出现的假象。把策略放进未参与训练的模拟环境，用独立状态判分，才能识别一部分这种偏差。由此也能串起三篇论文：PlayWorld 检查观测与行为是否连贯；World-P³ 把必须保留的实体状态显式化；LinearEWM 再追问，预测的世界能否帮助另一个系统真正做成事。</p>
+<h3 id="views">用两只眼睛排查是模型错了还是时钟错了</h3><p>手腕画面里抓手已经闭合，固定相机里它还张着。可能是一致性差，也可能是帧差。先以夹爪闭合这一共同事件校时，估计两个相机的时延，再在相机标定与遮挡允许时比对同一空间点。报告“未同步、同步后、只用单视角”的差异。从几何对齐到真实机器人成功率还隔着控制延时、接触和环境分布。</p><div class="chapter-end screenonly"><div class="choices"><a data-flow href="#frontier-2">← World-P³</a><a data-flow href="#memory">接着读 · 实验 · 物体持久性 →</a><label><input type="checkbox" data-save="frontier-3">收藏</label></div><details><summary>写下思路或保留一个问题</summary><label>LinearEWM · 本地自动保存<textarea data-note="frontier-3" maxlength="5000" rows="4"></textarea></label><div class="choices"><button data-ask="frontier-3">整理提问文本</button><a href="#records">查看记录</a></div><textarea aria-label="可手动复制的提问" readonly hidden rows="5"></textarea></details></div><aside class="yc-case" id="yc-depth-frontier-3"><span class="yc-tag">推演室 · 可复算的教学例，不是论文实测</span><h3>换一个地面阻力，旧模型的最优动作还对吗？</h3><p>在训练桌面，推力 u 在一拍后造成位移 u；在新桌面，滑动系数 b=0.5，实际位移 bu。目标1米，两个可选推力为1和2。在旧模型里推1刚好到，推2越过；新场地正好相反。最小预测误差是对采样动作分布说的，最优策略是对动作排序说的，少数排序颠倒也会抹掉真实收益。</p><p>若有一次可靠校准推力 u=2，看到位移1，可在这个线性、无噪、无截距的模型里反推 b=1/2。真实摩擦常含静摩擦阈值；只用一个点不能区分 y=bu 与 y=bu+c，更不能从玩具推算论文的迁移能力。把几个不同力、包括接近0的力留作外测，检查残差是否总指向一边。</p><details><summary>看可运行的 Python 3 与结果</summary><pre><code>for b in (1,.5):
+    print('滑动系数',b,[(u,(b*u-1)**2) for u in (1,2)])</code></pre><p>代码从头运行的逐项输出：</p><div class="yc-trace">滑动系数 1 [(1, 0), (2, 1)]
+滑动系数 0.5 [(1, 0.25), (2, 0.0)]</div></details></aside><aside id="wm-cell-frontier-3" aria-label="把“另一个视角也成功”变成可证伪的测量" style="border-left:4px solid #187361;padding:.7rem 1rem;margin:1rem 0;overflow-wrap:anywhere"><p><small>完整讲堂 · 原创推演</small></p><h3>把“另一个视角也成功”变成可证伪的测量</h3><p>两台相机从相反位置观察同一只移动的球，偏差不是统一减一个常数就能处理。简化成同向一维正交投影，两台相机固定在0和10米处；第一路报名义时刻 t 的 x₁(t)=x(t)，第二路返回 x₂(t)=x(t−δ)−10+b，其中 b 是未知的外参零偏，δ 是时间错位。图像通过加回相机位置可放在同一坐标系。设匀速 x(t)=a+vt，两者差 D=x₁−(x₂+10)=vδ−b。</p>
+<p>实验一让球以 v=2 米/秒运动，多时刻残差都为 +0.3 米。δ=.15秒且b=0、δ=.25秒且b=.2米都说得通；记录更多同速度的帧，只会把这一条方程量得更准。实验二控制球反向，v=−2，残差为−.5米。把两式相减：(.3−(−.5))/(2−(−2))=.2秒；b=2×.2−.3=.1米。留出 v=0：应测−.1米；若观察到+.3，单一恒定时延和外参零偏的模型已受挑战。也可能速度估计本身使用了同一错误时钟，独立计时至关重要。</p>
+<p>接回模型评估：给生成的多视角轨迹插入两个速度与一段静止，先静态标定、再用外部时间戳或共同可见的事件对齐。剩余残差才有资格被当作跨视角生成误差证据。最后在未用于选模型的物理或独立仿真状态上，比较策略能否完成目标；几何一致、预测好看、策略迁移是三种不同验证。若物体被完全遮挡而没有可比对应点，几何分数应缺失或单列，不以无误差0代填。</p><details><summary>用 Python 3 重走计算（仅标准库）</summary><pre style="white-space:pre-wrap">v1,v2=2,-2;d1,d2=.3,-.5
+delay=(d1-d2)/(v1-v2); bias=v1*delay-d1
+print(&#x27;估计时延/外参零偏&#x27;,round(delay,3),round(bias,3))
+print(&#x27;第三次静止预测&#x27;,round(-bias,3))</pre><p>这段教学程序实际输出：</p><pre>估计时延/外参零偏 0.2 0.1
+第三次静止预测 -0.1</pre></details></aside></section><section class="lab" id="memory"><div class="labtag">实验 4 · 离开视野后的状态</div><h2>把盒子推开，再回来检查</h2><p>两个房间。先在甲房推盒子，然后离开，再返回。如果模型只重建画面却忘了状态，盒子会回到原位；不要只凭回来时的画面清晰度打分。</p>
+<div class="screenonly"><div class="controls"><label>模拟模型<select id="memtype"><option value="keep">保留状态</option><option value="reset">遗忘离屏变化</option></select></label></div><div class="choices"><button data-act="push">推盒子</button><button data-act="away">去乙房</button><button data-act="back">回甲房</button><button data-act="restart">重置</button></div><div id="rooms" class="memgrid"></div><p id="mResult" class="read" aria-live="polite"></p></div>
+<p class="printonly">保留状态模型往返后仍看见推过的盒子；遗忘模型看到原位，画面可以同样清晰。外观、动作响应和持久性要分开验收。</p><div class="chapter-end screenonly"><div class="choices"><a data-flow href="#frontier-3">← LinearEWM</a><a data-flow href="#project">接着读 · 6×6 世界项目 →</a><label><input type="checkbox" data-mark="memory">标记已读</label><label><input type="checkbox" data-save="memory">收藏</label></div><details><summary>写下思路或保留一个问题</summary><label>实验 · 物体持久性 · 本地自动保存<textarea data-note="memory" maxlength="5000" rows="4"></textarea></label><div class="choices"><button data-ask="memory">整理提问文本</button><a href="#records">查看记录</a></div><textarea aria-label="可手动复制的提问" readonly hidden rows="5"></textarea></details></div></section><section class="book project" id="project"><h1 id="unit-2-综合实验在小格子里做一个可验证的世界模型">综合实验｜在小格子里做一个可验证的世界模型</h1>
+<p>不需要下载大模型和视频数据。先做一个 6×6 世界：玩家、可移动盒子、一扇需要钥匙的门。观察只有玩家周围 3×3；动作是上、下、左、右或等待。越界和撞墙原地不动，拿钥匙要更新持有状态，走出视野不会恢复盒子的位置。最先把它写成确定性环境，作为测试真值，再写学习版。</p>
+<h3 id="unit-2-action-1只做最小的可用对照">Action 1｜只做最小的可用对照</h3>
+<p>记录 <code>episode_id, observation, action, next_state, reward, terminal</code>。训练输入只用模型规定能看到的信息，隐藏真状态用于监督或评分时清楚注明。对照：A 无动作预测最近观察；B 最近观察加当前动作；C 加入 4 帧动作—观察历史。初始方案可只用计数表或小 MLP：状态预测先从位置、钥匙、门和盒子坐标开始。不必重建像素，也不要用真实隐藏状态作弊规划。</p>
+<h3 id="unit-2-action-2把三个指标拆开">Action 2｜把三个指标拆开</h3>
+<ul>
+<li><strong>预测</strong>：1 步和 5 步位置/钥匙/门状态准确率分别报。一步误差小，不保证连滚 5 步准。</li>
+<li><strong>控制</strong>：复制同一个起始状态，给两种合法动作。按住其他条件不变，比较两个预测是否分别匹配真值；把动作条件打乱后再测一次。</li>
+<li><strong>长期与任务</strong>：推盒、离开视野、返回，查盒子是否还在新位置；之后测闭环成功率和平均步数。若模型没通过离屏测试，不能用场景图好看替代这个失败。</li>
+</ul>
+<h3 id="unit-2-action-3让它规划而不相信它的自夸">Action 3｜让它规划而不相信它的自夸</h3>
+<pre class="text"><code>对每个候选动作序列：
+    从当前观测历史得到 z
+    在模型里想象 H 步并累计预测奖励
+挑分数最高的序列，但只执行第一步
+用真实新观察更新历史，再计划</code></pre>
+<p>例如“门前等待”若在模拟里被错误奖励，规划器会卡在那里。用真环境回报而非模型自己报的回报排名。固定同一候选数量和计算预算，扫 H=1、3、5；再试场景布局冻结、随机种子相同。若 H=5 不如 H=3，先查随 horizon 的模型误差，再判断探索预算是否不够。按布局或完整 episode 切分测试，不能随机按帧切，同一轨迹相邻帧过于相似。</p>
+<h3 id="unit-2-action-4验收交付">Action 4｜验收交付</h3>
+<p>交一份环境脚本、一张指标表、两条成功/失败轨迹录屏或图，以及一段自己对「何时更长的规划反而更糟」的解释。如果 B 的单步预测和 C 一样准、但 C 往返任务更好，写明是哪个长程状态记住了，别直接说 C 更「懂物理」。如果小世界里两者同样好，检查任务是否真的要求记忆。该实验是本科可复现的研究练习，不是论文结果。</p>
+<h3 id="play">先把真环境跑给你看</h3>
+<p>左侧是程序判分的真值，右侧才是输入模型的九格。用「上、右」把箱子推到第 3 列，再按「左、上、上」，箱子已不在视野。两次向下回来，能否看到刚才的箱子？如果想开门，拿钥匙后沿顶行向右三次即可。门一开本局终止。边墙不可走，箱子只能推往空格，走到钥匙格自动捡起。</p><article class="experiment" id="playground"><h3>模拟器 · 同一世界的两个视野</h3>
+<div class="boards screenonly"><div><b>全局 · 只用作监督</b><div id="whole"></div></div><div><b>局部 · 输入</b><div id="part"></div></div></div>
+<div class="choices screenonly" id="commands"><button>上</button><button>右</button><button>下</button><button>左</button><button>等</button><button>退一步</button><button>重置</button></div>
+<p id="game-state" class="read" aria-live="polite"></p><p>内圈左上是 (1,1)，列 x 向右增加，行 y 向下增加。坐标、钥匙状态和轨迹供人核对，模型看不到它们。</p></article>
+<h3 id="fit">接着让程序从轨迹里学，别把房间规则写给预测器</h3>
+<p>把每段历史当作词典的索引。譬如同一索引在训练集中出现 5 次，标签分别有 3 次“在 (1,3)、钥匙未拿、门没开、箱在 (2,3)、局部画面甲”和 2 次另一种结果，它以后就猜前者。标签包含下一幅局部观察和完整状态，平票时保留最先达到该票数的候选。<b>查表时不调用环境。</b> 连滚时只把预测出的局部画面放回历史，并保留给定动作。它既可能越滚越偏，也可能发现没有可查的记录。</p><article class="experiment" id="counting"><h3>训练、留出整条轨迹、配对检验</h3>
+<div class="choices screenonly"><label>训练局数<select id="train"><option>24</option><option selected>120</option><option>600</option><option>1600</option></select></label><label>测试局数<select id="test"><option selected>48</option><option>160</option><option>400</option></select></label><label>固定种子<select id="seed"><option>17</option><option>29</option><option>53</option></select></label><button id="fit-button">重新训练并评分</button><button data-reset="counting">复原</button></div>
+<div class="tablebox" id="metrics" aria-live="polite"></div><div class="choices screenonly"><button id="grid-export">下载可运行源码 .js</button><button id="raw" disabled>导出这次实验 .json</button></div>
+<p>默认参数 120 / 48 / 17，在 48 局留出样本中，单步完整状态命中分别为 14、35、13；五步为 6、27、2。C 有 46 局在五步内遇到了未知索引。<b>不能因此认定记忆无用。</b> 历史越长，完全相同的词典键越稀少，反而更难有数据支持。把训练量提高到 1600 局，固定测试集，先看缺失降多少，再看命中变化。</p></article>
+<h3>每一列到底在测什么？</h3>
+<ul><li>每条训练轨迹等概率选动作，最多 30 步。测试使用另一伪随机种子，先走 0~16 步，若将开门就停在门前，再给一段五步指令。起点和布局没变，轨迹可以重合；这只检验同分布留出局，<b>不宣称能迁移到新房间</b>。</li>
+<li>每局只取一次起点；位置、持钥匙、门、箱子坐标全部对才算命中。缺失也计入总局数，终止后保持终点。动作错位是把第一步输入按「上右下左等」循环挪一位，真值不动，故 A 不会变化。配对只取有两个以上可移动方向的局，按固定顺序取前两个，从同一状态分别预测，都对才通过。</li>
+<li>把源码保存在本机，用 Node 20 或更新版执行 <code>node wm-grid.js 120 48 17</code>。run 中 one、five、missing、pair/pairs、shuffle 分别是表中计数。无需安装包。浏览器页已经运行同一份代码，不会读取电脑上的文件。</li></ul>
+<h3>下一步研究：究竟是没记住，还是从没见过？</h3><p>在 train 返回的查表函数外，给 C 增加“查不到时退回 B”的规则。三组种子都跑一遍；记录 C 独对、B 独对、双方都错和退回次数。如果提高全来自退回，不能把它说成记忆学得更好。再固定一组箱子回访轨迹，只按箱子坐标评分，补一组离屏期间真的允许箱子移动的环境，检查“总记旧位置”的假成功。</p>
+<p>这里已运行的是人控环境、计数训练、一步/五步预测、错位和动作配对。前面提出的学习型闭环规划、分字段评分、随机布局和离屏干预是留给你的扩展，不是页面已取得的成绩。最后写报告时，先画一条最有代表性的失败轨迹，再用一个最小改动验证你的解释。</p><div class="chapter-end screenonly"><div class="choices"><a data-flow href="#memory">← 实验 · 物体持久性</a><a data-flow href="#evidence">接着读 · 课程与证据 →</a><label><input type="checkbox" data-mark="project">标记已读</label><label><input type="checkbox" data-save="project">收藏</label></div><details><summary>写下思路或保留一个问题</summary><label>6×6 世界项目 · 本地自动保存<textarea data-note="project" maxlength="5000" rows="4"></textarea></label><div class="choices"><button data-ask="project">整理提问文本</button><a href="#records">查看记录</a></div><textarea aria-label="可手动复制的提问" readonly hidden rows="5"></textarea></details></div><aside class="yc-case" id="yc-depth-project"><span class="yc-tag">推演室 · 可复算的教学例，不是论文实测</span><h3>到站小车的三张账：我猜它怎样动、该发什么指令、事实到底怎样</h3><p>镜头只给出位置 x=0，但车可能以 +1 或 −1 格/拍滑动。司机能发 a∈{−1,0,1}，真实下一位置 x'=v+a；任务是停在0，损失为 (x')²，若动作不为零另耗0.1。上一次看见车正向右移，可靠传感器提示「右」，在左右初始各半、两类错误对称且准确率为0.8时，当前信念 P(v=+1|提示右)=0.8。若没有提示，则仍是0.5。真正速度在决策时不可见。</p><p>接着按信念展开未来，不偷用 v：若 a=−1，八成概率 x'=0，两成 x'=−2，期望损失 .8×0+.2×4+.1=.9；若 a=0，左右都停在离目标1格处，损失1；若 a=+1，期望损失3.3。于是模型内计划选左推。只有在提示准确率&gt;0.775 时，这个强制动策略才胜过不动，因为 4(1−p)+.1&lt;1。低于阈值但仍超过.5，并非「不相信传感器」，而是小收益不值大风险。</p><p>最后到新轨道验真：若真实右行比例只有.55，同一左推代价变 4×.45+.1=1.9，不动仍是1。预测端可能能猜中 55% 的运动方向，动作端却不如保守对照。这是为什么必须分三栏记录模型后验、各动作的想象分和实际环境损失；使用真实速度来挑动作的「神谕」只可作上界，不是可部署系统。</p><details><summary>看可运行的 Python 3 与结果</summary><pre><code>def risk(a,p):
+    return p*(1+a)**2+(1-p)*(-1+a)**2+.1*(a!=0)
+for model_p in (.5,.8,.99):
+    acts=(0,-1,1);chosen=min(acts,key=lambda a:risk(a,model_p))
+    print('模型内右行率',model_p,'各计划损失',[round(risk(a,model_p),2) for a in acts],'选',chosen)
+    print('同场真实右行率.55',round(risk(chosen,.55),2),'不动对照',risk(0,.55))</code></pre><p>代码从头运行的逐项输出：</p><div class="yc-trace">模型内右行率 0.5 各计划损失 [1.0, 2.1, 2.1] 选 0
+同场真实右行率.55 1.0 不动对照 1.0
+模型内右行率 0.8 各计划损失 [1.0, 0.9, 3.3] 选 -1
+同场真实右行率.55 1.9 不动对照 1.0
+模型内右行率 0.99 各计划损失 [1.0, 0.14, 4.06] 选 -1
+同场真实右行率.55 1.9 不动对照 1.0</div></details><div class="yc-widget" data-yc-kind="world"><h4>动手检验刚才的反事实</h4><p>比较表按动作 0、−1、+1 排列。只改模型输入，真实轨道的右行率固定在55%。</p><label>模型内的右行概率（%）：<input aria-label="模型内的右行概率（%）" type="range" min="50" max="100" value="80"></label><output aria-live="polite"></output><small>拖动只影响本例，不写入学习记录。</small></div></aside></section><section class="book" id="evidence"><div class="labtag">研读索引　/　证据边界</div><h2>从哪份材料学哪一步？</h2>
+<p>本课围绕“能否用模型选择动作、怎样查出错因”，不把所有视频生成论文列作必修。以下是搭课时实际研读的节选，不代表通读学校整套课程。讲解、实验与数据都在本页，原文链接只在主动打开时需要网络。</p>
+<div class="tablebox"><table><thead><tr><th>课程与定位</th><th>拿来解决的问题</th><th>本课改动与边界</th></tr></thead><tbody>
+<tr><td><a target="_blank" rel="noopener noreferrer" href="https://inst.eecs.berkeley.edu/~cs188/textbook/hmms/hmm.html">Berkeley CS188，教材 §8.2</a>，时间推进与观测修正</td><td>信念为什么先求和、再乘似然？</td><td><a href="#belief">信念灯</a>用两个方向替换天气，再引入动作；HMM 解析推断不等同神经近似。</td></tr>
+<tr><td><a target="_blank" rel="noopener noreferrer" href="https://web.stanford.edu/class/archive/cs/cs234/cs234.1224/CS234Win2019/slides/lnotes14.pdf">Stanford CS234，讲义 14</a>，图 1、§2、树搜索部分</td><td>学习转移和奖励后，怎样利用它们行动？</td><td><a href="#search">搜索树</a>把估值和探索分开。教材先讲已知状态空间，MuZero 用学得的潜状态。</td></tr>
+<tr><td><a target="_blank" rel="noopener noreferrer" href="https://rail.eecs.berkeley.edu/deeprlcourse-sp26/static/sections/section-8.pdf">Berkeley CS285，2026 春 Section 8</a>，算法 1 及其局限</td><td>为什么未必能把学出的环境直接当真？</td><td><a href="#errors">偏差推演</a>分离奖励漏洞和动力学偏差；教学等式不代表真实机器人误差。</td></tr>
+<tr><td><a target="_blank" rel="noopener noreferrer" href="https://rail.eecs.berkeley.edu/deeprlcourse-fa20/static/homeworks/hw4.pdf">Berkeley CS285，2020 秋 HW4 §2</a></td><td>如何分别检验学习动力学与利用预测选动作？</td><td><a href="#fit">6×6 项目</a>用局部观察与计数替代连续系统神经网络；再把闭环做成扩展。</td></tr>
+<tr><td><a target="_blank" rel="noopener noreferrer" href="https://underactuated.mit.edu/trajopt.html">MIT Underactuated Robotics，Trajectory Optimization</a>，Receding-horizon MPC</td><td>为什么只走一步，为什么还要管末端？</td><td><a href="#plan">规划偏差</a>和<a href="#drift">重观测</a>两面看；有反馈不等于可行性或稳定性已有证明。</td></tr>
+</tbody></table></div>
+<h3>检验同一句“模型更好”要追到哪里？</h3><p>开头四篇先看作者网页赛车对照、PlaNet 算法 1、DreamerV3 的价值目标和 MuZero Atari 表 1；三篇视觉论文分别看 V-JEPA 2 表 2、Genie 表 2 和 GAIA-1 的时序编码。指标从控制回报换成视频距离时，不再横比数字。末组三篇按对应 arXiv v1 阅读 PlayWorld 轨迹验证、World-P³ 回访分项、LinearEWM 评测与消融；依赖作者数据，未独立复现实验，也不作最新榜单。每篇标题下保留原文定位、中文释义和任务条件。</p>
+<p><b>可选综合自评：</b>某组展示新模型，录像更清楚，一步误差低了，规划成功率却下降。请给一份最多做三组对照的排查计划。先不要假定问题一定在视觉或算法。</p><details><summary>一种可复查的参考设计</summary><p>先固定真实轨迹、按独立整局留出，对照一步和多步误差，分出哪些步开始分叉；再用同一起点的配对动作测试及错位对照，查是否把镜头或背景当作动作；最后固定搜索预算、环境与起始种子，替换真实奖励或缩短再规划间隔，每次只改一项并比较真实成功率。若动作不敏感，优先补控制信息；若动作预测没问题而真实评分救回表现，优先查奖励。自评看三点：有无公平对照、可观察判据、以及让自己原猜测落空的结果。</p></details><p><a href="#map">回到问题地图</a> · <a href="#records">导出阅读记录</a></p><div class="chapter-end screenonly"><div class="choices"><a data-flow href="#project">← 6×6 世界项目</a><label><input type="checkbox" data-mark="evidence">标记已读</label><label><input type="checkbox" data-save="evidence">收藏</label></div><details><summary>写下思路或保留一个问题</summary><label>课程与证据 · 本地自动保存<textarea data-note="evidence" maxlength="5000" rows="4"></textarea></label><div class="choices"><button data-ask="evidence">整理提问文本</button><a href="#records">查看记录</a></div><textarea aria-label="可手动复制的提问" readonly hidden rows="5"></textarea></details></div></section><section class="book screenonly" id="records"><h2>我的学习记录</h2><p id="summary"></p><p id="legacy"></p><p>各节末尾可写笔记、收藏或主动标记已读。旧版论文标记只展示在这里，不会换算成新版掌握。离线文件的存储依浏览器和路径而异；换设备、换路径或清理浏览器前，请备份。课堂演示每次打开重置，实验数据可在项目中单独导出。</p>
+<div id="notes-list"></div><div class="choices"><button id="backup">备份 JSON</button><button id="md">导出笔记 Markdown</button><button id="restore">导入备份</button><input id="file" hidden type="file" accept=".json"></div><p id="notice" role="status"></p>
+<button id="merge" hidden>备份现状并合并，冲突保留本地</button></section><p class="footer">世界模型论文实验课 · 2026.12.17 教学修订　/　数值模拟不是论文实测</p></main></div><div class="dock screenonly"><a href="#home">首页</a><a href="#map">查找</a><a href="#records">记录</a><a href="#intro" id="back">回到整课</a><span id="risk" role="status"></span></div><script id="sim">/* 离线小世界实验。保存为 wm-grid.js，可执行 node wm-grid.js 120 48 17。无外部依赖。 */
+const WorldLab=(()=>{
+ const A=['上','右','下','左','等'],D=[[0,-1],[1,0],[0,1],[-1,0],[0,0]];
+ function rng(seed){let x=seed>>>0;return n=>{x=(Math.imul(1664525,x)+1013904223)>>>0;return Math.floor((x/4294967296)*n)}}
+ const start=()=>({x:1,y:4,bx:2,by:3,k:0,d:0});
+ function cell(s,x,y){
+  if(x<1||x>4||y<1||y>4)return '墙';
+  if(x===4&&y===1)return s.d?'开':'门';
+  if(x===1&&y===1&&!s.k)return '钥';
+  if(x===s.bx&&y===s.by)return '箱';
+  return '·'
+ }
+ function step(s,a){
+  let t={...s};if(s.d||a===4)return t;
+  let [dx,dy]=D[a],x=s.x+dx,y=s.y+dy,c=cell(s,x,y);
+  if(c==='墙'||(c==='门'&&!s.k))return t;
+  if(c==='箱'){if(cell(s,x+dx,y+dy)!=='·')return t;t.bx=x+dx;t.by=y+dy}
+  t.x=x;t.y=y;if(c==='钥')t.k=1;if(c==='门')t.d=1;return t
+ }
+ function view(s,all=false){
+  let rows=[];
+  for(let i=0;i<(all?6:3);i++){
+   let row=[];
+   for(let j=0;j<(all?6:3);j++){
+    let x=all?j:s.x+j-1,y=all?i:s.y+i-1;
+    row.push(x===s.x&&y===s.y?'我':cell(s,x,y))
+   }
+   rows.push(row.join(''))
+  }
+  return rows.join('/')
+ }
+ // 训练时输入只有局部观察与允许的动作；其余真值只做监督标签和评估。
+ const begin=s=>[view(s)],advance=(h,a,o)=>h.concat([a,o]).slice(-7);
+ function train(n,seed){
+  const rand=rng(seed),tables=[new Map(),new Map(),new Map()];
+  function key(m,h,a){return JSON.stringify(m===0?h.slice(-1):m===1?[h.at(-1),a]:[...h,a])}
+  for(let e=0;e<n;e++){
+   let s=start(),h=begin(s);
+   for(let t=0;t<30&&!s.d;t++){
+    let a=rand(5),z=step(s,a),o=view(z),v=JSON.stringify([o,z.x,z.y,z.k,z.d,z.bx,z.by]);
+    for(let m=0;m<3;m++){
+     let k=key(m,h,a),b=tables[m].get(k);
+     if(!b){b={counts:new Map(),count:0};tables[m].set(k,b)}
+     let c=(b.counts.get(v)||0)+1;b.counts.set(v,c);
+     if(c>b.count){b.count=c;b.best=JSON.parse(v)}
+    }
+    s=z;h=advance(h,a,o)
+   }
+  }
+  return (m,h,a)=>tables[m].get(key(m,h,a))?.best
+ }
+ function predict(f,m,h,acts){
+  let v;
+  for(let a of acts){
+   v=f(m,h,a);if(!v||v[4])break;
+   h=advance(h,a,v[0])
+  }
+  return v
+ }
+ function run(n=120,N=48,seed=17){
+  if(![n,N,seed].every(Number.isInteger)||n<1||n>2000||N<1||N>500||seed<1||seed>1000000)throw Error('范围：训练 1~2000，测试 1~500，种子 1~1000000');
+  let f=train(n,seed),rand=rng(seed+1000003);
+  function correct(v,s){return !!v&&v[1]===s.x&&v[2]===s.y&&v[3]===s.k&&v[4]===s.d&&v[5]===s.bx&&v[6]===s.by}
+  let rows=['A · 单帧','B · 帧＋动作','C · 四帧历史＋动作'].map(name=>({name,n:N,one:0,five:0,missing:0,pair:0,pairs:0,shuffle:0}));
+  for(let e=0;e<N;e++){
+   let s=start(),h=begin(s);
+   let burn=rand(17);
+   for(let i=0;i<burn;i++){
+    let a=rand(5),z=step(s,a);if(z.d)break;s=z;h=advance(h,a,view(s))
+   }
+   let acts=Array.from({length:5},()=>rand(5)),z=step(s,acts[0]),end=acts.reduce(step,s);
+   let moves=[0,1,2,3].filter(a=>{let u=step(s,a);return u.x!==s.x||u.y!==s.y});
+   rows.forEach((r,m)=>{
+    let v=predict(f,m,h,acts);
+    r.one+=+correct(f(m,h,acts[0]),z);
+    r.shuffle+=+correct(f(m,h,(acts[0]+1)%5),z);
+    r.five+=+correct(v,end);r.missing+=+!v;
+    if(moves.length>=2){
+     r.pairs++;
+     r.pair+=+moves.slice(0,2).every(a=>correct(f(m,h,a),step(s,a)))
+    }
+   })
+  }
+  return rows
+ }
+ return {A,cell,step,start,view,run}
+})();
+if(typeof module!=='undefined'&&require.main===module)console.table(WorldLab.run(...process.argv.slice(2).map(Number)));
+</script><script>
+'use strict';
+const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s));
+function hidden(){
+ const prev=+$('#history').value,a=+$('#accel').value,v=2-prev,y=2+v+a;
+ $('#hGrid').innerHTML=Array.from({length:6},(_,i)=>'<div class="cell'+(i===y?' sel':'')+'"><span>第 '+i+' 格</span><b>'+(i===y?'●':'·')+'</b></div>').join('');
+ $('#hResult').textContent='上一帧 '+prev+'，当前 2，v='+v+'，a='+a+'；预测下一格：'+y+'。';
+}
+function plan(){
+ const h=+$('#horizon').value,b=+$('#bias').value;
+ $('#pLabel').textContent=h+' 步';
+ let best={pred:-Infinity};
+ function rec(s,actions,pred,real){
+  if(actions.length===h){if(pred>best.pred)best={actions,pred,real,s};return;}
+  for(const a of [1,0,-1]){const n=Math.min(5,Math.max(0,s+a)),r=-Math.abs(4-n);rec(n,[...actions,a],pred+r+(a===0?b:0),real+r);}
+ }
+ rec(1,[],0,0);
+ $('#pResult').textContent='最佳计划 '+best.actions.map(x=>x===1?'右':x===-1?'左':'等').join('、')+'；预测总回报 '+best.pred+'；真环境总回报 '+best.real+'；终点第 '+best.s+' 格。闭环只执行第一个动作，再观察。';
+}
+function feature(){
+ const n=+$('#bg').value;$('#bgLabel').textContent=n;
+ $('#fResult').textContent='像素代理误差：A='+(n/100).toFixed(2)+'，B=0.01，像素指标选 '+(n<1?'A':n===1?'平手':'B')+'。盒子目标误差：A=0，B=1，任务选 A。';
+}
+for(const [ids,fn] of [[['history','accel'],hidden],[['horizon','bias'],plan],[['bg'],feature]]){for(const id of ids){$('#'+id).addEventListener('input',fn);$('#'+id).addEventListener('change',fn);}fn();}
+let room='甲', actual=0, predicted=0, moved=false, left=false;
+function memory(a){
+ let note='';
+ if(a==='restart'){room='甲';actual=0;predicted=0;moved=false;left=false;note='恢复初始状态。';}
+ if(a==='push'){if(room==='甲'){actual=1;predicted=1;moved=true;left=false;note='你把盒子推到了新位置。';}else note='盒子在甲房，此处看不见。';}
+ if(a==='away'){room='乙';left=true;note='盒子已离开视野。';}
+ if(a==='back'){if(room==='乙' && $('#memtype').value==='reset')predicted=0;room='甲';note=moved&&left?(predicted===actual?'通过：盒子仍在推过的位置。':'失败：画面像真的，但盒子被还原了。'):'先推盒子，再做一次往返。';}
+ $('#rooms').innerHTML=['甲','乙'].map(x=>'<div class="memroom'+(x===room?' active':'')+'"><strong>'+x+'房</strong>'+(x!==room?'视野外':x==='乙'?'空房间':predicted===1?'盒子在新位置':'盒子在原位')+'</div>').join('');
+ $('#mResult').textContent=note;
+}
+all('[data-act]').forEach(b=>b.addEventListener('click',()=>memory(b.dataset.act)));$('#memtype').addEventListener('change',()=>memory('restart'));memory('restart');
+const get=k=>document.getElementById(k), num=k=>+get(k).value, txt=(k,v)=>{get(k).textContent=v},pct=v=>(100*v).toFixed(1)+'%',pretty=v=>Number(v.toFixed(6)),table=(H,R)=>'<table><thead><tr>'+H.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+R.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+function download(name,body,type='text/plain'){
+ let a=document.createElement('a'),url=URL.createObjectURL(new Blob([body],{type}));a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000)
+}
+function wire(id,fn,autorun=true){
+ let wrap=get(id),controls=Array.from(wrap.querySelectorAll('select:not([data-mark]):not([data-save]),input:not([type=file]):not([data-mark]):not([data-save])')),orig=controls.map(x=>[x.value,x.checked]);
+ let reset=wrap.querySelector('button[data-reset]');
+ if(!reset){reset=document.createElement('button');reset.textContent="复原";reset.className='screenonly';wrap.querySelector('.controls').append(reset)}
+ reset.onclick=()=>{controls.forEach((x,i)=>{x.value=orig[i][0];if(x.type==='checkbox')x.checked=orig[i][1]});fn()};
+ if(autorun)controls.forEach(x=>x.oninput=fn);
+ fn()
+}
+wire('hidden',hidden,false);wire('plan',plan,false);wire('feature',feature,false);
+wire('bayes',()=>{
+ let prior=num('prior')/100,stay=num('stay')/100,ok=num('sensor')/100,light=get('obs').value==='R'?ok:1-ok;
+ let pred=prior*stay+(1-prior)*(1-stay),a=pred*light,b=(1-pred)*(1-light),total=a+b;
+ txt('beta',pct(prior));txt('sigma',pct(stay));txt('tau',pct(ok));
+ get('belief-bars').innerHTML=[['右向先验',pred],['真右且灯如此',a],['真左且灯如此',b]].map(([n,v])=>'<div class="meter"><span>'+n+'</span><div class="track"><div class="fill" style="width:'+pct(v)+'"></div></div>'+pct(v)+'</div>').join('');
+ txt('posterior',total?'右向后验 = '+pretty(a)+' ÷ ('+pretty(a)+' + '+pretty(b)+') = '+pct(a/total):'观测在模型下的概率为零，无法归一化。检查传感器和模型假设。')
+});
+wire('returns',()=>{
+ let l=num('lam')/100,r=[1,2,0],v=[4,2,5],g=5,rows=[];txt('lov',l.toFixed(2));
+ for(let i=2;i>=0;i--){let c=i===2&&get('stop').checked?0:1,a=(1-l)*v[i],b=l*g;g=r[i]+.9*c*(a+b);rows.push(['G'+i,r[i]+' + 0.9 × '+c+' × ('+pretty(a)+' + '+pretty(b)+')',pretty(g)])}
+ get('returns-table').innerHTML=table(['从末端','奖励 + 折扣 × 继续 × (短期 + 长期)','回报'],rows)
+});
+wire('drift',()=>{
+ let l=num('gain'),n=num('refresh'),e=num('eps'),a=[0],b=[0];txt('ep',e);
+ for(let i=1;i<=10;i++){a.push(a.at(-1)*l+e);b.push((i%n===1||n===1?0:b.at(-1))*l+e)}
+ let max=Math.max(1,...a),poly=t=>t.map((v,i)=>(38+36*i)+','+(153-120*v/max)).join(' ');
+ get('graph').innerHTML='<svg role="img" aria-label="十步位置误差，完整数值见下表" viewBox="0 0 430 192"><path stroke="#637574" fill="none" d="M38 21V153H403"/><g fill="#243d40" font-size="13"><text x="40" y="18">'+pretty(max)+' cm</text>'+[0,2,4,6,8,10].map(i=>'<text text-anchor="middle" x="'+(38+36*i)+'" y="175">'+i+'</text>').join('')+'</g><polyline fill="none" stroke="#18598b" stroke-width="3" points="'+poly(a)+'"/><polyline fill="none" stroke="#b75d13" stroke-width="3" stroke-dasharray="6 3" points="'+poly(b)+'"/></svg><details><summary>展开逐步误差（厘米）</summary>'+table(['步','连续推演','定期校准'],a.map((v,i)=>[i,pretty(v),pretty(b[i])]))+'</details>';
+ txt('drift-out','第 10 步：连续推演 '+pretty(a[10])+'，定期校准 '+pretty(b[10])+' 厘米；后者十步内最大值 '+pretty(Math.max(...b))+' 厘米。')
+});
+wire('confound',()=>{
+ let d=num('danger')/100,s=num('safe')/100;txt('dang',pct(d));txt('saf',pct(s));
+ function row(n,x,y){let k=.2*x+.8*y;return [n,pct(k),k?pct(.2*x/k):'无样本',k?pct((.2*x*(n==='刹车'?.4:.8)+.8*y*.01)/k):'无样本',n==='刹车'?'8.8%':'16.8%']}
+ get('confound-out').innerHTML=table(['动作','组占比','组内危险','观察事故率','强制事故率'],[row('刹车',d,s),row('不刹',1-d,1-s)])+'<p>'+([0,1].includes(d)||[0,1].includes(s)?'缺少至少一种路况下的动作对照。':'两组在两种路况下都有样本支持。')+'</p>'
+});
+let path=[],states=[WorldLab.start()];
+function game(){
+ let s=states.at(-1);
+ for(let full of [true,false]){
+  let board=get(full?'whole':'part');board.className='board';board.style.gridTemplateColumns='repeat('+(full?6:3)+',1fr)';
+  board.innerHTML=WorldLab.view(s,full).replaceAll('/','').split('').map(x=>'<span class="c'+x+'">'+x+'</span>').join('')
+ }
+ txt('game-state','位置 ('+s.x+','+s.y+')，箱 ('+s.bx+','+s.by+')，'+(s.k?'有钥匙':'没钥匙')+'。'+(s.d?'已开门！':'门未开。')+' 步数 '+path.length+'；最近动作：'+(path.slice(-20).map(x=>WorldLab.A[x]).join('、')||'还没动'));
+ all('#commands button').forEach((b,i)=>b.disabled=i<5?!!s.d:i===5&&!path.length)
+}
+all('#commands button').forEach((b,i)=>b.onclick=()=>{if(i===6){path=[];states=[WorldLab.start()]}else if(i===5){if(path.length){path.pop();states.pop()}}else if(!states.at(-1).d){path.push(i);states.push(WorldLab.step(states.at(-1),i))}game()});game();
+let lastRun;
+function fit(){
+ let n=num('train'),N=num('test'),seed=num('seed'),rows=WorldLab.run(n,N,seed);
+ lastRun={n,N,seed,rows};
+ get('metrics').innerHTML='<p>本次运行：训练 '+n+' 局 · 测试 '+N+' 局 · 种子 '+seed+'</p>'+table(['输入','单步','五步','五步内缺失','配对','动作错位'],rows.map(r=>[r.name,r.one+'/'+N,r.five+'/'+N,r.missing+'/'+N,r.pair+'/'+r.pairs,r.shuffle+'/'+N]));
+ get('raw').disabled=false
+}
+wire('counting',fit,false);get('fit-button').onclick=fit;
+get('grid-export').onclick=()=>download('wm-grid.js',get('sim').textContent,'text/javascript');
+get('raw').onclick=()=>download('wm-grid-result.json',JSON.stringify(lastRun,null,2),'application/json');
+
+const key='wm-learning-v2',chapters=all('[data-nav]').map(a=>a.dataset.nav),names=Object.fromEntries(all('[data-nav]').map(a=>[a.dataset.nav,a.textContent])),mainScope=chapters.slice(0,14);
+const headings=all('main section.book:not(#map,#records) h3, main section.book:not(#map,#records) article.experiment,main section:not(#map,#records)');
+for(let h of headings)if(!h.id)h.id=h.closest('section').id+'-point-'+headings.indexOf(h);
+const ids=new Set(headings.map(h=>h.id));
+function chapter(id){return get(id)?.closest('section')?.id}
+const label=id=>names[chapter(id)]||'目录';
+const empty=()=>({format:'wm-reading/2',course:'world-models/2026.12.17',main:'',topic:'',origin:'',read:[],saved:[],notes:{}});
+function valid(d){
+ let idok=id=>typeof id==='string'&&(id===''||ids.has(id));
+ return d&&Object.keys(d).sort().join()===Object.keys(empty()).sort().join()&&d.format===empty().format&&d.course===empty().course&&[d.main,d.topic,d.origin].every(idok)&&[d.read,d.saved].every(arr=>Array.isArray(arr)&&arr.length<=chapters.length&&new Set(arr).size===arr.length&&arr.every(id=>chapters.includes(id)))&&d.notes&&typeof d.notes==='object'&&!Array.isArray(d.notes)&&Object.entries(d.notes).every(([k,v])=>chapters.includes(k)&&typeof v==='string'&&v.length<=5000)
+}
+let state=empty(),locked=false,previous='',pending=null,flow='',parentId='';
+const risk=msg=>txt('risk',msg);
+try{
+ let saved=localStorage.getItem(key);if(saved!==null){let d=JSON.parse(saved);if(!valid(d))throw Error();state=d}previous=saved;
+ let old=chapters.filter(k=>localStorage.getItem('wm-course-v1:'+k)==='1');
+ txt('legacy',old.length?'检测到旧版论文已读：'+old.map(k=>names[k]).join('、')+'。':'此路径未检测到旧版已读标记。')
+}catch{locked=true;risk('存储不可用或记录异常，请导出备份')}
+function write(next){
+ if(locked)return false;
+ try{
+  if(previous!==localStorage.getItem(key)){locked=true;risk('另一个页面已修改，请备份并刷新');return false}
+  let raw=JSON.stringify(next);localStorage.setItem(key,raw);previous=raw;risk('');return true
+ }catch{risk('本次未保存，请导出备份');return false}
+}
+function anchor(to,caption){let a=document.createElement('a');a.href='#'+to;a.textContent=caption;return a}
+function render(){
+ let x=state.read.filter(k=>mainScope.includes(k)).length,y=state.read.length-x;
+ txt('progress','主线已读 '+x+' / '+mainScope.length+'　选读 '+y+' / '+(chapters.length-mainScope.length));
+ txt('summary',get('progress').textContent+'。只数主动标记，阅读位置和做题不计入。收藏 '+state.saved.length+'，笔记 '+Object.keys(state.notes).length+'。');
+ get('start').href='#'+(state.main||'intro');txt('start',state.main?'继续整课 · '+label(state.main):'开始整课');
+ get('last').hidden=!state.topic;if(state.topic){get('last').href='#'+state.topic;txt('last','继续专题 · '+label(state.topic))}
+ let to=state.origin||state.main||'intro';get('back').href='#'+to;txt('back',state.origin?'返回发起处':'回到整课');
+ let list=get('notes-list');list.replaceChildren();
+ for(let k of chapters){
+  if(!state.notes[k]&&!state.saved.includes(k)&&!state.read.includes(k))continue;
+  let a=document.createElement('article');a.append(anchor(k,names[k]+(state.saved.includes(k)?' · 已收藏':'')+(state.read.includes(k)?' · 已读':'')));
+  if(state.notes[k]){let p=document.createElement('p');p.textContent=state.notes[k];a.append(p)}
+  list.append(a)
+ }
+ if(!list.children.length)list.textContent='还没有记录。'
+}
+function hydrate(){
+ for(let [attr,property] of [['mark','read'],['save','saved']])for(let input of all('[data-'+attr+']')){
+  let k=input.dataset[attr];input.checked=state[property].includes(k);
+  input.onchange=()=>{state[property]=state[property].filter(x=>x!==k);if(input.checked)state[property].push(k);write(state);render()}
+ }
+ for(let el of all('[data-note]')){
+  let k=el.dataset.note;el.value=state.notes[k]||'';
+  el.oninput=()=>{if(el.value)state.notes[k]=el.value;else delete state.notes[k];write(state);render()}
+ }
+ render()
+}
+hydrate();
+for(let b of all('[data-ask]'))b.onclick=()=>{
+ let k=b.dataset.ask,out=b.closest('details').querySelector('[readonly]');
+ out.hidden=false;out.value='我在学习《世界模型》中的「'+names[k]+'」#'+k+'。\n我的疑问：'+(state.notes[k]||'（填入不懂的那一步）')+'\n请先用一个反例找出我的误解，再逐步推导，最后说明适用条件。';out.focus();out.select()
+};
+const catalog=all('main section:not(#map,#records) p,main section:not(#map,#records) li,main section:not(#map,#records) h2,main section:not(#map,#records) h3,main section:not(#map,#records) pre,main section:not(#map,#records) .formula').map(el=>[el.textContent,headings.filter(h=>h===el||(h.compareDocumentPosition(el)&4)).at(-1)?.id||el.closest('section').id]);
+get('query').oninput=e=>{
+ let q=e.target.value.trim().toLowerCase(),box=get('matches');box.replaceChildren();if(!q)return;
+ let results=catalog.filter(([s])=>s.toLowerCase().includes(q)),p=document.createElement('p');p.textContent=results.length+' 条匹配'+(results.length>25?'，先显示前 25 条，请缩小关键词':'');box.append(p);
+ for(let [s,k] of results.slice(0,25)){let pos=s.toLowerCase().indexOf(q);box.append(anchor(k,label(k)+' · '+s.slice(Math.max(0,pos-20),pos+50)))}
+};
+let pendingFrame;
+function track(){
+ let pos=headings.filter(el=>el.getBoundingClientRect().top<=Math.min(170,window.innerHeight*.23)).at(-1);
+ let k=pos?.id;
+ if(!pos||get('records').getBoundingClientRect().top<=150)return;
+ if(flow&&state[flow]!==k){state[flow]=k;write(state);render()}
+ all('[data-nav]').forEach(a=>a.classList.toggle('current',a.dataset.nav===chapter(k)))
+}
+function go(id,kind,origin){
+ if(!ids.has(id)){flow='';return}
+ flow=kind;state[kind]=id;
+ if(kind==='topic'&&origin)state.origin=origin;
+ if(kind==='main')state.origin='';
+ write(state);render()
+}
+document.addEventListener('click',e=>{
+ let a=e.target.closest('a[href^="#"]');if(!a||e.ctrlKey||e.metaKey)return;
+ let id=decodeURIComponent(a.hash.slice(1)),from=a.closest('section')?.id;
+ if(!ids.has(id)){if(flow==='main')parentId=state.main;flow='';return}
+ if(a.id==='start'||a.id==='back'){go(id,'main');parentId='';return}
+ if(a.hasAttribute('data-flow')){go(id,flow||'topic');return}
+ let origin=flow==='main'?state.main:(parentId||state.origin||state.main);
+ go(id,'topic',origin)
+});
+window.addEventListener('scroll',()=>{cancelAnimationFrame(pendingFrame);pendingFrame=requestAnimationFrame(track)},{passive:true});
+if(location.hash){
+ try{
+ let id=decodeURIComponent(location.hash.slice(1));if(get(id)&&!ids.has(id)&&ids.has(chapter(id)))id=chapter(id);if(ids.has(id))go(id,state.main===id?'main':'topic',state.main);
+ if(!get(id))risk('旧链接未匹配，可从查找定位')
+ }catch{risk('链接格式有误，可从查找定位')}
+}
+function checksum(d){let h=2166136261;for(let c of new TextEncoder().encode(JSON.stringify(d)))h=Math.imul(h^c,16777619)>>>0;return h.toString(16)}
+function backup(){download('wm-records.json',JSON.stringify({data:state,checksum:checksum(state)},null,2),'application/json')}
+get('backup').onclick=backup;
+get('md').onclick=()=>download('世界模型笔记.md','# 世界模型笔记\n\n'+Object.entries(state.notes).map(([k,v])=>'## '+names[k]+' · #'+k+'\n\n'+v).join('\n\n'),'text/markdown');
+get('restore').onclick=()=>{get('file').value='';get('file').click()};
+get('file').onchange=async e=>{
+ let f=e.target.files[0];pending=null;get('merge').hidden=true;if(!f)return;
+ try{if(f.size>1000000)throw Error();
+ let obj=JSON.parse(await f.text()),d=obj.data;
+ if(!valid(d)||obj.checksum!==checksum(d))throw Error();
+ pending=d;let keys=Object.keys(d.notes),add=keys.filter(k=>!state.notes[k]).length,conflicts=keys.filter(k=>state.notes[k]&&state.notes[k]!==d.notes[k]).length;
+ txt('notice','校验通过。新增笔记 '+add+'，冲突 '+conflicts+'，新增已读 '+d.read.filter(k=>!state.read.includes(k)).length+'，新增收藏 '+d.saved.filter(k=>!state.saved.includes(k)).length+'。已有断点与冲突笔记保留本地；只填补空缺。');
+ get('merge').hidden=false
+ }catch{txt('notice','不是匹配的有效备份，未改动现有记录。')}
+};
+get('merge').onclick=()=>{
+ if(!pending)return;
+ let d={...state,notes:{...pending.notes,...state.notes},read:[...new Set([...state.read,...pending.read])],saved:[...new Set([...state.saved,...pending.saved])]};
+ for(let k of ['main','topic','origin'])d[k]=state[k]||pending[k];
+ backup();if(!valid(d)||!write(d)){txt('notice','合并未生效，请先处理存储问题。');return}
+ state=d;pending=null;get('merge').hidden=true;hydrate();txt('notice','合并完成。')
+};
+
+</script><script id="yc-depth-widgets-js">
+(function(){function update(w){let inp=w.querySelector('input'),o=w.querySelector('output'),x=+inp.value,t=w.dataset.ycKind,r;
+let f=v=>Number(v).toFixed(3);
+if(t==='world'){let p=x/100,acts=[0,-1,1],risk=(a,p)=>p*(1+a)**2+(1-p)*(-1+a)**2+.1*(a!==0),cost=acts.map(a=>risk(a,p)),i=cost.indexOf(Math.min(...cost));r='模型右行率 '+x+'%｜三种代价 '+cost.map(f).join(' / ')+'｜选指令 '+acts[i]+'｜独立环境代价 '+f(risk(acts[i],.55))+'（不动=1.000）';}
+if(t==='pre'){let k=9/(9+x);r='R='+x+'｜K='+f(k)+'｜位置='+f(10+4*k)+'米｜更新方差='+f((1-k)*9)+'平方米';}
+if(t==='llm'){let a=Math.exp(1/Math.sqrt(2)),z=1+a,b1=a/(1+a);let blind=(4*a+2)/z, leak=(2+4*a+x*a)/(1+2*a);r='V未来='+x+'｜合法权重 '+f(1/(1+a))+' / '+f(b1)+' / 0.000，输出 '+f(blind)+'｜不加掩码的错误对照 '+f(leak);}
+if(t==='ml'){let a=18+x,b=3+4*x;r='单价 '+x+'｜松阈值 '+a+'｜严阈值 '+b+'｜按此损失应选：'+(a<b?'松':a>b?'严':'两者相同');}
+o.textContent=r;}
+function install(el){if(el.matches&&el.matches('.yc-widget'))update(el);if(el.querySelectorAll)el.querySelectorAll('.yc-widget').forEach(update);}
+install(document);document.addEventListener('input',e=>{let w=e.target.closest('.yc-widget');if(w)update(w);});new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1)install(n)}))).observe(document.body,{subtree:true,childList:true});})();
+</script></body></html>
